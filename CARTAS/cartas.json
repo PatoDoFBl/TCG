@@ -1,71 +1,22 @@
 {
   "schema_version": 1,
   "status": "prototipos_em_desenvolvimento",
-  "notes": "Dados de jogo e nomes ainda são provisórios; nenhuma habilidade ou atributo desta carta foi aprovado para balanceamento.",
+  "notes": "As cartas devem ser referenciadas nas conversas pelo código collector_number. Dados de jogo e nomes ainda são provisórios; nenhuma habilidade ou atributo desta carta foi aprovado para balanceamento. O arquivo de padrão de raridades é a única referência visual autorizada e não deve ser alterado nem reinterpretado.",
   "rarity_system": {
     "visual_standard": "CARTAS/padrao_raridades.svg",
-    "defining_rule": "A raridade principal é definida exclusivamente pela quantidade de fissuras no símbolo circular.",
-    "rarity_levels": [
-      {
-        "name": "Comum",
-        "order": 1,
-        "fissures": 1,
-        "symbol": "circulo_com_1_fissura"
-      },
-      {
-        "name": "Incomum",
-        "order": 2,
-        "fissures": 2,
-        "symbol": "circulo_com_2_fissuras"
-      },
-      {
-        "name": "Rara",
-        "order": 3,
-        "fissures": 3,
-        "symbol": "circulo_com_3_fissuras"
-      },
-      {
-        "name": "Épica",
-        "order": 4,
-        "fissures": 4,
-        "symbol": "circulo_com_4_fissuras"
-      },
-      {
-        "name": "Lendária",
-        "order": 5,
-        "fissures": 5,
-        "symbol": "circulo_com_5_fissuras"
-      }
-    ],
-    "miniature_symbols": true,
-    "special_variants": [
-      {
-        "name": "Arte alternativa",
-        "classification": "variante_visual_especial",
-        "symbol": "emblema_ornamental_de_aro_duplo",
-        "rarity_level": false,
-        "notes": "Tratamento visual especial; não constitui um sexto nível de raridade."
-      },
-      {
-        "name": "Arte secreta",
-        "classification": "variante_visual_especial",
-        "symbol": "abertura_vazada_em_forma_de_fechadura",
-        "rarity_level": false,
-        "notes": "Representada por uma abertura de chave/fechadura dentro do círculo."
-      }
-    ],
-    "notes": "Os símbolos em miniatura devem preservar a contagem de fissuras e continuar distinguíveis."
+    "usage_rule": "Usar o símbolo exatamente como aparece no arquivo de referência. Não redesenhar, reinterpretar ou modificar. Consultar o arquivo para cada raridade e variante."
   },
   "cards": [
     {
       "id": "SERPENTE-LUNAR-03-001",
-      "name": "Serpente Lunar",
       "collector_number": "03/001",
+      "name": "Serpente Lunar",
       "collection": "1ª Coleção",
       "edition": "1ª Edição",
       "type": "criatura",
       "element": "Água",
       "rarity": "Rara",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
       "stats": {
         "life": 12
       },
@@ -85,14 +36,14 @@
         {
           "rarity": "Comum",
           "treatment": "Arte tradicional em janela menor, com moldura e áreas de informação mais amplas.",
-          "asset": "assets/cartas/serpente-lunar-03-001-comum.png",
-          "asset_status": "gerada_no_chat_pendente_de_upload"
+          "asset": null,
+          "asset_status": "aguardando_versao_final"
         },
         {
           "rarity": "Rara",
           "treatment": "Arte expandida, com ilustração ocupando a maior parte da carta.",
-          "asset": "assets/cartas/serpente-lunar-03-001-rara.png",
-          "asset_status": "gerada_no_chat_pendente_de_upload"
+          "asset": null,
+          "asset_status": "aguardando_versao_final"
         }
       ],
       "design_status": "prototipo_visual",
