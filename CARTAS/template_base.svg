@@ -1,16 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="635" height="889" viewBox="0 0 635 889" role="img" aria-labelledby="title desc">
-  <title id="title">Template-base de carta do TCG</title>
-  <desc id="desc">Modelo editável de carta na proporção 63,5 por 88,9 milímetros, com áreas para nome, vida, elemento, raridade, ilustração, dois poderes e identificação da coleção.</desc>
+  <title id="title">Template-base de carta do TCG — proposta B</title>
+  <desc id="desc">Modelo editável de carta na proporção 63,5 por 88,9 milímetros, com janela de ilustração mais compacta e maior equilíbrio entre arte, poderes e rodapé.</desc>
 
   <!--
-    TEMPLATE-BASE — PROPOSTA VISUAL
+    TEMPLATE-BASE — PROPOSTA VISUAL B
     Proporção física: 63,5 × 88,9 mm (2,5 × 3,5 pol.).
-    Este arquivo é um esqueleto visual editável, não uma carta final aprovada.
-    O espaço de raridade é intencionalmente reservado: inserir ali o símbolo
-    oficial consultando CARTAS/padrao_raridades.svg. Nunca redesenhar o símbolo.
-    Tratamento artístico (tradicional, Full Art, alternativa ou secreta) é
-    independente da raridade e pode exigir uma composição derivada deste modelo.
+    A janela da ilustração foi reduzida para evitar que a arte domine a carta.
+    O espaço de raridade é apenas reservado: inserir o símbolo oficial
+    consultando CARTAS/padrao_raridades.svg. Nunca redesenhar o símbolo.
+    Raridade e tratamento artístico são dimensões independentes.
   -->
 
   <defs>
@@ -40,51 +39,51 @@
   <rect x="27" y="27" width="581" height="835" rx="20" fill="none" stroke="#aebdcb" stroke-width="1.5"/>
 
   <!-- Cabeçalho -->
-  <rect x="38" y="39" width="559" height="86" rx="15" fill="#ffffff" stroke="#d8e0e9" stroke-width="1.5"/>
-  <text x="58" y="70" class="sans smallcaps muted">NOME DA CARTA</text>
-  <text x="58" y="105" class="sans ink" font-size="29" font-weight="800">Nome da criatura</text>
-  <circle cx="548" cy="82" r="34" fill="#f1f5f9" stroke="#9aabba" stroke-width="2"/>
-  <text x="548" y="76" text-anchor="middle" class="sans muted" font-size="10" font-weight="700">VIDA</text>
-  <text x="548" y="99" text-anchor="middle" class="sans ink" font-size="23" font-weight="800">00</text>
+  <rect x="38" y="39" width="559" height="82" rx="15" fill="#ffffff" stroke="#d8e0e9" stroke-width="1.5"/>
+  <text x="58" y="68" class="sans smallcaps muted">NOME DA CARTA</text>
+  <text x="58" y="101" class="sans ink" font-size="28" font-weight="800">Nome da criatura</text>
+  <circle cx="548" cy="80" r="32" fill="#f1f5f9" stroke="#9aabba" stroke-width="2"/>
+  <text x="548" y="74" text-anchor="middle" class="sans muted" font-size="10" font-weight="700">VIDA</text>
+  <text x="548" y="96" text-anchor="middle" class="sans ink" font-size="22" font-weight="800">00</text>
 
   <!-- Elemento e raridade -->
-  <rect x="39" y="137" width="272" height="43" rx="12" fill="#e7eef5" stroke="#cbd6e1"/>
-  <circle cx="63" cy="158.5" r="11" fill="#ffffff" stroke="#8397aa" stroke-width="1.5"/>
-  <text x="84" y="164" class="sans ink" font-size="16" font-weight="700">ELEMENTO</text>
-  <rect x="324" y="137" width="273" height="43" rx="12" fill="#ffffff" stroke="#cbd6e1"/>
-  <text x="343" y="164" class="sans muted" font-size="13" font-weight="700" letter-spacing="1">RARIDADE</text>
-  <rect x="493" y="145" width="91" height="27" rx="8" fill="#f3f6f9" stroke="#cbd6e1" stroke-dasharray="3 3"/>
-  <text x="538.5" y="163" text-anchor="middle" class="sans muted" font-size="10" font-weight="700">SÍMBOLO</text>
+  <rect x="39" y="132" width="272" height="43" rx="12" fill="#e7eef5" stroke="#cbd6e1"/>
+  <circle cx="63" cy="153.5" r="11" fill="#ffffff" stroke="#8397aa" stroke-width="1.5"/>
+  <text x="84" y="159" class="sans ink" font-size="16" font-weight="700">ELEMENTO</text>
+  <rect x="324" y="132" width="273" height="43" rx="12" fill="#ffffff" stroke="#cbd6e1"/>
+  <text x="343" y="159" class="sans muted" font-size="13" font-weight="700" letter-spacing="1">RARIDADE</text>
+  <rect x="493" y="140" width="91" height="27" rx="8" fill="#f3f6f9" stroke="#cbd6e1" stroke-dasharray="3 3"/>
+  <text x="538.5" y="158" text-anchor="middle" class="sans muted" font-size="10" font-weight="700">SÍMBOLO</text>
 
-  <!-- Janela da ilustração -->
-  <rect x="39" y="192" width="558" height="405" rx="17" fill="url(#art)" stroke="#aabaca" stroke-width="2"/>
-  <path d="M56 209 H580 V580 H56 Z" fill="none" stroke="#ffffff" stroke-opacity=".65" stroke-width="1.5" stroke-dasharray="7 7"/>
+  <!-- Janela da ilustração: versão compacta -->
+  <rect x="67" y="188" width="501" height="310" rx="17" fill="url(#art)" stroke="#aabaca" stroke-width="2"/>
+  <path d="M83 204 H552 V482 H83 Z" fill="none" stroke="#ffffff" stroke-opacity=".65" stroke-width="1.5" stroke-dasharray="7 7"/>
   <g class="sans" text-anchor="middle">
-    <path d="M294 350 l23 -23 23 23 -23 23 z" fill="#ffffff" fill-opacity=".55" stroke="#8fa4b7" stroke-width="2"/>
-    <circle cx="317" cy="350" r="44" fill="none" stroke="#8fa4b7" stroke-width="2" stroke-dasharray="5 6"/>
-    <text x="317" y="425" class="placeholder">ILUSTRAÇÃO</text>
-    <text x="317" y="449" class="sans muted" font-size="12">Área principal da arte da criatura</text>
+    <path d="M294 316 l23 -23 23 23 -23 23 z" fill="#ffffff" fill-opacity=".55" stroke="#8fa4b7" stroke-width="2"/>
+    <circle cx="317" cy="316" r="44" fill="none" stroke="#8fa4b7" stroke-width="2" stroke-dasharray="5 6"/>
+    <text x="317" y="391" class="placeholder">ILUSTRAÇÃO</text>
+    <text x="317" y="415" class="sans muted" font-size="12">Área principal da arte da criatura</text>
   </g>
 
   <!-- Poder 1 -->
-  <rect x="39" y="610" width="558" height="94" rx="14" fill="#ffffff" stroke="#d2dce6" stroke-width="1.5"/>
-  <text x="59" y="638" class="sans ink" font-size="19" font-weight="800">Nome do poder 1</text>
-  <rect x="511" y="620" width="66" height="29" rx="9" fill="#e9eff5"/>
-  <text x="544" y="639" text-anchor="middle" class="sans ink" font-size="12" font-weight="800">CUSTO 0</text>
-  <text x="59" y="670" class="sans muted" font-size="14">Descrição do efeito, em texto claro e objetivo.</text>
-  <text x="59" y="689" class="sans muted" font-size="14">Use linhas adicionais quando necessário.</text>
+  <rect x="39" y="516" width="558" height="112" rx="14" fill="#ffffff" stroke="#d2dce6" stroke-width="1.5"/>
+  <text x="59" y="547" class="sans ink" font-size="19" font-weight="800">Nome do poder 1</text>
+  <rect x="511" y="526" width="66" height="29" rx="9" fill="#e9eff5"/>
+  <text x="544" y="545" text-anchor="middle" class="sans ink" font-size="12" font-weight="800">CUSTO 0</text>
+  <text x="59" y="580" class="sans muted" font-size="14">Descrição do efeito, em texto claro e objetivo.</text>
+  <text x="59" y="602" class="sans muted" font-size="14">Use linhas adicionais quando necessário.</text>
 
   <!-- Poder 2 -->
-  <rect x="39" y="716" width="558" height="94" rx="14" fill="#ffffff" stroke="#d2dce6" stroke-width="1.5"/>
-  <text x="59" y="744" class="sans ink" font-size="19" font-weight="800">Nome do poder 2</text>
-  <rect x="511" y="726" width="66" height="29" rx="9" fill="#e9eff5"/>
-  <text x="544" y="745" text-anchor="middle" class="sans ink" font-size="12" font-weight="800">CUSTO 0</text>
-  <text x="59" y="776" class="sans muted" font-size="14">Descrição do efeito, em texto claro e objetivo.</text>
-  <text x="59" y="795" class="sans muted" font-size="14">Use linhas adicionais quando necessário.</text>
+  <rect x="39" y="640" width="558" height="112" rx="14" fill="#ffffff" stroke="#d2dce6" stroke-width="1.5"/>
+  <text x="59" y="671" class="sans ink" font-size="19" font-weight="800">Nome do poder 2</text>
+  <rect x="511" y="650" width="66" height="29" rx="9" fill="#e9eff5"/>
+  <text x="544" y="669" text-anchor="middle" class="sans ink" font-size="12" font-weight="800">CUSTO 0</text>
+  <text x="59" y="704" class="sans muted" font-size="14">Descrição do efeito, em texto claro e objetivo.</text>
+  <text x="59" y="726" class="sans muted" font-size="14">Use linhas adicionais quando necessário.</text>
 
   <!-- Rodapé -->
-  <line x1="39" y1="823" x2="597" y2="823" stroke="#cbd6e1" stroke-width="1.5"/>
-  <text x="49" y="846" class="sans ink" font-size="14" font-weight="800">00/000</text>
-  <text x="317" y="846" text-anchor="middle" class="sans muted" font-size="11" font-weight="700" letter-spacing="1">COLEÇÃO · EDIÇÃO</text>
-  <text x="587" y="846" text-anchor="end" class="sans muted" font-size="10">TCG</text>
+  <line x1="39" y1="778" x2="597" y2="778" stroke="#cbd6e1" stroke-width="1.5"/>
+  <text x="49" y="811" class="sans ink" font-size="14" font-weight="800">00/000</text>
+  <text x="317" y="811" text-anchor="middle" class="sans muted" font-size="11" font-weight="700" letter-spacing="1">COLEÇÃO · EDIÇÃO</text>
+  <text x="587" y="811" text-anchor="end" class="sans muted" font-size="10">TCG</text>
 </svg>
