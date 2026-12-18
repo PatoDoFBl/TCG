@@ -1,0 +1,50 @@
+# Protocolo obrigatório de criação e edição de cartas
+
+**Status: instrução operacional obrigatória para todos os agentes de IA que contribuam com o projeto.**
+
+## 1. Referência visual de raridades — regra inviolável
+- Antes de criar, editar ou finalizar qualquer carta, abra e consulte diretamente `CARTAS/padrao_raridades.svg` na branch de trabalho atual.
+- Use o desenho correspondente exatamente como está no arquivo: geometria, quantidade e posição das fissuras, proporções, contorno e versões miniatura.
+- É proibido redesenhar, simplificar, estilizar, corrigir, reinterpretar ou substituir os símbolos por aproximações, emojis, texto ou símbolos inventados.
+- É proibido editar, sobrescrever, renomear ou regenerar `CARTAS/padrao_raridades.svg`, salvo pedido explícito do proprietário.
+- Se o arquivo não estiver acessível, se houver dúvida sobre qual versão é a atual ou se a aplicação fiel não for tecnicamente possível, interrompa a produção do símbolo e peça orientação ao proprietário. Nunca improvise.
+- A raridade deve estar efetivamente visível na face da carta por meio do símbolo oficial. Escrever apenas o nome da raridade não cumpre o requisito.
+- Não afirme que consultou ou usou o arquivo sem tê-lo aberto na tarefa corrente.
+
+## 2. Raridade e tratamento artístico são independentes
+- Raridade é uma classificação própria; tratamento artístico é outra dimensão.
+- Uma carta de qualquer raridade pode receber Full Art, Arte Alternativa ou Arte Secreta, conforme decisões do proprietário.
+- Full Art não é raridade por si só.
+- Arte Alternativa e Arte Secreta são variantes/tratamentos, não níveis automáticos acima de Lendária.
+- Uma variante cosmética mantém atributos, habilidades, custos, efeitos e legalidade competitiva idênticos à versão regular, salvo decisão explícita em contrário do proprietário.
+- Não deduza raridade a partir do tratamento artístico.
+
+## 3. Identificação e banco de dados
+- Nas conversas, use prioritariamente o código da carta informado pelo proprietário (ex.: `03/001`); não force nomes internos longos.
+- Preserve o código de coleção/numeração exatamente como aprovado.
+- Mantenha separados: código, nome, coleção, edição, raridade, tratamento artístico/variante, elemento/tipo, atributos, habilidades e status de aprovação.
+- Não registre arte provisória como imagem final. Só adicione a imagem definitiva ao banco de dados depois da aprovação explícita do proprietário.
+- Não invente caminho de arquivo, status de upload, commit ou link. Verifique que o arquivo existe no repositório antes de marcar como armazenado.
+- Não invente créditos de ilustrador, artista, estúdio ou autoria. Só inclua créditos fornecidos ou aprovados pelo proprietário.
+
+## 4. Autoridade e estado das decisões
+- O proprietário é a autoridade final. Sugestões de ChatGPT, Claude ou outros agentes não são decisões.
+- Identifique claramente conteúdo como PROPOSTA, EM TESTE, APROVADO ou DESCARTADO.
+- Nome, lore, elemento, raridade, atributos, custos, poderes e texto de carta são provisórios até aprovação explícita.
+- Não transforme detalhes usados apenas para preencher um mockup em cânone ou regra do jogo.
+- Não altere decisões aprovadas sem autorização explícita.
+
+## 5. Integridade visual e textual
+- Preserve a disposição de elementos aprovada pelo proprietário.
+- Não omita campos que o proprietário tenha exigido, especialmente o símbolo oficial de raridade.
+- Confira legibilidade em tamanho físico de carta, contraste, margens seguras, sangria e consistência entre frente e verso quando aplicável.
+- Não use imagens, marcas, personagens ou elementos distintivos de terceiros como se fossem originais do projeto.
+- Não invente texto dentro da carta se ele não tiver sido definido; use texto provisório claramente identificado ou pergunte.
+
+## 6. Git e revisão
+- Trabalhe em branch de proposta; não altere a `main` diretamente.
+- Faça commits pequenos e descritivos.
+- Não faça merge nem feche PR sem autorização explícita do proprietário.
+- Antes de editar um arquivo, busque a versão atual e preserve alterações manuais recentes do proprietário.
+- Nunca sobrescreva mudanças feitas pelo proprietário para “corrigir” uma interpretação anterior do agente.
+- Ao terminar, informe exatamente quais arquivos foram alterados, o que ficou pendente e o link verificável do PR/arquivo.

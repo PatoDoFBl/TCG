@@ -1,6 +1,53 @@
 {
   "schema_version": 1,
-  "status": "estrutura_inicial_sem_cartas_aprovadas",
-  "notes": "Campos provisórios; revisar após definição das regras.",
-  "cards": []
+  "status": "prototipos_em_desenvolvimento",
+  "notes": "As cartas devem ser referenciadas nas conversas pelo código collector_number. Dados de jogo e nomes ainda são provisórios; nenhuma habilidade ou atributo desta carta foi aprovado para balanceamento. O arquivo de padrão de raridades é a única referência visual autorizada e não deve ser alterado nem reinterpretado.",
+  "rarity_system": {
+    "visual_standard": "CARTAS/padrao_raridades.svg",
+    "usage_rule": "Usar o símbolo exatamente como aparece no arquivo de referência. Não redesenhar, reinterpretar ou modificar. Consultar o arquivo para cada raridade e variante."
+  },
+  "cards": [
+    {
+      "id": "SERPENTE-LUNAR-03-001",
+      "collector_number": "03/001",
+      "name": "Serpente Lunar",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Água",
+      "rarity": "Rara",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 12
+      },
+      "abilities": [
+        {
+          "name": "Ondas Cortantes",
+          "cost": 2,
+          "description": "Causa 4 de dano a um alvo."
+        },
+        {
+          "name": "Maré Protetora",
+          "cost": 3,
+          "description": "Previne 3 de dano que seria causado nesta rodada."
+        }
+      ],
+      "visual_variants": [
+        {
+          "rarity": "Comum",
+          "treatment": "Arte tradicional em janela menor, com moldura e áreas de informação mais amplas.",
+          "asset": null,
+          "asset_status": "aguardando_versao_final"
+        },
+        {
+          "rarity": "Rara",
+          "treatment": "Arte expandida, com ilustração ocupando a maior parte da carta.",
+          "asset": null,
+          "asset_status": "aguardando_versao_final"
+        }
+      ],
+      "design_status": "prototipo_visual",
+      "gameplay_status": "nao_aprovado"
+    }
+  ]
 }
