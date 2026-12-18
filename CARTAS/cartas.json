@@ -2,6 +2,50 @@
   "schema_version": 1,
   "status": "prototipos_em_desenvolvimento",
   "notes": "Dados de jogo e nomes ainda são provisórios; nenhuma habilidade ou atributo desta carta foi aprovado para balanceamento.",
+  "rarity_system": {
+    "visual_standard": "CARTAS/padrao_raridades.svg",
+    "rarity_levels": [
+      {
+        "name": "Comum",
+        "order": 1,
+        "symbol": "circulo_com_uma_fissura"
+      },
+      {
+        "name": "Incomum",
+        "order": 2,
+        "symbol": "circulo_com_duas_fissuras"
+      },
+      {
+        "name": "Rara",
+        "order": 3,
+        "symbol": "circulo_com_tres_fissuras"
+      },
+      {
+        "name": "Épica",
+        "order": 4,
+        "symbol": "circulo_com_quatro_fissuras"
+      },
+      {
+        "name": "Lendária",
+        "order": 5,
+        "symbol": "circulo_com_multiplas_fissuras"
+      }
+    ],
+    "miniature_symbols": true,
+    "special_variants": [
+      {
+        "name": "Arte alternativa",
+        "symbol": "circulo_duplo_com_fissuras",
+        "classification": "variante_especial"
+      },
+      {
+        "name": "Arte secreta",
+        "symbol": "circulo_com_simbolo_de_fechadura",
+        "classification": "variante_especial"
+      }
+    ],
+    "notes": "Os cinco níveis de raridade usam os símbolos circulares com fissuras mostrados no guia visual. Arte alternativa e Arte secreta são variantes especiais representadas separadamente, conforme a referência visual do criador."
+  },
   "cards": [
     {
       "id": "SERPENTE-LUNAR-03-001",
