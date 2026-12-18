@@ -1,28 +1,119 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1262" height="1132" viewBox="0 0 631 566" role="img" aria-labelledby="t d">
-<title id="t">Padrão de raridades — referência do criador</title>
-<desc id="d">Reprodução visual baseada na imagem de referência enviada pelo criador. Comum tem uma fissura; Incomum duas; Rara três; Épica quatro; Lendária cinco. Arte alternativa usa aro duplo com o símbolo de três fissuras; Arte secreta usa abertura de fechadura.</desc>
-<rect width="631" height="566" fill="#171717"/>
-<g fill="none" stroke="#f4f4f4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-<!-- Símbolos principais: cada caminho independente é uma fissura. -->
-<g transform="translate(78 77)"><circle r="49"/><path d="M-3 -47 L8 -32 L-2 -21 L5 -8"/></g>
-<g transform="translate(198 77)"><circle r="49"/><path d="M-3 -47 L8 -32 L-2 -21 L5 -8 M3 47 L-8 32 L2 21 L-5 8"/></g>
-<g transform="translate(318 77)"><circle r="49"/><path d="M-3 -47 L8 -32 L-2 -21 L5 -8 M-47 -8 L-31 1 L-20 -9 L-7 -4 M47 14 L31 9 L20 17 L7 10"/></g>
-<g transform="translate(438 77)"><circle r="49"/><path d="M-3 -47 L8 -32 L-2 -21 L5 -8 M-47 -18 L-30 -7 L-19 -17 L-7 -10 M47 -12 L31 -2 L20 -14 L7 -7 M-5 47 L-10 30 L-22 20 L-10 8"/></g>
-<g transform="translate(558 77)"><circle r="49"/><path d="M-3 -47 L8 -32 L-2 -21 L5 -8 M-47 -18 L-30 -7 L-19 -17 L-7 -10 M47 -18 L30 -7 L19 -17 L7 -10 M-31 37 L-23 20 L-10 15 L-2 28 M31 37 L23 20 L10 15 L2 28"/></g>
-<!-- Miniaturas: mesmos símbolos, na mesma ordem e com as mesmas fissuras. -->
-<g transform="translate(78 276) scale(.34)"><circle r="49"/><path d="M-3 -47 L8 -32 L-2 -21 L5 -8"/></g>
-<g transform="translate(198 276) scale(.34)"><circle r="49"/><path d="M-3 -47 L8 -32 L-2 -21 L5 -8 M3 47 L-8 32 L2 21 L-5 8"/></g>
-<g transform="translate(318 276) scale(.34)"><circle r="49"/><path d="M-3 -47 L8 -32 L-2 -21 L5 -8 M-47 -8 L-31 1 L-20 -9 L-7 -4 M47 14 L31 9 L20 17 L7 10"/></g>
-<g transform="translate(438 276) scale(.34)"><circle r="49"/><path d="M-3 -47 L8 -32 L-2 -21 L5 -8 M-47 -18 L-30 -7 L-19 -17 L-7 -10 M47 -12 L31 -2 L20 -14 L7 -7 M-5 47 L-10 30 L-22 20 L-10 8"/></g>
-<g transform="translate(558 276) scale(.34)"><circle r="49"/><path d="M-3 -47 L8 -32 L-2 -21 L5 -8 M-47 -18 L-30 -7 L-19 -17 L-7 -10 M47 -18 L30 -7 L19 -17 L7 -10 M-31 37 L-23 20 L-10 15 L-2 28 M31 37 L23 20 L10 15 L2 28"/></g>
-<!-- Arte alternativa: aro duplo envolvendo o símbolo de três fissuras. -->
-<g transform="translate(158 438)"><circle r="59"/><circle r="48"/><path d="M-3 -47 L8 -32 L-2 -21 L5 -8 M-47 -8 L-31 1 L-20 -9 L-7 -4 M47 14 L31 9 L20 17 L7 10"/></g>
-<!-- Arte secreta: abertura em forma de fechadura, vazada no interior do círculo. -->
-<g transform="translate(518 438)"><circle r="49"/><path d="M0 -25 C-8 -25 -12 -19 -12 -12 C-12 -5 -8 0 -3 2 L-8 30 L8 30 L3 2 C8 0 12 -5 12 -12 C12 -19 8 -25 0 -25 Z" fill="#171717" stroke="#f4f4f4"/></g>
-</g>
-<g fill="#d8d8d8" font-family="Arial,sans-serif" font-size="23" text-anchor="middle">
-<text x="78" y="173">Comum</text><text x="198" y="173">Incomum</text><text x="318" y="173">Rara</text><text x="438" y="173">Épica</text><text x="558" y="173">Lendária</text>
-<text x="318" y="342">Em tamanho miniatura</text>
-<text x="158" y="545">Arte alternativa</text><text x="518" y="545">Arte secreta</text>
-</g>
-</svg>
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  CARTAS/padrao_raridades.svg
+  STATUS: PROPOSTA. Não aprovado pelo criador. Não é padrão oficial até ser registrado em DECISOES.md.
+  Escala de raridades desejada pelo criador: comum, incomum, rara, épica, lendária, mais arte alternativa e arte secreta.
+  Símbolos (fissuras) e variantes (aro duplo, fechadura): proposta do Claude.
+  Regra de leitura: quanto mais fissuras no círculo, mais rara a carta.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="480" viewBox="0 0 760 480" role="img" xmlns:c2pa="http://c2pa.org/manifest">
+  <title>Padrão de raridades — fissuras (proposta)</title>
+  <desc>Cinco círculos com uma a cinco fissuras, de comum a lendária, o mesmo teste em tamanho pequeno e as variantes de arte alternativa (aro duplo) e arte secreta (fechadura).</desc>
+
+  <rect width="760" height="480" fill="#ffffff"/>
+
+  <text x="380" y="36" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="bold" fill="#111111">Padrão de raridades: fissuras</text>
+  <text x="380" y="58" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#555555">PROPOSTA, não aprovada. Quanto mais fissuras, mais rara a carta.</text>
+
+  <!-- Linha 1: símbolos em tamanho grande -->
+  <g transform="translate(80,130) scale(1.667)" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle r="24"/>
+    <path d="M0,-24L3,-17L-3,-11L1,-5"/>
+  </g>
+  <g transform="translate(230,130) scale(1.667)" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle r="24"/>
+    <path d="M0,-24L3,-17L-3,-11L1,-5"/>
+    <path transform="rotate(180)" d="M0,-24L3,-17L-3,-11L1,-5"/>
+  </g>
+  <g transform="translate(380,130) scale(1.667)" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle r="24"/>
+    <path d="M0,-24L3,-17L-3,-11L1,-5"/>
+    <path transform="rotate(120)" d="M0,-24L3,-17L-3,-11L1,-5"/>
+    <path transform="rotate(240)" d="M0,-24L3,-17L-3,-11L1,-5"/>
+  </g>
+  <g transform="translate(530,130) scale(1.667)" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle r="24"/>
+    <path d="M0,-24L3,-17L-3,-11L1,-5"/>
+    <path transform="rotate(90)" d="M0,-24L3,-17L-3,-11L1,-5"/>
+    <path transform="rotate(180)" d="M0,-24L3,-17L-3,-11L1,-5"/>
+    <path transform="rotate(270)" d="M0,-24L3,-17L-3,-11L1,-5"/>
+  </g>
+  <g transform="translate(680,130) scale(1.667)" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle r="24"/>
+    <path d="M0,-24L3,-17L-3,-11L1,-5"/>
+    <path transform="rotate(72)" d="M0,-24L3,-17L-3,-11L1,-5"/>
+    <path transform="rotate(144)" d="M0,-24L3,-17L-3,-11L1,-5"/>
+    <path transform="rotate(216)" d="M0,-24L3,-17L-3,-11L1,-5"/>
+    <path transform="rotate(288)" d="M0,-24L3,-17L-3,-11L1,-5"/>
+  </g>
+
+  <g font-family="sans-serif" text-anchor="middle" fill="#111111">
+    <text x="80" y="200" font-size="15" font-weight="bold">Comum</text>
+    <text x="230" y="200" font-size="15" font-weight="bold">Incomum</text>
+    <text x="380" y="200" font-size="15" font-weight="bold">Rara</text>
+    <text x="530" y="200" font-size="15" font-weight="bold">Épica</text>
+    <text x="680" y="200" font-size="15" font-weight="bold">Lendária</text>
+  </g>
+  <g font-family="sans-serif" text-anchor="middle" fill="#555555" font-size="12">
+    <text x="80" y="218">1 fissura</text>
+    <text x="230" y="218">2 fissuras</text>
+    <text x="380" y="218">3 fissuras</text>
+    <text x="530" y="218">4 fissuras</text>
+    <text x="680" y="218">5 fissuras</text>
+  </g>
+
+  <!-- Linha 2: teste de legibilidade em tamanho pequeno -->
+  <g transform="translate(80,262) scale(0.4)" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <circle r="24"/>
+    <path d="M0,-24L3,-17L-3,-11L1,-5"/>
+  </g>
+  <g transform="translate(230,262) scale(0.4)" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <circle r="24"/>
+    <path d="M0,-24L3,-17L-3,-11L1,-5"/>
+    <path transform="rotate(180)" d="M0,-24L3,-17L-3,-11L1,-5"/>
+  </g>
+  <g transform="translate(380,262) scale(0.4)" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <circle r="24"/>
+    <path d="M0,-24L3,-17L-3,-11L1,-5"/>
+    <path transform="rotate(120)" d="M0,-24L3,-17L-3,-11L1,-5"/>
+    <path transform="rotate(240)" d="M0,-24L3,-17L-3,-11L1,-5"/>
+  </g>
+  <g transform="translate(530,262) scale(0.4)" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <circle r="24"/>
+    <path d="M0,-24L3,-17L-3,-11L1,-5"/>
+    <path transform="rotate(90)" d="M0,-24L3,-17L-3,-11L1,-5"/>
+    <path transform="rotate(180)" d="M0,-24L3,-17L-3,-11L1,-5"/>
+    <path transform="rotate(270)" d="M0,-24L3,-17L-3,-11L1,-5"/>
+  </g>
+  <g transform="translate(680,262) scale(0.4)" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <circle r="24"/>
+    <path d="M0,-24L3,-17L-3,-11L1,-5"/>
+    <path transform="rotate(72)" d="M0,-24L3,-17L-3,-11L1,-5"/>
+    <path transform="rotate(144)" d="M0,-24L3,-17L-3,-11L1,-5"/>
+    <path transform="rotate(216)" d="M0,-24L3,-17L-3,-11L1,-5"/>
+    <path transform="rotate(288)" d="M0,-24L3,-17L-3,-11L1,-5"/>
+  </g>
+  <text x="380" y="298" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#555555">Teste de legibilidade em tamanho pequeno</text>
+
+  <!-- Linha 3: variantes de arte -->
+  <g transform="translate(230,372) scale(1.667)" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle r="24"/>
+    <circle r="30"/>
+    <path d="M0,-24L3,-17L-3,-11L1,-5"/>
+    <path transform="rotate(120)" d="M0,-24L3,-17L-3,-11L1,-5"/>
+    <path transform="rotate(240)" d="M0,-24L3,-17L-3,-11L1,-5"/>
+  </g>
+  <g transform="translate(530,372) scale(1.667)" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle r="24"/>
+    <circle cx="0" cy="-5" r="5"/>
+    <path d="M-3,-1L-5,11L5,11L3,-1"/>
+  </g>
+  <g font-family="sans-serif" text-anchor="middle" fill="#111111">
+    <text x="230" y="450" font-size="15" font-weight="bold">Arte alternativa</text>
+    <text x="530" y="450" font-size="15" font-weight="bold">Arte secreta</text>
+  </g>
+  <g font-family="sans-serif" text-anchor="middle" fill="#555555" font-size="12">
+    <text x="230" y="468">símbolo da carta + aro duplo (exemplo: 3 fissuras)</text>
+    <text x="530" y="468">fechadura no lugar das fissuras</text>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpkOTc1YTk0Mi1jOTRhLTRlNjQtOTE0NC01OTdhYTFkNGJiNjEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaMPhQ3I1EHP4KQXWaBHJQSkAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDowZDM4NWRjZC0wNmVhLTQ4ODUtOWMzZS04ZDMwMDc2NTM3YzNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo7Nxc/TJ/g6nq7q5JFLkWEAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggpOrtJxOhz/XqBi8HF8UmBpzb+I8kB0M7zY4neoBLPY2kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaF8m2ynfLPSHy/plMtabKtIAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIGv3of4roYUox31fx3/eg4F2nuYUtA9ewcgM+TJIKaxCZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GRqWZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmQ5NzVhOTQyLWM5NGEtNGU2NC05MTQ0LTU5N2FhMWQ0YmI2MS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmUyZDcyOTY3LTE4ZTAtNDc1ZS04MTU2LWUxNjIwMjFjN2YwOXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCk6u0nE6HP9eoGLwcXxSYGnNv4jyQHQzvNjid6gEs9jaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggLwQR9hw6I6bXx9s8zsnP0Bz5c4Lk63u4etMweH9zTxqiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggakd1+DAC5N77NMtJRGVFky6Uo2f980+aX0+JAmBpTAp0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQG02hT35JsJrysObtDIWq8eeyLEDPY8LER6Sg19IIlaZQProDBmnLgN1l0GVNiJ3z46rNd/1YGZldxF/x0GMk9c=</c2pa:manifest></metadata></svg>
