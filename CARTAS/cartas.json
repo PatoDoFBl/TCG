@@ -1,6 +1,48 @@
 {
   "schema_version": 1,
-  "status": "estrutura_inicial_sem_cartas_aprovadas",
-  "notes": "Campos provisórios; revisar após definição das regras.",
-  "cards": []
+  "status": "prototipos_em_desenvolvimento",
+  "notes": "Dados de jogo e nomes ainda são provisórios; nenhuma habilidade ou atributo desta carta foi aprovado para balanceamento.",
+  "cards": [
+    {
+      "id": "SERPENTE-LUNAR-03-001",
+      "name": "Serpente Lunar",
+      "collector_number": "03/001",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Água",
+      "rarity": "Rara",
+      "stats": {
+        "life": 12
+      },
+      "abilities": [
+        {
+          "name": "Ondas Cortantes",
+          "cost": 2,
+          "description": "Causa 4 de dano a um alvo."
+        },
+        {
+          "name": "Maré Protetora",
+          "cost": 3,
+          "description": "Previne 3 de dano que seria causado nesta rodada."
+        }
+      ],
+      "visual_variants": [
+        {
+          "rarity": "Comum",
+          "treatment": "Arte tradicional em janela menor, com moldura e áreas de informação mais amplas.",
+          "asset": "assets/cartas/serpente-lunar-03-001-comum.png",
+          "asset_status": "gerada_no_chat_pendente_de_upload"
+        },
+        {
+          "rarity": "Rara",
+          "treatment": "Arte expandida, com ilustração ocupando a maior parte da carta.",
+          "asset": "assets/cartas/serpente-lunar-03-001-rara.png",
+          "asset_status": "gerada_no_chat_pendente_de_upload"
+        }
+      ],
+      "design_status": "prototipo_visual",
+      "gameplay_status": "nao_aprovado"
+    }
+  ]
 }
