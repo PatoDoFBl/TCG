@@ -1,12 +1,66 @@
 {
   "schema_version": 1,
   "status": "prototipos_em_desenvolvimento",
-  "notes": "As cartas devem ser referenciadas nas conversas pelo código collector_number, no formato EE/CCC: número da edição com dois dígitos, seguido do número sequencial da carta na edição com três dígitos (ex.: 01/003 = carta 003 da edição 01). edition_number e card_number armazenam separadamente esses componentes. Dados de jogo e nomes ainda são provisórios; nenhuma habilidade ou atributo desta carta foi aprovado para balanceamento. O arquivo de padrão de raridades é a única referência visual autorizada e não deve ser alterado nem reinterpretado.",
+  "notes": "As cartas devem ser referenciadas nas conversas pelo código collector_number, no formato EE/CCC: número da edição com dois dígitos, seguido do número sequencial da carta na edição com três dígitos (ex.: 01/003 = carta 003 da edição 01). edition_number e card_number armazenam separadamente esses componentes. Conteúdo de jogo só está aprovado nos escopos registrados em DECISOES.md; ainda não há testes de balanceamento registrados. O arquivo de padrão de raridades é a única referência visual autorizada e não deve ser alterado nem reinterpretado.",
   "rarity_system": {
     "visual_standard": "CARTAS/padrao_raridades.svg",
     "usage_rule": "Usar o símbolo exatamente como aparece no arquivo de referência. Não redesenhar, reinterpretar ou modificar. Consultar o arquivo para cada raridade e variante."
   },
   "cards": [
+    {
+      "id": "A-COLECIONADORA-01-001",
+      "collector_number": "01/001",
+      "edition_number": "01",
+      "card_number": "001",
+      "name": "A Colecionadora",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Água",
+      "rarity": "Lendária",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 12
+      },
+      "abilities": [
+        {
+          "name": "Ondas Cortantes",
+          "cost": 2,
+          "description": "Causa 4 de dano a um alvo."
+        },
+        {
+          "name": "Maré Protetora",
+          "cost": 3,
+          "description": "Previne 3 de dano causado nesta rodada."
+        }
+      ],
+      "art_treatments": [
+        "Foil",
+        "Full Art",
+        "Arte Alternativa",
+        "Arte Secreta"
+      ],
+      "special_edition": {
+        "name": "Founder Edition",
+        "cosmetic_only": true
+      },
+      "visual_variants": [
+        {
+          "rarity": "Lendária",
+          "treatments": [
+            "Foil",
+            "Full Art",
+            "Arte Alternativa",
+            "Arte Secreta",
+            "Founder Edition"
+          ],
+          "asset": "CARTAS/a-colecionadora-01-001-original.png",
+          "asset_status": "aprovada_para_uso_principal_pelo_proprietario"
+        }
+      ],
+      "design_status": "aprovado_pelo_proprietario",
+      "gameplay_status": "aprovado_pelo_proprietario_para_esta_carta"
+    },
     {
       "id": "SERPENTE-LUNAR-01-003",
       "collector_number": "01/003",
