@@ -44,11 +44,11 @@
         {
           "rarity": "Rara",
           "treatment": "Arte expandida, com ilustração ocupando a maior parte da carta.",
-          "asset": null,
-          "asset_status": "aguardando_versao_final"
+          "asset": "CARTAS/serpente-lunar-01-003-preview.png",
+          "asset_status": "versao_final_visual_aprovada"
         }
       ],
-      "design_status": "prototipo_visual",
+      "design_status": "visual_aprovado",
       "gameplay_status": "nao_aprovado"
     }
   ]
