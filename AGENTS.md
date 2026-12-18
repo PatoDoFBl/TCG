@@ -5,6 +5,7 @@
 - Leia README.md, BIBLIA_DO_JOGO.md e DECISOES.md antes de trabalhar.
 - Consulte os documentos da área relevante.
 - Se houver conflito, sinalize; não escolha silenciosamente.
+- Para cartas, cumpra integralmente [CARTAS/protocolo_de_cartas.md](CARTAS/protocolo_de_cartas.md), que contém regras operacionais obrigatórias.
 
 ## Autoridade
 - O proprietário toma as decisões finais.
@@ -17,7 +18,7 @@
 Quando pertinente, apresente objetivo, funcionamento, vantagens, desvantagens, abusos possíveis, impactos no balanceamento/experiência/produção, alternativas e plano de teste.
 
 ## Integridade
-- Preserve decisões existentes.
+- Preserve decisões existentes e alterações manuais do proprietário.
 - Não copie textos, personagens, artes, nomes proprietários ou elementos distintivos de outros jogos.
 - Referências servem para análise, não reprodução.
 - Não invente resultados de testes ou dados.
