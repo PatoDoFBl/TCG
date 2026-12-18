@@ -1,15 +1,17 @@
 {
   "schema_version": 1,
   "status": "prototipos_em_desenvolvimento",
-  "notes": "As cartas devem ser referenciadas nas conversas pelo código collector_number. Dados de jogo e nomes ainda são provisórios; nenhuma habilidade ou atributo desta carta foi aprovado para balanceamento. O arquivo de padrão de raridades é a única referência visual autorizada e não deve ser alterado nem reinterpretado.",
+  "notes": "As cartas devem ser referenciadas nas conversas pelo código collector_number, no formato EE/CCC: número da edição com dois dígitos, seguido do número sequencial da carta na edição com três dígitos (ex.: 01/003 = carta 003 da edição 01). edition_number e card_number armazenam separadamente esses componentes. Dados de jogo e nomes ainda são provisórios; nenhuma habilidade ou atributo desta carta foi aprovado para balanceamento. O arquivo de padrão de raridades é a única referência visual autorizada e não deve ser alterado nem reinterpretado.",
   "rarity_system": {
     "visual_standard": "CARTAS/padrao_raridades.svg",
     "usage_rule": "Usar o símbolo exatamente como aparece no arquivo de referência. Não redesenhar, reinterpretar ou modificar. Consultar o arquivo para cada raridade e variante."
   },
   "cards": [
     {
-      "id": "SERPENTE-LUNAR-03-001",
-      "collector_number": "03/001",
+      "id": "SERPENTE-LUNAR-01-003",
+      "collector_number": "01/003",
+      "edition_number": "01",
+      "card_number": "003",
       "name": "Serpente Lunar",
       "collection": "1ª Coleção",
       "edition": "1ª Edição",
