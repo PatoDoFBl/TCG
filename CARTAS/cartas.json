@@ -4,47 +4,57 @@
   "notes": "Dados de jogo e nomes ainda são provisórios; nenhuma habilidade ou atributo desta carta foi aprovado para balanceamento.",
   "rarity_system": {
     "visual_standard": "CARTAS/padrao_raridades.svg",
+    "defining_rule": "A raridade principal é definida exclusivamente pela quantidade de fissuras no símbolo circular.",
     "rarity_levels": [
       {
         "name": "Comum",
         "order": 1,
-        "symbol": "circulo_com_uma_fissura"
+        "fissures": 1,
+        "symbol": "circulo_com_1_fissura"
       },
       {
         "name": "Incomum",
         "order": 2,
-        "symbol": "circulo_com_duas_fissuras"
+        "fissures": 2,
+        "symbol": "circulo_com_2_fissuras"
       },
       {
         "name": "Rara",
         "order": 3,
-        "symbol": "circulo_com_tres_fissuras"
+        "fissures": 3,
+        "symbol": "circulo_com_3_fissuras"
       },
       {
         "name": "Épica",
         "order": 4,
-        "symbol": "circulo_com_quatro_fissuras"
+        "fissures": 4,
+        "symbol": "circulo_com_4_fissuras"
       },
       {
         "name": "Lendária",
         "order": 5,
-        "symbol": "circulo_com_multiplas_fissuras"
+        "fissures": 5,
+        "symbol": "circulo_com_5_fissuras"
       }
     ],
     "miniature_symbols": true,
     "special_variants": [
       {
         "name": "Arte alternativa",
-        "symbol": "circulo_duplo_com_fissuras",
-        "classification": "variante_especial"
+        "classification": "variante_visual_especial",
+        "symbol": "emblema_ornamental_de_aro_duplo",
+        "rarity_level": false,
+        "notes": "Tratamento visual especial; não constitui um sexto nível de raridade."
       },
       {
         "name": "Arte secreta",
-        "symbol": "circulo_com_simbolo_de_fechadura",
-        "classification": "variante_especial"
+        "classification": "variante_visual_especial",
+        "symbol": "abertura_vazada_em_forma_de_fechadura",
+        "rarity_level": false,
+        "notes": "Representada por uma abertura de chave/fechadura dentro do círculo."
       }
     ],
-    "notes": "Os cinco níveis de raridade usam os símbolos circulares com fissuras mostrados no guia visual. Arte alternativa e Arte secreta são variantes especiais representadas separadamente, conforme a referência visual do criador."
+    "notes": "Os símbolos em miniatura devem preservar a contagem de fissuras e continuar distinguíveis."
   },
   "cards": [
     {
