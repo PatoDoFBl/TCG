@@ -1,24 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="900" viewBox="0 0 1280 900">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="900" viewBox="0 0 1280 900" role="img" aria-labelledby="title desc">
+<title id="title">Padrão oficial de símbolos de raridade</title>
+<desc id="desc">Cinco raridades indicadas por uma a cinco fissuras no círculo. Arte alternativa usa um emblema especial de aro duplo. Arte secreta usa uma abertura em forma de fechadura.</desc>
 <rect width="1280" height="900" fill="#171717"/>
 <g fill="none" stroke="#f4f4f4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-<!-- rarity emblems: same circular base, increasing fractures -->
+<!-- Cada caminho representa exatamente UMA fissura. -->
 <g transform="translate(130 145)"><circle r="75"/><path d="M-8 -72 L8 -48 L-7 -28 L13 -4"/></g>
 <g transform="translate(370 145)"><circle r="75"/><path d="M-8 -72 L8 -48 L-7 -28 L13 -4 M8 72 L-8 48 L7 28 L-13 4"/></g>
 <g transform="translate(610 145)"><circle r="75"/><path d="M-8 -72 L8 -48 L-7 -28 L13 -4 M-72 -8 L-48 8 L-28 -7 L-4 13 M8 72 L-8 48 L7 28 L-13 4"/></g>
 <g transform="translate(850 145)"><circle r="75"/><path d="M-8 -72 L8 -48 L-7 -28 L13 -4 M-72 -8 L-48 8 L-28 -7 L-4 13 M8 72 L-8 48 L7 28 L-13 4 M72 8 L48 -8 L28 7 L4 -13"/></g>
-<g transform="translate(1090 145)"><circle r="75"/><path d="M-8 -72 L8 -48 L-7 -28 L13 -4 M-72 -8 L-48 8 L-28 -7 L-4 13 M8 72 L-8 48 L7 28 L-13 4 M72 8 L48 -8 L28 7 L4 -13 M-45 -60 L-30 -40 L-48 -25 M45 60 L30 40 L48 25"/></g>
-<!-- miniature symbols -->
+<g transform="translate(1090 145)"><circle r="75"/><path d="M-8 -72 L8 -48 L-7 -28 L13 -4 M-72 -8 L-48 8 L-28 -7 L-4 13 M8 72 L-8 48 L7 28 L-13 4 M72 8 L48 -8 L28 7 L4 -13 M-55 -50 L-34 -39 L-43 -17 L-20 -5"/></g>
+<!-- Versões miniatura: repetem exatamente os mesmos cinco símbolos. -->
 <g transform="translate(130 470) scale(.35)"><circle r="75"/><path d="M-8 -72 L8 -48 L-7 -28 L13 -4"/></g>
 <g transform="translate(370 470) scale(.35)"><circle r="75"/><path d="M-8 -72 L8 -48 L-7 -28 L13 -4 M8 72 L-8 48 L7 28 L-13 4"/></g>
 <g transform="translate(610 470) scale(.35)"><circle r="75"/><path d="M-8 -72 L8 -48 L-7 -28 L13 -4 M-72 -8 L-48 8 L-28 -7 L-4 13 M8 72 L-8 48 L7 28 L-13 4"/></g>
 <g transform="translate(850 470) scale(.35)"><circle r="75"/><path d="M-8 -72 L8 -48 L-7 -28 L13 -4 M-72 -8 L-48 8 L-28 -7 L-4 13 M8 72 L-8 48 L7 28 L-13 4 M72 8 L48 -8 L28 7 L4 -13"/></g>
-<g transform="translate(1090 470) scale(.35)"><circle r="75"/><path d="M-8 -72 L8 -48 L-7 -28 L13 -4 M-72 -8 L-48 8 L-28 -7 L-4 13 M8 72 L-8 48 L7 28 L-13 4 M72 8 L48 -8 L28 7 L4 -13 M-45 -60 L-30 -40 L-48 -25 M45 60 L30 40 L48 25"/></g>
-<!-- special variants -->
-<g transform="translate(380 730)"><circle r="83"/><circle r="65"/><path d="M-8 -80 L8 -55 L-7 -33 L13 -8 M-78 -8 L-54 8 L-33 -7 L-8 13 M8 80 L-8 55 L7 33 L-13 8"/></g>
-<g transform="translate(900 730)"><circle r="83"/><path d="M0 -38 C-27 -38 -31 -3 0 10 C31 -3 27 -38 0 -38 Z M-13 10 L-20 49 L20 49 L13 10"/></g>
+<g transform="translate(1090 470) scale(.35)"><circle r="75"/><path d="M-8 -72 L8 -48 L-7 -28 L13 -4 M-72 -8 L-48 8 L-28 -7 L-4 13 M8 72 L-8 48 L7 28 L-13 4 M72 8 L48 -8 L28 7 L4 -13 M-55 -50 L-34 -39 L-43 -17 L-20 -5"/></g>
+<!-- Arte alternativa: variante ornamental, não é um sexto nível de raridade. -->
+<g transform="translate(380 730)"><circle r="83"/><circle r="66"/><path d="M-8 -63 L8 -42 L-7 -24 L13 -3 M-63 -8 L-42 8 L-24 -7 L-3 13 M8 63 L-8 42 L7 24 L-13 3"/><path d="M0 -96 V-86 M96 0 H86 M0 96 V86 M-96 0 H-86"/></g>
+<!-- Arte secreta: o círculo contém uma abertura vazada em formato de fechadura. -->
+<g transform="translate(900 730)"><circle r="83"/><path d="M0 -42 C-15 -42 -25 -31 -25 -17 C-25 -5 -18 4 -8 9 L-17 49 H17 L8 9 C18 4 25 -5 25 -17 C25 -31 15 -42 0 -42 Z" fill="#171717" stroke="#f4f4f4"/></g>
 </g>
 <g fill="#e7e7e7" font-family="Arial,sans-serif" font-size="34" text-anchor="middle">
 <text x="130" y="285">Comum</text><text x="370" y="285">Incomum</text><text x="610" y="285">Rara</text><text x="850" y="285">Épica</text><text x="1090" y="285">Lendária</text>
-<text x="610" y="555">Em tamanho miniatura</text>
-<text x="380" y="855">Arte alternativa</text><text x="900" y="855">Arte secreta</text>
+<text x="610" y="555">Em tamanho miniatura</text><text x="380" y="855">Arte alternativa</text><text x="900" y="855">Arte secreta</text>
 </g></svg>
