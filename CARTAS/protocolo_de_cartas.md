@@ -20,9 +20,14 @@
 - Não deduza raridade a partir do tratamento artístico.
 
 ## 3. Identificação e banco de dados
-- Nas conversas, use prioritariamente o código da carta informado pelo proprietário (ex.: `03/001`); não force nomes internos longos.
-- Preserve o código de coleção/numeração exatamente como aprovado.
-- Mantenha separados: código, nome, coleção, edição, raridade, tratamento artístico/variante, elemento/tipo, atributos, habilidades e status de aprovação.
+- O código de colecionador segue obrigatoriamente o formato **EE/CCC**.
+- **EE** é o número da edição, sempre representado por dois dígitos.
+- **CCC** é o número sequencial da carta dentro daquela edição, sempre representado por três dígitos.
+- Exemplo: **01/003** identifica a carta **003** da edição **01**. O primeiro componente nunca é o número da carta.
+- Armazene os componentes separadamente (número da edição e número da carta) além do código combinado, para evitar inversões e facilitar filtros/ordenação.
+- Nas conversas, use prioritariamente o código da carta informado pelo proprietário (ex.: `01/003`); não force nomes internos longos.
+- Preserve o código de edição/numeração exatamente como aprovado.
+- Mantenha separados: código, número da edição, número da carta, nome, coleção, edição, raridade, tratamento artístico/variante, elemento/tipo, atributos, habilidades e status de aprovação.
 - Não registre arte provisória como imagem final. Só adicione a imagem definitiva ao banco de dados depois da aprovação explícita do proprietário.
 - Não invente caminho de arquivo, status de upload, commit ou link. Verifique que o arquivo existe no repositório antes de marcar como armazenado.
 - Não invente créditos de ilustrador, artista, estúdio ou autoria. Só inclua créditos fornecidos ou aprovados pelo proprietário.
