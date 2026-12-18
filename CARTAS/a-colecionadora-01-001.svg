@@ -3,43 +3,43 @@
      width="630" height="882" viewBox="0 0 630 882"
      role="img" aria-labelledby="card-title card-desc">
   <title id="card-title">A Colecionadora — 01/001</title>
-  <desc id="card-desc">Carta Lendária Founder Edition, com arte principal preservada e tratamentos cosméticos Foil, Full Art, Arte Alternativa e Arte Secreta.</desc>
+  <desc id="card-desc">A Colecionadora, carta 01/001 de tipo Arcano, com a ilustração fornecida como arte principal.</desc>
 
   <defs>
     <linearGradient id="outerFrame" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#07182f"/>
-      <stop offset=".48" stop-color="#12365f"/>
-      <stop offset="1" stop-color="#06132a"/>
+      <stop offset="0" stop-color="#26123f"/>
+      <stop offset=".48" stop-color="#553185"/>
+      <stop offset="1" stop-color="#170d29"/>
     </linearGradient>
     <linearGradient id="silverFrame" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#c4d0d6"/>
-      <stop offset=".5" stop-color="#eef3f1"/>
-      <stop offset="1" stop-color="#9dafb9"/>
+      <stop offset="0" stop-color="#c9b9de"/>
+      <stop offset=".5" stop-color="#f4effb"/>
+      <stop offset="1" stop-color="#a691c0"/>
     </linearGradient>
     <linearGradient id="bluePanel" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#163f70"/>
-      <stop offset=".58" stop-color="#0b2d55"/>
-      <stop offset="1" stop-color="#071a35"/>
+      <stop offset="0" stop-color="#633a9b"/>
+      <stop offset=".58" stop-color="#3c215f"/>
+      <stop offset="1" stop-color="#231438"/>
     </linearGradient>
     <linearGradient id="moonBadge" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#fffdf3"/>
-      <stop offset=".5" stop-color="#a9bed1"/>
-      <stop offset="1" stop-color="#edf8ff"/>
+      <stop offset="0" stop-color="#fffaff"/>
+      <stop offset=".5" stop-color="#c4a9e3"/>
+      <stop offset="1" stop-color="#f1e7ff"/>
     </linearGradient>
     <linearGradient id="foilSheen" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#80f2ff" stop-opacity=".04"/>
-      <stop offset=".28" stop-color="#d89cff" stop-opacity=".24"/>
-      <stop offset=".52" stop-color="#fff7a8" stop-opacity=".1"/>
-      <stop offset=".74" stop-color="#7fffe2" stop-opacity=".22"/>
-      <stop offset="1" stop-color="#80f2ff" stop-opacity=".04"/>
+      <stop offset="0" stop-color="#b58cff" stop-opacity=".05"/>
+      <stop offset=".28" stop-color="#f09bff" stop-opacity=".24"/>
+      <stop offset=".52" stop-color="#fff0c8" stop-opacity=".1"/>
+      <stop offset=".74" stop-color="#a58dff" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#b58cff" stop-opacity=".05"/>
     </linearGradient>
     <pattern id="foilLines" width="18" height="18" patternUnits="userSpaceOnUse"
              patternTransform="rotate(35)">
-      <path d="M0 0 V18" stroke="#ffffff" stroke-opacity=".16" stroke-width="1"/>
+      <path d="M0 0 V18" stroke="#f3e7ff" stroke-opacity=".2" stroke-width="1"/>
     </pattern>
     <filter id="frameShadow" x="-12%" y="-8%" width="124%" height="116%">
       <feDropShadow dx="0" dy="7" stdDeviation="7"
-                    flood-color="#031020" flood-opacity=".42"/>
+                    flood-color="#140823" flood-opacity=".55"/>
     </filter>
     <clipPath id="cardInterior">
       <rect x="18" y="18" width="594" height="846" rx="20"/>
@@ -66,20 +66,20 @@
           fill="url(#foilLines)" opacity=".55"/>
     <path d="M18 18 H612 V195
              Q440 238 270 186 Q132 145 18 204 Z"
-          fill="#06162c" opacity=".58"/>
+          fill="#201331" opacity=".58"/>
     <path d="M18 505 Q315 467 612 508 V864 H18 Z"
-          fill="#06162c" opacity=".36"/>
+          fill="#201331" opacity=".36"/>
   </g>
 
   <g id="card-frame">
     <rect x="14" y="14" width="602" height="854" rx="24"
           fill="none" stroke="url(#silverFrame)" stroke-width="5"/>
     <rect x="23" y="23" width="584" height="836" rx="18"
-          fill="none" stroke="#d7e5ec" stroke-opacity=".72" stroke-width="1.5"/>
+          fill="none" stroke="#e5d6f5" stroke-opacity=".72" stroke-width="1.5"/>
     <path d="M38 43 Q315 18 592 43"
-          fill="none" stroke="#d9e3e8" stroke-opacity=".58" stroke-width="2"/>
+          fill="none" stroke="#eadff7" stroke-opacity=".58" stroke-width="2"/>
     <path d="M38 839 Q315 864 592 839"
-          fill="none" stroke="#d9e3e8" stroke-opacity=".48" stroke-width="2"/>
+          fill="none" stroke="#eadff7" stroke-opacity=".48" stroke-width="2"/>
   </g>
 
   <g id="header">
@@ -95,46 +95,44 @@
           fill="none" stroke="#b9cfdd" stroke-opacity=".62" stroke-width="1.5"/>
     <text x="58" y="91" class="sans"
           font-size="11" font-weight="800" letter-spacing="2.2"
-          fill="#a9c2d2">CRIATURA · ÁGUA</text>
+        fill="#e1caff">CRIATURA · ARCANO</text>
     <text x="58" y="137" class="serif" font-size="32" font-weight="700"
-          fill="#fffdf2">A Colecionadora</text>
+        fill="#fffaff">A Colecionadora</text>
 
     <g id="life-medallion">
-      <circle cx="526" cy="104" r="57" fill="#06162c"
+    <circle cx="526" cy="104" r="57" fill="#211332"
               stroke="url(#silverFrame)" stroke-width="5"/>
       <circle cx="526" cy="104" r="46" fill="url(#moonBadge)"
-              stroke="#173653" stroke-width="2"/>
+            stroke="#513774" stroke-width="2"/>
       <path d="M538 70
                C516 78 508 100 518 120
                C526 137 546 142 560 129
                C548 136 534 127 531 116
                C527 103 534 88 548 84
                C545 75 542 72 538 70 Z"
-            fill="#6f91aa" opacity=".42"/>
+            fill="#735b91" opacity=".36"/>
       <text x="526" y="98" text-anchor="middle" class="sans"
             font-size="9" font-weight="800" letter-spacing="1.2"
-            fill="#557187">VIDA</text>
+            fill="#624a7d">VIDA</text>
       <text x="526" y="131" text-anchor="middle" class="serif"
-            font-size="32" font-weight="800" fill="#11243c">12</text>
+            font-size="27" font-weight="800" fill="#37234e">—</text>
     </g>
   </g>
 
   <g id="identification">
     <g id="element">
       <path d="M36 168 H188 L208 183 L188 198 H36 Z"
-            fill="#dfeaec" stroke="#91a8b7" stroke-width="1.5"/>
-      <circle cx="58" cy="183" r="13" fill="#82b6c6" stroke="#41697c" stroke-width="1.5"/>
+            fill="#eee7f6" stroke="#a78fc3" stroke-width="1.5"/>
+      <circle cx="58" cy="183" r="13" fill="#a884cf" stroke="#604681" stroke-width="1.5"/>
       <path d="M58 173 C65 178 65 188 58 193 C51 188 51 178 58 173 Z"
-            fill="#effbff"/>
+            fill="#f7efff"/>
       <text x="78" y="188" class="sans ink"
-            font-size="14" font-weight="800">ÁGUA</text>
+            font-size="14" font-weight="800">ARCANO</text>
     </g>
     <g id="rarity">
       <path d="M422 168 H574 L594 183 L574 198 H422 L402 183 Z"
-            fill="#dfeaec" stroke="#91a8b7" stroke-width="1.5"/>
-      <text x="428" y="188" class="sans ink"
-            font-size="10" font-weight="800" letter-spacing=".6">LENDÁRIA</text>
-      <g id="rarity-symbol-lendaria" transform="translate(562,183) scale(0.4)"
+            fill="#eee7f6" stroke="#a78fc3" stroke-width="1.5"/>
+      <g id="rarity-symbol-lendaria" transform="translate(514,183) scale(0.4)"
          fill="none" stroke="#111111" stroke-width="3"
          stroke-linecap="round" stroke-linejoin="round">
         <circle r="24"/>
@@ -144,6 +142,13 @@
         <path transform="rotate(216)" d="M0,-24L3,-17L-3,-11L1,-5"/>
         <path transform="rotate(288)" d="M0,-24L3,-17L-3,-11L1,-5"/>
       </g>
+      <g id="first-edition-symbol" transform="translate(560,183) scale(0.38)"
+         fill="none" stroke="#365e85" stroke-width="3"
+         stroke-linecap="round" stroke-linejoin="round">
+        <path d="M0,-33 L27,-18 L27,18 L0,33 L-27,18 L-27,-18 Z"/>
+        <path d="M0,-26 L21,-14 L21,14 L0,26 L-21,14 L-21,-14 Z" stroke-width="1.5"/>
+        <path d="M-7,-11 H7 M0,-11 V13 M-7,13 H7"/>
+      </g>
     </g>
   </g>
 
@@ -152,79 +157,63 @@
              Q560 532 560 550 V784
              Q560 802 542 802 H88
              Q70 802 70 784 Z"
-          fill="#07182f" fill-opacity=".94"
+          fill="#241437" fill-opacity=".94"
           stroke="url(#silverFrame)" stroke-width="5"/>
     <path d="M78 540 H536 Q552 540 552 558 V776
              Q552 792 536 792 H94 Q78 792 78 776 Z"
-          fill="#f3f2e8" fill-opacity=".95"
-          stroke="#97abb4" stroke-width="1.5"/>
-
-    <g id="treatment-badges" class="sans" font-weight="800">
-      <rect x="88" y="548" width="58" height="23" rx="11"
-            fill="#fff4d6" stroke="#b78c48"/>
-      <text x="117" y="563" text-anchor="middle" font-size="8" fill="#76541e">FOIL</text>
-      <rect x="152" y="548" width="70" height="23" rx="11"
-            fill="#e2f0f3" stroke="#7399a7"/>
-      <text x="187" y="563" text-anchor="middle" font-size="8" fill="#274b5b">FULL ART</text>
-      <rect x="228" y="548" width="120" height="23" rx="11"
-            fill="#e2f0f3" stroke="#7399a7"/>
-      <text x="288" y="563" text-anchor="middle" font-size="8" fill="#274b5b">ARTE ALTERNATIVA</text>
-      <rect x="354" y="548" width="150" height="23" rx="11"
-            fill="#f6edce" stroke="#b48b45"/>
-      <g id="secret-art-symbol" transform="translate(367,559.5) scale(0.25)"
-         fill="none" stroke="#111111" stroke-width="1.8"
-         stroke-linecap="round" stroke-linejoin="round">
-        <circle r="24"/>
-        <circle cx="0" cy="-5" r="5"/>
-        <path d="M-3,-1L-5,11L5,11L3,-1"/>
-      </g>
-      <text x="435" y="563" text-anchor="middle" font-size="8" fill="#76541e">ARTE SECRETA</text>
-    </g>
+          fill="#f3eef9" fill-opacity=".96"
+          stroke="#aa94c2" stroke-width="1.5"/>
 
     <g id="power-1">
       <circle cx="112" cy="632" r="22"
-              fill="#123858" stroke="#86aabd" stroke-width="2"/>
+              fill="#49306b" stroke="#b99ade" stroke-width="2"/>
       <path d="M112 617 L120 629 L112 641 L104 629 Z"
-            fill="#ccecf4" stroke="#eefcff" stroke-width="1"/>
-      <text x="150" y="627" class="serif ink"
-            font-size="21" font-weight="800">Ondas Cortantes</text>
-      <text x="150" y="658" class="sans ink"
-            font-size="16" font-weight="600">Causa 4 de dano a um alvo.</text>
-      <g id="cost-1">
+            fill="#eadcff" stroke="#f8f2ff" stroke-width="1"/>
+      <text x="150" y="586" class="serif ink"
+            font-size="19" font-weight="800">Acervo Oculto</text>
+      <text x="150" y="608" class="sans ink" font-size="12" font-weight="600">
+        <tspan x="150" dy="0">Prepare 1 Item da mão, virado para baixo; o oponente</tspan>
+        <tspan x="150" dy="15">sabe que há um Item, mas não sua identidade nem efeito.</tspan>
+        <tspan x="150" dy="15">Ative manualmente ou pela condição; revele e resolva.</tspan>
+        <tspan x="150" dy="15">Descarte conforme as regras normais de Itens.</tspan>
+        <tspan x="150" dy="15">Limite sugerido: máximo de 1 Item oculto preparado.</tspan>
+      </text>
+      <g id="power-type-1">
         <path d="M504 607 H552 L572 632 L552 657 H504 L484 632 Z"
-              fill="#092744" stroke="#91aabd" stroke-width="2"/>
-        <text x="528" y="637" text-anchor="middle" class="serif"
-              font-size="24" font-weight="800" fill="#f7fbff">2</text>
-        <text x="528" y="671" text-anchor="middle" class="sans muted"
-              font-size="8" font-weight="800" letter-spacing=".5">FAGULHAS</text>
+              fill="#35204f" stroke="#b49ad2" stroke-width="2"/>
+        <text x="528" y="636" text-anchor="middle" class="sans"
+              font-size="8" font-weight="800" fill="#f5edff">PASSIVA</text>
       </g>
     </g>
 
     <g id="power-2">
       <circle cx="112" cy="735" r="22"
-              fill="#123858" stroke="#86aabd" stroke-width="2"/>
+              fill="#49306b" stroke="#b99ade" stroke-width="2"/>
       <circle cx="112" cy="735" r="10" fill="none"
-              stroke="#d9eff4" stroke-width="2"/>
+              stroke="#eadcff" stroke-width="2"/>
       <path d="M102 735 Q112 723 122 735 Q112 747 102 735 Z"
-            fill="#83bdc9"/>
-      <text x="150" y="730" class="serif ink"
-            font-size="21" font-weight="800">Maré Protetora</text>
-      <text x="150" y="761" class="sans ink"
-            font-size="15" font-weight="600">Previne 3 de dano causado nesta rodada.</text>
-      <g id="cost-2">
+            fill="#b68edb"/>
+      <text x="150" y="686" class="serif ink"
+            font-size="19" font-weight="800">Lacre de Contenção</text>
+      <text x="150" y="708" class="sans ink" font-size="12" font-weight="600">
+        <tspan x="150" dy="0">Quando a criatura adversária declarar um ataque,</tspan>
+        <tspan x="150" dy="15">revele 1 Item oculto e ative-o como resposta, seguindo</tspan>
+        <tspan x="150" dy="15">condição e custo normais. O efeito pode reduzir o dano</tspan>
+        <tspan x="150" dy="15">à criatura defendida sem cancelar o ataque.</tspan>
+        <tspan x="150" dy="15">Limite sugerido: 1 reação por rodada.</tspan>
+      </text>
+      <g id="power-type-2">
         <path d="M504 710 H552 L572 735 L552 760 H504 L484 735 Z"
-              fill="#092744" stroke="#91aabd" stroke-width="2"/>
-        <text x="528" y="740" text-anchor="middle" class="serif"
-              font-size="24" font-weight="800" fill="#f7fbff">3</text>
-        <text x="528" y="774" text-anchor="middle" class="sans muted"
-              font-size="8" font-weight="800" letter-spacing=".5">FAGULHAS</text>
+              fill="#35204f" stroke="#b49ad2" stroke-width="2"/>
+        <text x="528" y="739" text-anchor="middle" class="sans"
+              font-size="7.5" font-weight="800" fill="#f5edff">REATIVO</text>
       </g>
     </g>
   </g>
 
   <g id="footer">
     <path d="M34 808 Q315 778 596 808 V842 H34 Z"
-          fill="#07182f" fill-opacity=".96"/>
+          fill="#241437" fill-opacity=".96"/>
     <path d="M34 808 Q315 778 596 808"
           fill="none" stroke="url(#silverFrame)" stroke-width="3"/>
     <text x="49" y="839" class="serif"

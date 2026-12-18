@@ -7,13 +7,13 @@ Somente decisões explicitamente aprovadas pelo proprietário entram aqui.
 ### CARTA-001 — A Colecionadora, 01/001
 - **Status:** APROVADO — escopo específico desta carta
 - **Data:** 18/12/2026
-- **Decisão:** A Colecionadora é a primeira carta da edição 01 (`01/001`) e tem raridade Lendária. A versão Founder Edition é cosmética. A variante Arte Secreta acumula os tratamentos Foil, Full Art e Arte Alternativa; nenhum desses tratamentos altera atributos, poderes ou legalidade competitiva.
-- **Poderes preservados:** Ondas Cortantes (custo 2; causa 4 de dano a um alvo) e Maré Protetora (custo 3; previne 3 de dano causado nesta rodada), conforme a imagem fornecida pelo proprietário.
-- **Arte:** Preservar a ilustração da imagem fornecida como arte principal.
+- **Decisão:** A Colecionadora é a primeira carta da edição 01 (`01/001`), com raridade-base Lendária e tipo Arcano (provisório). Founder Edition é exclusivamente cosmética. A versão Arte Secreta acumula Foil, Full Art e Arte Alternativa; esses tratamentos não alteram atributos, poderes ou legalidade competitiva. A versão comum da personagem poderá ser adicionada depois como variante cosmética da mesma carta, sem novo código.
+- **Poderes aprovados em conceito:** Acervo Oculto (passiva) prepara Itens normais virados para baixo, mantendo identidade e efeito ocultos do oponente até a ativação; Lacre de Contenção (reativo) revela e ativa um Item preparado quando a criatura adversária declara um ataque, na janela anterior à resolução do dano, para que o efeito do Item possa reduzi-lo sem cancelar automaticamente o ataque.
+- **Arte e identificadores:** Usar a imagem fornecida como arte principal. Exibir o símbolo oficial Lendário sem o rótulo textual e o pequeno símbolo hexagonal First Edition; o selo Founder Edition também é cosmético.
 - **Motivo:** Solicitação explícita do proprietário para implementar a carta e seus tratamentos cosméticos.
 - **Alternativas consideradas:** Não registradas.
-- **Impactos/documentos afetados:** `CARTAS/cartas.json`, `CARTAS/modelo_de_carta.md`, `CARTAS/template_base.svg` e os arquivos próprios de arte da carta.
-- **Escopo/revisão futura:** Os custos 2 e 3 são específicos desta carta e estão dentro da faixa 1–3 proposta na Bíblia; isso não aprova a escala global de Fagulhas, seus limites ou regras de uso. Revisar a carta após testes de balanceamento.
+- **Impactos/documentos afetados:** `CARTAS/cartas.json`, `CARTAS/modelo_de_carta.md`, `CARTAS/template_base.svg`, `REGRAS/README.md` e `REGRAS/itens_ocultos_proposta.md`.
+- **Escopo/revisão futura:** Vida, custos numéricos e limites mecânicos não foram aprovados. As propostas de custo/limite e o procedimento mínimo para Itens ocultos estão separados em `REGRAS/itens_ocultos_proposta.md`; não aprovam regras gerais de Fagulhas, Itens, turnos ou combate.
 
 ### NUM-001 — Convenção de numeração de cartas
 - **Status:** APROVADO

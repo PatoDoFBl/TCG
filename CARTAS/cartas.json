@@ -16,24 +16,36 @@
       "collection": "1ª Coleção",
       "edition": "1ª Edição",
       "type": "criatura",
-      "element": "Água",
+      "element": "Arcano",
+      "element_status": "provisorio",
       "rarity": "Lendária",
       "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
       "stats": {
-        "life": 12
+        "life": null
       },
+      "stats_status": "em_aberto",
       "abilities": [
         {
-          "name": "Ondas Cortantes",
-          "cost": 2,
-          "description": "Causa 4 de dano a um alvo."
+          "name": "Acervo Oculto",
+          "type": "passiva",
+          "cost": null,
+          "cost_note": "Sem custo próprio definido; o Item segue seu custo normal.",
+          "description": "Prepare Itens normais da mão virados para baixo. O oponente sabe que há um Item preparado, mas não sua identidade nem seu efeito. Ele pode ser ativado manualmente ou por sua condição; revele-o, resolva seu efeito e depois descarte-o ou retire-o pelas regras normais de Itens."
         },
         {
-          "name": "Maré Protetora",
-          "cost": 3,
-          "description": "Previne 3 de dano causado nesta rodada."
+          "name": "Lacre de Contenção",
+          "type": "reativo",
+          "cost": null,
+          "cost_note": "Ativa o Item preparado pelo custo normal dele; nenhum custo numérico adicional foi definido.",
+          "description": "Quando a criatura adversária declarar um ataque, revele um Item oculto preparado e ative-o como resposta. O efeito pode reduzir o dano à criatura defendida, sem cancelar automaticamente o ataque."
         }
       ],
+      "balance_proposal": {
+        "status": "proposta_em_teste",
+        "max_hidden_items_prepared": 1,
+        "max_reactions_per_round": 1,
+        "item_cost": "Usar o custo normal do Item; não adicionar custo numérico próprio aos poderes."
+      },
       "art_treatments": [
         "Foil",
         "Full Art",
@@ -42,6 +54,10 @@
       ],
       "special_edition": {
         "name": "Founder Edition",
+        "cosmetic_only": true
+      },
+      "edition_marker": {
+        "name": "First Edition",
         "cosmetic_only": true
       },
       "visual_variants": [
@@ -59,7 +75,7 @@
         }
       ],
       "design_status": "aprovado_pelo_proprietario",
-      "gameplay_status": "aprovado_pelo_proprietario_para_esta_carta"
+      "gameplay_status": "conceitos_aprovados_balanceamento_em_teste"
     },
     {
       "id": "SERPENTE-LUNAR-01-003",
