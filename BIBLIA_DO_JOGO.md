@@ -47,8 +47,8 @@ Ideias trazidas pelo Claude ou desenvolvidas como hipóteses para avaliação. N
 
 ### Escopo inicial de cartas
 - Testar um set de 60 criaturas: 36 de tipo único (9 por tipo) e 24 de tipo duplo.
-- Com quatro tipos existem **seis** pares distintos de tipos; distribuir 24 cartas igualmente significaria quatro criaturas por par. A contagem de dez combinações apresentada na conversa não corresponde a pares de quatro tipos.
-- A proposta de expandir para seis a dez tipos exige revisar a matriz de combinações: existem 15 pares com seis tipos, 28 com oito e 45 com dez. Não é necessário preencher todas as combinações.
+- Com quatro tipos existem **seis** pares distintos; distribuir 24 cartas igualmente significaria quatro criaturas por par. Portanto, são dez combinações no total se contarmos também os quatro tipos simples (4 simples + 6 pares).
+- A contagem apresentada para expansões está matematicamente correta se representar tipos simples + pares duplos: 21 combinações com seis tipos (6 + 15 pares), 36 com oito (8 + 28) e 55 com dez (10 + 45). Não é necessário preencher todas as combinações.
 
 ### Ritmo e recurso
 - Alvo provisório de aproximadamente 15 minutos por partida.
