@@ -1,0 +1,40 @@
+name: Validate status markers
+
+on:
+  pull_request:
+    paths:
+      - "*.md"
+      - "REGRAS/**"
+      - "CARTAS/**"
+      - "UNIVERSO/**"
+      - "BALANCEAMENTO/**"
+      - "IDEIAS/**"
+      - "BETA/**"
+      - "scripts/validate-status-markers.js"
+  push:
+    branches:
+      - main
+    paths:
+      - "*.md"
+      - "REGRAS/**"
+      - "CARTAS/**"
+      - "UNIVERSO/**"
+      - "BALANCEAMENTO/**"
+      - "IDEIAS/**"
+      - "BETA/**"
+      - "scripts/validate-status-markers.js"
+
+jobs:
+  validate-status:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Validate status markers
+        run: node scripts/validate-status-markers.js
