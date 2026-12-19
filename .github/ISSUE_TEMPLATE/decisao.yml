@@ -1,0 +1,93 @@
+name: Proposta de decisão
+description: Avaliar uma hipótese antes de adicionar uma decisão em DECISOES.md
+title: "[PROPOSTA] "
+labels:
+  - proposta
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Esta issue registra uma proposta. O texto não aprova automaticamente uma regra.
+
+  - type: textarea
+    id: objetivo
+    attributes:
+      label: Objetivo
+      description: Qual problema esta decisão resolve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposta
+    attributes:
+      label: Proposta
+      description: Descreva a opção concreta, seus limites e seu estado.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: Alternativas
+      description: Liste ao menos duas opções viáveis.
+    validations:
+      required: true
+
+  - type: textarea
+    id: vantagens
+    attributes:
+      label: Vantagens
+    validations:
+      required: true
+
+  - type: textarea
+    id: desvantagens
+    attributes:
+      label: Desvantagens e riscos
+    validations:
+      required: true
+
+  - type: textarea
+    id: abusos
+    attributes:
+      label: Abusos possíveis
+    validations:
+      required: false
+
+  - type: textarea
+    id: plano
+    attributes:
+      label: Plano de teste
+      description: Inclua variáveis iguais, métrica e amostra mínima.
+    validations:
+      required: true
+
+  - type: textarea
+    id: pendencias
+    attributes:
+      label: Pendências
+      description: O que ainda não está decidido?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: status
+    attributes:
+      label: Status atual
+      options:
+        - PROPOSTA
+        - EM TESTE
+        - APROVADO
+        - DESCARTADO
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmacao
+    attributes:
+      label: Confirmação
+      options:
+        - label: Esta issue não registra aprovação apenas por existir.
+          required: true
+        - label: Nenhuma mudança em DECISOES.md foi feita sem confirmação explícita.
+          required: true
