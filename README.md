@@ -22,3 +22,7 @@ O projeto está em concepção. Nenhum universo, regra, recurso, tipo de carta o
 - `IDEIAS/`: backlog.
 
 Toda contribuição deve ser marcada como PROPOSTA, EM TESTE, APROVADO ou DESCARTADO. Só o proprietário aprova decisões oficiais.
+
+## Roadmap
+
+- [Roadmap por gates](ROADMAP_PROPOSTA.md) — PROPOSTA de fases; não define prazo ou compromisso.
