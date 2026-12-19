@@ -20,3 +20,7 @@
 - Decisões tomadas:
 
 Não generalize a partir de uma única partida. Registre condições atípicas e resultados negativos também.
+
+## Relatórios
+
+- [Modelo de relatório de balanceamento](modelo_relatorio_proposta.md) — modelo vazio; não contém resultados ou aprovação.
