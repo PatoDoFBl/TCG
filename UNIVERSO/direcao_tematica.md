@@ -10,3 +10,7 @@ Perguntas para explorar:
 - Que identidade visual e narrativa será reconhecível nas cartas?
 
 Avaliar originalidade, coerência, variedade visual, potencial de personagens, expansão e adequação ao público. Brainstorms não são cânone.
+
+## Proposta separada
+
+- [Identidade temática mínima](identidade_tematica_proposta.md) — PROPOSTA visual e narrativa; não aprova mundo, personagens, eventos ou tom final.
