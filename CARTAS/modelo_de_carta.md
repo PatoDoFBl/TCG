@@ -35,3 +35,7 @@
 - Variantes cosméticas mantêm as mesmas características competitivas da carta regular, conforme diretriz aprovada pelo proprietário.
 - Só adicionar a imagem ao banco de dados como definitiva após aprovação explícita do proprietário.
 - Consultar [protocolo_de_cartas.md](protocolo_de_cartas.md) para todas as demais regras obrigatórias.
+
+## Checklist de revisão
+
+- [Checklist de revisão de cartas](checklist_revisao_cartas_proposta.md) — checklist de propostas e aprovações; não aprova a própria carta.
