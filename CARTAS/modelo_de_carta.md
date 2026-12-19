@@ -35,3 +35,11 @@
 - Variantes cosméticas mantêm as mesmas características competitivas da carta regular, conforme diretriz aprovada pelo proprietário.
 - Só adicionar a imagem ao banco de dados como definitiva após aprovação explícita do proprietário.
 - Consultar [protocolo_de_cartas.md](protocolo_de_cartas.md) para todas as demais regras obrigatórias.
+
+## Validação de ativos
+
+Execute `node scripts/validate-card-assets.js` para verificar:
+
+- existência do padrão oficial de raridades;
+- existência dos arquivos referenciados em `visual_variants`;
+- presença de raiz SVG e `viewBox` nos arquivos locais.
