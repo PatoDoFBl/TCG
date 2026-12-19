@@ -21,6 +21,7 @@ Sair das ideias gerais e estabelecer uma estrutura para um primeiro protótipo f
 - [Regras experimentais beta 0.1](regras_beta_0.1.md)
 - [Protocolo de simulação entre IAs](protocolo_de_partida_IA.md)
 - [Registro e plano de testes](registro_de_testes.md)
+- [Métricas mínimas de playtest](metricas_playtest_proposta.md) — PROPOSTA para comparar sessões sem confundir opinião e evidência.
 
 ## Convenções de status
 
