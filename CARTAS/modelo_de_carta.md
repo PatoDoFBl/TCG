@@ -35,3 +35,7 @@
 - Variantes cosméticas mantêm as mesmas características competitivas da carta regular, conforme diretriz aprovada pelo proprietário.
 - Só adicionar a imagem ao banco de dados como definitiva após aprovação explícita do proprietário.
 - Consultar [protocolo_de_cartas.md](protocolo_de_cartas.md) para todas as demais regras obrigatórias.
+
+## Composição do set
+
+- [Composição do primeiro set](composicao_set_inicial_proposta.md) — PROPOSTA de quantidade e distribuição; não aprova set de 60 criaturas, tipos duplos ou recursos totais.
