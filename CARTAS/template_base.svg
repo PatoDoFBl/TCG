@@ -3,38 +3,83 @@
      width="630" height="882" viewBox="0 0 630 882"
      role="img" aria-labelledby="template-title template-desc">
   <title id="template-title">Template-base — padrão visual da carta final</title>
-  <desc id="template-desc">Modelo editável baseado na composição final da Serpente Lunar, com moldura azul e prata, cabeçalho integrado, vida, elemento, raridade, ilustração expandida, poderes e rodapé.</desc>
+  <desc id="template-desc">Modelo editável com moldura roxa e prata, cabeçalho integrado, vida, elemento, raridade, ilustração expandida, poderes, rodapé e camadas cosméticas opcionais.</desc>
 
   <defs>
+    <!-- Símbolos copiados fielmente de CARTAS/padrao_raridades.svg.
+         Troque o href em #rarity-symbol-slot pela opção correspondente. -->
+    <g id="rarity-common-symbol" fill="none" stroke="#11243c" stroke-width="1.8"
+       stroke-linecap="round" stroke-linejoin="round">
+      <circle r="24"/>
+      <path d="M0,-24L3,-17L-3,-11L1,-5"/>
+    </g>
+    <g id="rarity-uncommon-symbol" fill="none" stroke="#11243c" stroke-width="1.8"
+       stroke-linecap="round" stroke-linejoin="round">
+      <circle r="24"/>
+      <path d="M0,-24L3,-17L-3,-11L1,-5"/>
+      <path transform="rotate(180)" d="M0,-24L3,-17L-3,-11L1,-5"/>
+    </g>
+    <g id="rarity-rare-symbol" fill="none" stroke="#11243c" stroke-width="1.8"
+       stroke-linecap="round" stroke-linejoin="round">
+      <circle r="24"/>
+      <path d="M0,-24L3,-17L-3,-11L1,-5"/>
+      <path transform="rotate(120)" d="M0,-24L3,-17L-3,-11L1,-5"/>
+      <path transform="rotate(240)" d="M0,-24L3,-17L-3,-11L1,-5"/>
+    </g>
+    <g id="rarity-epic-symbol" fill="none" stroke="#11243c" stroke-width="1.8"
+       stroke-linecap="round" stroke-linejoin="round">
+      <circle r="24"/>
+      <path d="M0,-24L3,-17L-3,-11L1,-5"/>
+      <path transform="rotate(90)" d="M0,-24L3,-17L-3,-11L1,-5"/>
+      <path transform="rotate(180)" d="M0,-24L3,-17L-3,-11L1,-5"/>
+      <path transform="rotate(270)" d="M0,-24L3,-17L-3,-11L1,-5"/>
+    </g>
+    <g id="rarity-legendary-symbol" fill="none" stroke="#11243c" stroke-width="1.8"
+       stroke-linecap="round" stroke-linejoin="round">
+      <circle r="24"/>
+      <path d="M0,-24L3,-17L-3,-11L1,-5"/>
+      <path transform="rotate(72)" d="M0,-24L3,-17L-3,-11L1,-5"/>
+      <path transform="rotate(144)" d="M0,-24L3,-17L-3,-11L1,-5"/>
+      <path transform="rotate(216)" d="M0,-24L3,-17L-3,-11L1,-5"/>
+      <path transform="rotate(288)" d="M0,-24L3,-17L-3,-11L1,-5"/>
+    </g>
+
     <linearGradient id="outerFrame" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#07182f"/>
-      <stop offset=".48" stop-color="#12365f"/>
-      <stop offset="1" stop-color="#06132a"/>
+      <stop offset="0" stop-color="#26123f"/>
+      <stop offset=".48" stop-color="#553185"/>
+      <stop offset="1" stop-color="#170d29"/>
     </linearGradient>
     <linearGradient id="silverFrame" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#c4d0d6"/>
-      <stop offset=".5" stop-color="#eef3f1"/>
-      <stop offset="1" stop-color="#9dafb9"/>
+      <stop offset="0" stop-color="#c9b9de"/>
+      <stop offset=".5" stop-color="#f4effb"/>
+      <stop offset="1" stop-color="#a691c0"/>
     </linearGradient>
     <linearGradient id="bluePanel" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#163f70"/>
-      <stop offset=".58" stop-color="#0b2d55"/>
-      <stop offset="1" stop-color="#071a35"/>
+      <stop offset="0" stop-color="#633a9b"/>
+      <stop offset=".58" stop-color="#3c215f"/>
+      <stop offset="1" stop-color="#231438"/>
     </linearGradient>
     <linearGradient id="artBorder" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#fff9dc"/>
-      <stop offset=".32" stop-color="#91abc0"/>
+      <stop offset=".32" stop-color="#b39acb"/>
       <stop offset=".68" stop-color="#f7f3dc"/>
-      <stop offset="1" stop-color="#718da5"/>
+      <stop offset="1" stop-color="#80649c"/>
     </linearGradient>
     <linearGradient id="moonBadge" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#fffdf3"/>
-      <stop offset=".5" stop-color="#a9bed1"/>
-      <stop offset="1" stop-color="#edf8ff"/>
+      <stop offset="0" stop-color="#fffaff"/>
+      <stop offset=".5" stop-color="#c4a9e3"/>
+      <stop offset="1" stop-color="#f1e7ff"/>
+    </linearGradient>
+    <linearGradient id="foilSheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b58cff" stop-opacity=".05"/>
+      <stop offset=".28" stop-color="#f09bff" stop-opacity=".28"/>
+      <stop offset=".52" stop-color="#fff0c8" stop-opacity=".12"/>
+      <stop offset=".74" stop-color="#a58dff" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#b58cff" stop-opacity=".05"/>
     </linearGradient>
     <filter id="frameShadow" x="-12%" y="-8%" width="124%" height="116%">
       <feDropShadow dx="0" dy="7" stdDeviation="7"
-                    flood-color="#031020" flood-opacity=".42"/>
+                    flood-color="#140823" flood-opacity=".55"/>
     </filter>
     <clipPath id="artWindow">
       <path d="M72 176
@@ -60,23 +105,23 @@
       .serif { font-family: Georgia, "Times New Roman", serif; }
       .sans { font-family: Inter, "Aptos", "Arial", sans-serif; }
       .paper { fill: #f8f5e8; }
-      .ink { fill: #11243c; }
-      .muted { fill: #60778a; }
+      .ink { fill: #332047; }
+      .muted { fill: #725e86; }
     </style>
   </defs>
 
   <!-- Moldura externa integral -->
   <g id="card-frame">
     <rect x="8" y="8" width="614" height="866" rx="28"
-          fill="#020b18" filter="url(#frameShadow)"/>
+          fill="#140823" filter="url(#frameShadow)"/>
     <rect x="14" y="14" width="602" height="854" rx="24"
           fill="url(#outerFrame)" stroke="url(#silverFrame)" stroke-width="5"/>
     <rect x="23" y="23" width="584" height="836" rx="18"
-          fill="none" stroke="#5e7890" stroke-width="1.5"/>
+          fill="none" stroke="#80649c" stroke-width="1.5"/>
     <path d="M38 43 Q315 18 592 43"
-          fill="none" stroke="#d9e3e8" stroke-opacity=".42" stroke-width="2"/>
+          fill="none" stroke="#eadff7" stroke-opacity=".42" stroke-width="2"/>
     <path d="M38 839 Q315 864 592 839"
-          fill="none" stroke="#d9e3e8" stroke-opacity=".34" stroke-width="2"/>
+          fill="none" stroke="#eadff7" stroke-opacity=".34" stroke-width="2"/>
   </g>
 
   <!-- Cabecalho integrado -->
@@ -94,31 +139,31 @@
           fill="url(#bluePanel)" stroke="url(#silverFrame)" stroke-width="4"/>
 
     <path d="M44 61 Q44 54 51 54 H424"
-          fill="none" stroke="#b9cfdd" stroke-opacity=".62" stroke-width="1.5"/>
+          fill="none" stroke="#ddc9f3" stroke-opacity=".62" stroke-width="1.5"/>
     <text x="58" y="91" class="sans"
           font-size="11" font-weight="800" letter-spacing="2.2"
-          fill="#a9c2d2">TIPO · ELEMENTO</text>
+          fill="#e1caff">TIPO · ELEMENTO</text>
     <text x="58" y="137" class="serif" font-size="36" font-weight="700"
-          fill="#fffdf2">Nome da criatura</text>
+          fill="#fffaff">Nome da criatura</text>
 
     <!-- Medalhao de vida -->
     <g id="life-medallion">
-      <circle cx="526" cy="104" r="57" fill="#06162c"
+      <circle cx="526" cy="104" r="57" fill="#211332"
               stroke="url(#silverFrame)" stroke-width="5"/>
       <circle cx="526" cy="104" r="46" fill="url(#moonBadge)"
-              stroke="#173653" stroke-width="2"/>
+              stroke="#513774" stroke-width="2"/>
       <path d="M538 70
                C516 78 508 100 518 120
                C526 137 546 142 560 129
                C548 136 534 127 531 116
                C527 103 534 88 548 84
                C545 75 542 72 538 70 Z"
-            fill="#6f91aa" opacity=".42"/>
+            fill="#735b91" opacity=".36"/>
       <text x="526" y="98" text-anchor="middle" class="sans"
             font-size="9" font-weight="800" letter-spacing="1.2"
-            fill="#557187">VIDA</text>
+            fill="#624a7d">VIDA</text>
       <text x="526" y="131" text-anchor="middle" class="serif"
-            font-size="32" font-weight="800" fill="#11243c">00</text>
+            font-size="32" font-weight="800" fill="#37234e">00</text>
     </g>
   </g>
 
@@ -133,7 +178,7 @@
              Q568 532 550 532
              H80
              Q62 532 62 542 Z"
-          fill="#06162c" stroke="url(#silverFrame)" stroke-width="7"/>
+          fill="#211332" stroke="url(#silverFrame)" stroke-width="7"/>
 
     <path d="M72 176
              Q72 158 90 158
@@ -143,17 +188,22 @@
              Q558 532 540 532
              H90
              Q72 550 72 532 Z"
-          fill="#8eb4c5" stroke="#dce9ed" stroke-width="2"/>
+          fill="#a88acb" stroke="#eadff7" stroke-width="2"/>
 
     <g clip-path="url(#artWindow)" id="art-placeholder">
-      <rect x="72" y="158" width="486" height="392" fill="#315c7b"/>
+      <rect x="72" y="158" width="486" height="392" fill="#493267"/>
       <circle cx="315" cy="340" r="82" fill="none"
-              stroke="#dce9ed" stroke-width="2" stroke-dasharray="7 8"/>
+              stroke="#eadff7" stroke-width="2" stroke-dasharray="7 8"/>
       <path d="M275 340 L315 300 L355 340 L315 380 Z"
-            fill="#dce9ed" fill-opacity=".2" stroke="#dce9ed" stroke-width="2"/>
+            fill="#eadff7" fill-opacity=".2" stroke="#eadff7" stroke-width="2"/>
       <text x="315" y="440" text-anchor="middle" class="sans"
             font-size="15" font-weight="800" letter-spacing="2"
-            fill="#eef7fa">ILUSTRAÇÃO DA CRIATURA</text>
+            fill="#f7efff">ILUSTRAÇÃO DA CRIATURA</text>
+    </g>
+    <g id="foil-treatment" clip-path="url(#artWindow)"
+       display="none" pointer-events="none">
+      <rect x="72" y="158" width="486" height="392"
+            fill="url(#foilSheen)" opacity=".72"/>
     </g>
 
   </g>
@@ -161,27 +211,22 @@
   <g id="identification">
     <g id="element">
       <path d="M36 168 H188 L208 183 L188 198 H36 Z"
-            fill="#dfeaec" stroke="#91a8b7" stroke-width="1.5"/>
-      <circle cx="58" cy="183" r="13" fill="#82b6c6" stroke="#41697c" stroke-width="1.5"/>
+            fill="#eee7f6" stroke="#a78fc3" stroke-width="1.5"/>
+      <circle cx="58" cy="183" r="13" fill="#a884cf" stroke="#604681" stroke-width="1.5"/>
       <path d="M58 173 C65 178 65 188 58 193 C51 188 51 178 58 173 Z"
-            fill="#effbff"/>
+            fill="#f7efff"/>
       <text x="78" y="188" class="sans ink"
             font-size="14" font-weight="800">ELEMENTO</text>
     </g>
     <g id="rarity">
       <path d="M422 168 H574 L594 183 L574 198 H422 L402 183 Z"
-            fill="#dfeaec" stroke="#91a8b7" stroke-width="1.5"/>
-      <text x="432" y="188" class="sans ink"
-            font-size="12" font-weight="800" letter-spacing="1">RARIDADE</text>
-      <!-- Inserir o símbolo exato da raridade escolhida, consultando CARTAS/padrao_raridades.svg. -->
-      <!-- Símbolo de referência: Rara (3 fissuras), conforme CARTAS/padrao_raridades.svg. -->
-      <g id="rarity-symbol-slot" transform="translate(562,183) scale(0.42)"
-         fill="none" stroke="#11243c" stroke-width="1.8"
-         stroke-linecap="round" stroke-linejoin="round">
-        <circle r="24"/>
-        <path d="M0,-24L3,-17L-3,-11L1,-5"/>
-        <path transform="rotate(120)" d="M0,-24L3,-17L-3,-11L1,-5"/>
-        <path transform="rotate(240)" d="M0,-24L3,-17L-3,-11L1,-5"/>
+            fill="#eee7f6" stroke="#a78fc3" stroke-width="1.5"/>
+      <!-- Padrão atual: lendária (5 fissuras).
+           Opções válidas:
+           rarity-common-symbol | rarity-uncommon-symbol | rarity-rare-symbol
+           rarity-epic-symbol | rarity-legendary-symbol -->
+      <g id="rarity-symbol-slot" transform="translate(562,183) scale(0.42)">
+        <use href="#rarity-legendary-symbol"/>
       </g>
     </g>
   </g>
@@ -196,7 +241,7 @@
              Q560 802 542 802
              H88
              Q70 802 70 784 Z"
-          fill="#07182f" stroke="url(#silverFrame)" stroke-width="5"/>
+          fill="#241437" stroke="url(#silverFrame)" stroke-width="5"/>
 
     <path d="M78 532
              Q78 532 94 532
@@ -206,20 +251,20 @@
              Q552 792 536 792
              H94
              Q78 792 78 776 Z"
-          fill="#f3f2e8" stroke="#97abb4" stroke-width="1.5"/>
+          fill="#f3eef9" stroke="#aa94c2" stroke-width="1.5"/>
 
     <g id="power-1">
       <circle cx="112" cy="611" r="22"
-              fill="#123858" stroke="#86aabd" stroke-width="2"/>
+              fill="#49306b" stroke="#b99ade" stroke-width="2"/>
       <path d="M112 596 L120 608 L112 620 L104 608 Z"
-            fill="#ccecf4" stroke="#eefcff" stroke-width="1"/>
+            fill="#eadcff" stroke="#f8f2ff" stroke-width="1"/>
       <text x="150" y="606" class="serif ink"
             font-size="21" font-weight="800">Nome do poder 1</text>
       <text x="150" y="637" class="sans ink"
             font-size="16" font-weight="600">Descrição do efeito do poder.</text>
       <g id="cost-1">
         <path d="M504 586 H552 L572 611 L552 636 H504 L484 611 Z"
-              fill="#092744" stroke="#91aabd" stroke-width="2"/>
+              fill="#35204f" stroke="#b49ad2" stroke-width="2"/>
         <text x="528" y="616" text-anchor="middle" class="serif"
               font-size="24" font-weight="800" fill="#f7fbff">0</text>
         <text x="528" y="650" text-anchor="middle" class="sans muted"
@@ -229,18 +274,18 @@
 
     <g id="power-2">
       <circle cx="112" cy="725" r="22"
-              fill="#123858" stroke="#86aabd" stroke-width="2"/>
+              fill="#49306b" stroke="#b99ade" stroke-width="2"/>
       <circle cx="112" cy="725" r="10" fill="none"
-              stroke="#d9eff4" stroke-width="2"/>
+              stroke="#eadcff" stroke-width="2"/>
       <path d="M102 725 Q112 713 122 725 Q112 737 102 725 Z"
-            fill="#83bdc9"/>
+            fill="#b68edb"/>
       <text x="150" y="720" class="serif ink"
             font-size="21" font-weight="800">Nome do poder 2</text>
       <text x="150" y="751" class="sans ink"
             font-size="15" font-weight="600">Descrição do efeito do poder.</text>
       <g id="cost-2">
         <path d="M504 700 H552 L572 725 L552 750 H504 L484 725 Z"
-              fill="#092744" stroke="#91aabd" stroke-width="2"/>
+              fill="#35204f" stroke="#b49ad2" stroke-width="2"/>
         <text x="528" y="730" text-anchor="middle" class="serif"
               font-size="24" font-weight="800" fill="#f7fbff">0</text>
         <text x="528" y="764" text-anchor="middle" class="sans muted"
@@ -252,16 +297,33 @@
   <!-- Rodape discreto integrado -->
   <g id="footer">
     <path d="M34 808 Q315 778 596 808 V842 H34 Z"
-          fill="#07182f" opacity=".96"/>
+          fill="#241437" opacity=".96"/>
     <path d="M34 808 Q315 778 596 808"
           fill="none" stroke="url(#silverFrame)" stroke-width="3"/>
     <text x="49" y="839" class="serif"
-          font-size="16" font-weight="800" fill="#f6f2df">EE/CCC</text>
+          font-size="16" font-weight="800" fill="#f6f2ff">EE/CCC</text>
     <text x="315" y="839" text-anchor="middle" class="sans"
           font-size="10" font-weight="800" letter-spacing="1.2"
-          fill="#b7c8d2">COLEÇÃO · EDIÇÃO</text>
+          fill="#d1c1e3">COLEÇÃO · EDIÇÃO</text>
     <text x="581" y="839" text-anchor="end" class="sans"
           font-size="10" font-weight="800" letter-spacing="1"
-          fill="#b7c8d2">TCG</text>
+          fill="#d1c1e3">TCG</text>
+    <g id="founder-edition-treatment" display="none">
+      <g transform="translate(500,824) scale(0.42)"
+         fill="none" stroke="#9a6b18" stroke-width="3"
+         stroke-linecap="round" stroke-linejoin="round">
+        <circle r="31"/>
+        <circle r="25" stroke-width="1.5"/>
+        <path d="M-15,-7 L-12,-19 L0,-10 L12,-19 L15,-7 L12,2 L-12,2 Z"/>
+        <path d="M-12,8 H12"/>
+        <path d="M-5,15 H5"/>
+        <circle cx="-12" cy="-19" r="2" fill="#9a6b18" stroke="none"/>
+        <circle cy="-10" r="2" fill="#9a6b18" stroke="none"/>
+        <circle cx="12" cy="-19" r="2" fill="#9a6b18" stroke="none"/>
+      </g>
+      <text x="517" y="828" class="sans"
+            font-size="7" font-weight="800" letter-spacing=".1"
+            fill="#f1d58f">FOUNDER EDITION</text>
+    </g>
   </g>
 </svg>
