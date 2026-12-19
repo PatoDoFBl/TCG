@@ -19,3 +19,7 @@ Use este espaço para possibilidades ainda não aprovadas.
 5. Qual direção temática parece mais interessante?
 
 Nenhuma ideia foi promovida a decisão oficial na criação desta estrutura.
+
+## Propostas documentadas
+
+- [Booster, raridade e variantes](booster_raridade_proposta.md) — PROPOSTA de produto; não aprova formato de booster, slot ou distribuição.
