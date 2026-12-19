@@ -20,3 +20,7 @@
 - Decisões tomadas:
 
 Não generalize a partir de uma única partida. Registre condições atípicas e resultados negativos também.
+
+## Custos e produção
+
+- [Custos de produção e protótipo](custos_producao_proposta.md) — PROPOSTA de medição; não aprova orçamento ou preço.
