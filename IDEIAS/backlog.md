@@ -19,3 +19,7 @@ Use este espaço para possibilidades ainda não aprovadas.
 5. Qual direção temática parece mais interessante?
 
 Nenhuma ideia foi promovida a decisão oficial na criação desta estrutura.
+
+## Proposta documentada
+
+- [Público e escopo do projeto](publico_escopo_proposta.md) — PROPOSTA comercial e de experiência; não aprova público, preço ou formato final.
