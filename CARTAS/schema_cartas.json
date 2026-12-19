@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/PatoDoFBl/TCG/raw/main/CARTAS/schema_cartas.json",
+  "title": "Banco de cartas do TCG",
+  "type": "object",
+  "required": ["schema_version", "cards"],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "status": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "rarity_system": {
+      "type": "object",
+      "properties": {
+        "visual_standard": {
+          "type": "string",
+          "const": "CARTAS/padrao_raridades.svg"
+        },
+        "usage_rule": {
+          "type": "string"
+        }
+      }
+    },
+    "cards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "collector_number",
+          "edition_number",
+          "card_number",
+          "name",
+          "rarity",
+          "rarity_symbol_source"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "collector_number": {
+            "type": "string",
+            "pattern": "^\\d{2}/\\d{3}$"
+          },
+          "edition_number": {
+            "type": "string",
+            "pattern": "^\\d{2}$"
+          },
+          "card_number": {
+            "type": "string",
+            "pattern": "^\\d{3}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "collection": {
+            "type": "string"
+          },
+          "edition": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "element": {
+            "type": "string"
+          },
+          "element_status": {
+            "type": "string",
+            "enum": ["provisorio", "em_teste", "aprovado", "descartado"]
+          },
+          "rarity": {
+            "type": "string",
+            "enum": ["Comum", "Incomum", "Rara", "Épica", "Lendária"]
+          },
+          "rarity_symbol_source": {
+            "type": "string",
+            "const": "CARTAS/padrao_raridades.svg"
+          },
+          "stats": {
+            "type": "object"
+          },
+          "stats_status": {
+            "type": "string"
+          },
+          "abilities": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "balance_proposal": {
+            "type": "object"
+          },
+          "art_treatments": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "special_edition": {
+            "type": "object"
+          },
+          "edition_marker": {
+            "type": "object"
+          },
+          "visual_variants": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "design_status": {
+            "type": "string"
+          },
+          "gameplay_status": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

@@ -35,3 +35,12 @@
 - Variantes cosméticas mantêm as mesmas características competitivas da carta regular, conforme diretriz aprovada pelo proprietário.
 - Só adicionar a imagem ao banco de dados como definitiva após aprovação explícita do proprietário.
 - Consultar [protocolo_de_cartas.md](protocolo_de_cartas.md) para todas as demais regras obrigatórias.
+
+## Schema do banco
+
+`CARTAS/schema_cartas.json` descreve a estrutura do objeto `cartas.json`. O schema não aprova conteúdo de jogo:
+
+- campos obrigatórios de identificação continuam registrados;
+- raridade permanece limitada à escala visual do projeto;
+- `rarity_symbol_source` aponta exclusivamente para `CARTAS/padrao_raridades.svg`;
+- campos novos podem ser adicionados enquanto o design estiver em desenvolvimento.
