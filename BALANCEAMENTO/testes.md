@@ -20,3 +20,7 @@
 - Decisões tomadas:
 
 Não generalize a partir de uma única partida. Registre condições atípicas e resultados negativos também.
+
+## Proposta de processo
+
+- [Ordem recomendada para prototipar](ordem_prototipo_proposta.md) — PROPOSTA de sequência; não aprova prioridades finais ou duração.
