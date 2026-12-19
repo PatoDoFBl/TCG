@@ -10,3 +10,7 @@ Perguntas para explorar:
 - Que identidade visual e narrativa será reconhecível nas cartas?
 
 Avaliar originalidade, coerência, variedade visual, potencial de personagens, expansão e adequação ao público. Brainstorms não são cânone.
+
+## Proposta separada
+
+- [Créditos e procedência de arte](creditos_procedencia_proposta.md) — PROPOSTA de origem, licença e integridade; não aprova arte ou crédito.
