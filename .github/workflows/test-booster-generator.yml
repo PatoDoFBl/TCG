@@ -7,14 +7,6 @@ on:
       - "scripts/booster-generator.test.mjs"
       - "scripts/print-sheet-layout.mjs"
       - ".github/workflows/test-booster-generator.yml"
-  push:
-    branches:
-      - "feature/booster-generator-9-plus-1"
-    paths:
-      - "scripts/booster-generator.mjs"
-      - "scripts/booster-generator.test.mjs"
-      - "scripts/print-sheet-layout.mjs"
-      - ".github/workflows/test-booster-generator.yml"
 
 jobs:
   test:
