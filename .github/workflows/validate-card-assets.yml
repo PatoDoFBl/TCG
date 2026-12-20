@@ -1,0 +1,28 @@
+name: Validate card assets
+
+on:
+  pull_request:
+    paths:
+      - "CARTAS/**"
+      - "scripts/validate-card-assets.js"
+  push:
+    branches:
+      - main
+    paths:
+      - "CARTAS/**"
+      - "scripts/validate-card-assets.js"
+
+jobs:
+  validate-assets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Validate card assets
+        run: node scripts/validate-card-assets.js
