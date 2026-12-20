@@ -1,5 +1,7 @@
 # Regras
 
+**Status: MISTO — contém uma estrutura de turnos aprovada e propostas de mecânicas ainda em avaliação.**
+
 Este diretório reúne as regras aprovadas e as propostas em avaliação do TCG. Cada documento deve indicar claramente seu status. Propostas não devem ser tratadas como regras oficiais.
 
 ## Estrutura aprovada
