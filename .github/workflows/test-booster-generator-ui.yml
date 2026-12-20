@@ -1,0 +1,25 @@
+name: Test booster generator UI
+
+on:
+  pull_request:
+    paths:
+      - "ferramentas/gerador/**"
+      - "scripts/booster-generator.mjs"
+      - "scripts/booster-generator.test.mjs"
+      - "scripts/print-sheet-layout.mjs"
+      - ".github/workflows/test-booster-generator-ui.yml"
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check browser module syntax
+        run: node --check --input-type=module < ferramentas/gerador/app.js
+      - name: Run generator tests
+        run: node --test scripts/booster-generator.test.mjs
