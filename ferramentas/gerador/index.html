@@ -42,9 +42,12 @@
         <label class="editor-field"><span>Elemento</span><select id="cardElement"><option value="">Não definido</option><option>Arcano</option><option>Terra</option><option>Água</option><option>Ar</option><option>Fogo</option></select></label>
         <label class="editor-field"><span>Raridade *</span><select id="cardRarity"><option>Comum</option><option>Incomum</option><option>Rara</option><option>Épica</option><option>Lendária</option></select></label>
         <label class="editor-field"><span>Vida</span><input id="cardLife" type="number" min="0" step="1" placeholder="—"></label>
-        <label class="editor-field"><span>Ataque base</span><input id="cardAttack" type="number" min="0" step="1" placeholder="—"></label>
+        <label class="editor-field"><span>Ataque base — dano</span><input id="cardAttack" type="number" min="0" step="1" placeholder="—"></label>
+        <label class="editor-field"><span>Nome do ataque base (obrigatório para criaturas)</span><input id="cardBaseAttackName" type="text" placeholder="Ex.: Golpe Arcano"></label>
+        <label class="editor-field"><span>Dano do ataque base (gratuito)</span><input id="cardBaseAttackDamage" type="number" min="0" step="1" placeholder="—"></label>
+        <label class="editor-field wide"><span>Descrição do ataque base</span><textarea id="cardBaseAttackDescription" rows="2" placeholder="Descreva o ataque base; custo fixo: 0 Fagulhas."></textarea></label>
         <label class="editor-field wide"><span>Descrição / observações</span><textarea id="cardDescription" rows="2" placeholder="Texto descritivo da carta (opcional)"></textarea></label>
-        <label class="editor-field wide"><span>Habilidades (JSON em formato de lista)</span><textarea id="cardAbilities" rows="4" placeholder='[ { "name": "Nome", "cost": 1, "description": "Efeito..." } ]'></textarea></label>
+        <label class="editor-field wide"><span>Segundo poder opcional (JSON em formato de lista)</span><textarea id="cardAbilities" rows="4" placeholder='[ { "name": "Nome", "cost": 1, "description": "Efeito..." } ]'></textarea></label>
         <label class="editor-field wide"><span>Imagem — URL ou caminho do arquivo</span><input id="cardImageUrl" type="text" placeholder="CARTAS/minha-carta.png ou https://..."></label>
         <label class="editor-field wide"><span>Ou carregar imagem local</span><input id="cardImageFile" type="file" accept="image/*"></label>
         <div class="wide"><img id="cardImagePreview" class="card-preview hidden" alt="Prévia da arte da carta"></div>

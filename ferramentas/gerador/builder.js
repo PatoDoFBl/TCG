@@ -256,7 +256,7 @@ function updateTreatmentControls(){
 }
 function clearCardForm() {
   editingIndex=null; pendingImageData=""; Object.keys(pendingVariantImages).forEach(key=>delete pendingVariantImages[key]);
-  ["cardId","cardName","cardNumber","cardEditionNumber","cardSequenceNumber","cardCollection","cardEdition","cardLife","cardAttack","cardDescription","cardAbilities","cardImageUrl","cardBoosterCollection","cardFullArtUrl","cardAlternateArtUrl","cardSecretArtUrl"].forEach(id=>setField(id,""));
+  ["cardId","cardName","cardNumber","cardEditionNumber","cardSequenceNumber","cardCollection","cardEdition","cardLife","cardAttack","cardBaseAttackName","cardBaseAttackDamage","cardBaseAttackDescription","cardDescription","cardAbilities","cardImageUrl","cardBoosterCollection","cardFullArtUrl","cardAlternateArtUrl","cardSecretArtUrl"].forEach(id=>setField(id,""));
   ["cardType","cardElement"].forEach(id=>setField(id,""));
   setField("cardRarity","Comum");
   setField("cardTreatmentMaximum","foil");document.getElementById("cardReverseHolo").checked=false;
@@ -273,7 +273,7 @@ function fillCardForm(card,index) {
   setField("cardEditionNumber",card.edition_number);setField("cardSequenceNumber",card.card_number);
   setField("cardCollection",card.collection);setField("cardEdition",card.edition);
   setField("cardType",card.type);setField("cardElement",card.element);setField("cardRarity",card.rarity||"Comum");
-  setField("cardLife",card.stats?.life);setField("cardAttack",card.stats?.attack);
+  setField("cardLife",card.stats?.life);setField("cardAttack",card.stats?.attack);setField("cardBaseAttackName",card.base_attack?.name||"");setField("cardBaseAttackDamage",card.base_attack?.damage??card.stats?.attack??"");setField("cardBaseAttackDescription",card.base_attack?.description||"");
   setField("cardDescription",card.description||card.notes||"");
   setField("cardAbilities",JSON.stringify(card.abilities||[],null,2));
   setField("cardImageUrl",card.image_url||card.asset||"");
@@ -321,6 +321,15 @@ function saveCardFromForm() {
     let abilities=[];
     const rawAbilities=readField("cardAbilities");
     if(rawAbilities){abilities=JSON.parse(rawAbilities);if(!Array.isArray(abilities))throw new Error("Habilidades precisa ser uma lista JSON.");}
+    const type=readField("cardType");
+    const baseAttackName=readField("cardBaseAttackName").trim();
+    const baseAttackDamage=readField("cardBaseAttackDamage");
+    const baseAttackDescription=readField("cardBaseAttackDescription").trim();
+    if(type==="criatura"){
+      if(!baseAttackName||baseAttackDamage===""||!baseAttackDescription)throw new Error("Toda criatura precisa de nome, dano e descrição para seu ataque base gratuito.");
+      if(!Number.isInteger(Number(baseAttackDamage))||Number(baseAttackDamage)<0)throw new Error("O dano do ataque base deve ser um número inteiro igual ou maior que zero.");
+      if(abilities.length>1)throw new Error("Uma criatura pode ter apenas um poder adicional além do ataque base.");
+    }
     const maximumTreatment=clampMaximumForRarity(rarity,readField("cardTreatmentMaximum"));
     const treatments=treatmentsFromMaximum(maximumTreatment,document.getElementById("cardReverseHolo").checked);
     const imageUrl=pendingImageData||readField("cardImageUrl");
@@ -338,13 +347,15 @@ function saveCardFromForm() {
       type:readField("cardType"),
       element:readField("cardElement"),
       rarity,
-      stats:{...(editingIndex!==null?editorCards[editingIndex].stats||{}:{}),...(readField("cardLife")!==""?{life:Number(readField("cardLife"))}:{}),...(readField("cardAttack")!==""?{attack:Number(readField("cardAttack"))}:{})},
+      stats:{...(editingIndex!==null?editorCards[editingIndex].stats||{}:{}),...(readField("cardLife")!==""?{life:Number(readField("cardLife"))}:{}),...(type==="criatura"?{attack:Number(baseAttackDamage)}:(readField("cardAttack")!==""?{attack:Number(readField("cardAttack"))}:{}))},
+      ...(type==="criatura"?{base_attack:{name:baseAttackName,damage:Number(baseAttackDamage),cost:0,cost_resource:null,description:baseAttackDescription}}:{}),
       abilities,
       description:readField("cardDescription"),
       ...(imageUrl?{image_url:imageUrl}:{}),
       ...(visualVariants.length?{visual_variants:visualVariants}:{}),
       booster:{enabled:document.getElementById("cardBoosterEnabled").checked,collection:readField("cardBoosterCollection"),maximum_treatment:maximumTreatment,treatments}
     };
+    if(type!=="criatura")delete card.base_attack;
     if(!card.edition_number&&number.includes("/"))card.edition_number=number.split("/")[0];
     if(!card.card_number&&number.includes("/"))card.card_number=number.split("/")[1];
     if(card.booster.enabled&&(!maximumTreatment||!treatments.length))throw new Error("Escolha o tratamento máximo antes de habilitar a carta para boosters.");

@@ -39,14 +39,22 @@
 - Não transforme detalhes usados apenas para preencher um mockup em cânone ou regra do jogo.
 - Não altere decisões aprovadas sem autorização explícita.
 
-## 5. Integridade visual e textual
+## 5. Estrutura obrigatória de poderes para criaturas
+- Toda carta do tipo `criatura` deve possuir exatamente um campo `base_attack` com nome, dano e descrição.
+- `base_attack.cost` deve ser sempre `0` e `base_attack.cost_resource` deve ser `null`; o ataque base nunca consome Fagulhas.
+- O dano de `base_attack` deve coincidir com `stats.attack` para manter compatibilidade com o catálogo e ferramentas existentes.
+- `abilities` pode conter no máximo um poder adicional para criaturas; ele pode ser passivo, ativo ou reativo. Poderes ativos/reativos podem ter custo explicitado.
+- Cartas de `tática` e `item` não recebem `base_attack` por exigência desta regra.
+- O editor deve impedir salvar criaturas sem ataque base ou com custo no ataque base.
+
+## 6. Integridade visual e textual
 - Preserve a disposição de elementos aprovada pelo proprietário.
 - Não omita campos que o proprietário tenha exigido, especialmente o símbolo oficial de raridade.
 - Confira legibilidade em tamanho físico de carta, contraste, margens seguras, sangria e consistência entre frente e verso quando aplicável.
 - Não use imagens, marcas, personagens ou elementos distintivos de terceiros como se fossem originais do projeto.
 - Não invente texto dentro da carta se ele não tiver sido definido; use texto provisório claramente identificado ou pergunte.
 
-## 6. Git e revisão
+## 7. Git e revisão
 - Trabalhe em branch de proposta; não altere a `main` diretamente.
 - Faça commits pequenos e descritivos.
 - Não faça merge nem feche PR sem autorização explícita do proprietário.

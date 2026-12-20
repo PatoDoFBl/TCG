@@ -61,7 +61,7 @@
         "damage": 2,
         "cost": 0,
         "cost_resource": null,
-        "description": "A Serpente Lunar lança uma onda concentrada que causa 2 de dano à criatura ativa adversária."
+        "description": "A Serpente lança uma onda de água comprimida em alta velocidade, cortando a criatura adversária e causando 2 de dano."
       }
     },
     {
@@ -108,7 +108,7 @@
         "damage": 2,
         "cost": 0,
         "cost_resource": null,
-        "description": "O Guardião concentra o peso do corpo em um golpe de pedra que causa 2 de dano à criatura ativa adversária."
+        "description": "O Guardião concentra o peso de seu corpo em um poderoso golpe de pedra, causando 2 de dano à criatura adversária."
       }
     },
     {
@@ -155,7 +155,7 @@
         "damage": 1,
         "cost": 0,
         "cost_resource": null,
-        "description": "O Colosso golpeia com seu corpo cristalizado, causando 1 de dano à criatura ativa adversária."
+        "description": "O Colosso desfere um golpe com sua estrutura de sal cristalizado, atingindo a criatura adversária e causando 1 de dano."
       }
     },
     {
@@ -203,7 +203,7 @@
         "damage": 2,
         "cost": 0,
         "cost_resource": null,
-        "description": "A Enguia libera uma descarga luminosa que causa 2 de dano à criatura ativa adversária."
+        "description": "A Enguia libera uma descarga elétrica por suas escamas prismáticas, atingindo a criatura adversária e causando 2 de dano."
       }
     },
     {
@@ -251,7 +251,7 @@
         "damage": 3,
         "cost": 0,
         "cost_resource": null,
-        "description": "A Corredora avança em um movimento veloz e causa 3 de dano à criatura ativa adversária."
+        "description": "A Corredora avança em alta velocidade e cria um corte de vento ao passar pela criatura adversária, causando 3 de dano."
       }
     },
     {
@@ -299,7 +299,7 @@
         "damage": 3,
         "cost": 0,
         "cost_resource": null,
-        "description": "A Gárgula mergulha sobre o alvo e causa 3 de dano à criatura ativa adversária."
+        "description": "A Gárgula mergulha dos céus envolta por granizo, atingindo a criatura adversária com o impacto e causando 3 de dano."
       }
     },
     {
@@ -348,7 +348,7 @@
         "damage": 2,
         "cost": 0,
         "cost_resource": null,
-        "description": "O Oráculo invoca um jato d'água que causa 2 de dano à criatura ativa adversária."
+        "description": "O Oráculo dispara um jato de água comprimida contra a criatura adversária, causando 2 de dano."
       }
     },
     {
@@ -580,7 +580,7 @@
         "damage": 2,
         "cost": 0,
         "cost_resource": null,
-        "description": "O Núcleo libera um pulso de energia arcana que causa 2 de dano à criatura ativa adversária."
+        "description": "O Núcleo libera um pulso de energia arcana concentrada, atingindo a criatura adversária e causando 2 de dano."
       }
     },
     {
@@ -627,7 +627,7 @@
         "damage": 2,
         "cost": 0,
         "cost_resource": null,
-        "description": "O Braseiro desfere um golpe ardente que causa 2 de dano à criatura ativa adversária."
+        "description": "O Braseiro desfere um golpe envolto em chamas, atingindo a criatura adversária e causando 2 de dano."
       }
     },
     {
@@ -674,7 +674,7 @@
         "damage": 1,
         "cost": 0,
         "cost_resource": null,
-        "description": "A Concha libera uma onda densa que causa 1 de dano à criatura ativa adversária."
+        "description": "A Concha libera uma onda de água acumulada em seu interior, atingindo a criatura adversária e causando 1 de dano."
       }
     }
   ]
