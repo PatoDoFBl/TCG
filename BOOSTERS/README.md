@@ -37,7 +37,7 @@ O gerador consome `CARTAS/cartas.json`, mas não altera o arquivo durante a gera
 - `treatments`: lista efetiva de acabamentos permitidos, derivada do máximo. Use `none` para a versão sem tratamento.
 - A Fagulha garantida é fornecida separadamente como registro `sparkha`; não precisa entrar no catálogo de cartas colecionáveis.
 
-Os metadados de booster são dados operacionais do gerador; não aprovam raridade, gameplay ou conteúdo de carta.
+Os metadados de booster são dados operacionais do gerador; não aprovam raridade, gameplay ou conteúdo de carta. As artes por tratamento são armazenadas separadamente em `visual_variants`, cada item com `treatment`, `asset` e/ou `image_url`; a carta continua sendo um único registro.
 
 ## Configuração dos sete slots
 
@@ -77,7 +77,7 @@ A branch desta proposta contém **15 registros**: **10 cartas elegíveis para bo
 
 Isso é suficiente em quantidade para selecionar sete cartas distintas em um booster simples, mas **não garante que todas as combinações de raridade dos pesos de teste sejam possíveis**: há apenas duas cartas marcadas como Rara e nenhuma Épica ou Lendária elegível. Portanto, a configuração de raridade crescente pode falhar em alguns sorteios. Não reduza nem altere os pesos silenciosamente para contornar isso.
 
-A Fagulha ainda precisa ser cadastrada separadamente na configuração do gerador. Não foi inventada uma Fagulha oficial, raridade ou arte nesta proposta. As artes das cartas e o dorso também precisam ser adicionados pelo criador antes de uma prova gráfica real.
+A Fagulha ainda precisa ser cadastrada separadamente na configuração do gerador. Não foi inventada uma Fagulha oficial, raridade ou arte nesta proposta. As artes-base e as variantes Full Art, Arte Alternativa e Arte Secreta podem ser adicionadas no cadastro da própria carta. A prévia e a impressão usam a variante correspondente ao tratamento sorteado, com fallback para a arte-base.
 
 ## Imposição para impressão — primeira etapa
 
