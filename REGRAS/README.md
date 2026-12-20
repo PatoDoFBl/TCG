@@ -1,15 +1,5 @@
 # Regras
 
-Este diretório reúne as regras aprovadas e as propostas em avaliação do TCG. Cada documento deve indicar claramente seu status. Propostas não devem ser tratadas como regras oficiais.
+Nenhuma regra estrutural foi aprovada ainda. Use este diretório para documentar objetivo da partida, preparação, turnos, combate, recursos, custos, zonas, termos e casos-limite.
 
-## Estrutura aprovada
-
-- [Estrutura inicial de turnos e combate](turnos_combate_estrutura.md) — diretrizes aprovadas para combate por turnos, uma criatura ativa por jogador e criaturas adicionais na reserva. Não define ainda condição de vitória, recursos, dano ou demais regras específicas.
-
-## Propostas de mecânicas
-
-- [Relações e vantagens elementais das criaturas](tipos_relacoes_proposta.md) — proposta de relações próprias de cada carta; não aprova bônus, penalidades ou resolução definitiva de criaturas com dois elementos.
-
-## Organização
-
-Use este diretório para documentar objetivo da partida, preparação, turnos, combate, recursos, custos, zonas, termos e casos-limite. Inclua exemplos e interações relevantes, distinguindo sempre decisões aprovadas de hipóteses em teste.
+Cada seção deve indicar status. Inclua exemplos e interações relevantes. Não apresente hipóteses como regras oficiais.
