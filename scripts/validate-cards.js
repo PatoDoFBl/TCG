@@ -71,6 +71,23 @@ if (!Array.isArray(data.cards)) {
     if (!Array.isArray(card.visual_variants)) {
       errors.push(`${card.collector_number || card.id}: visual_variants deve ser um array`);
     }
+
+    if (card.type === "criatura") {
+      const attack = card.base_attack;
+      if (!attack || typeof attack !== "object") {
+        errors.push((card.collector_number || card.id) + ": criatura deve possuir base_attack");
+      } else {
+        for (const field of ["name", "description"]) {
+          if (typeof attack[field] !== "string" || attack[field].trim() === "") errors.push((card.collector_number || card.id) + ": base_attack." + field + " deve ser preenchido");
+        }
+        if (!Number.isInteger(attack.damage) || attack.damage < 0) errors.push((card.collector_number || card.id) + ": base_attack.damage deve ser inteiro não negativo");
+        if (attack.cost !== 0 || attack.cost_resource !== null) errors.push((card.collector_number || card.id) + ": ataque base deve ter custo 0 e cost_resource null");
+        if (card.stats?.attack !== attack.damage) errors.push((card.collector_number || card.id) + ": stats.attack deve coincidir com base_attack.damage");
+      }
+      if (Array.isArray(card.abilities) && card.abilities.length > 1) errors.push((card.collector_number || card.id) + ": criatura pode ter no máximo um poder adicional");
+    } else if ((card.type === "tática" || card.type === "item") && Object.prototype.hasOwnProperty.call(card, "base_attack")) {
+      errors.push((card.collector_number || card.id) + ": táticas e itens não devem possuir base_attack");
+    }
   }
 }
 
