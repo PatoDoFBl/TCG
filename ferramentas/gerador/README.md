@@ -2,9 +2,31 @@
 
 **Status: PROPOSTA TÉCNICA / EM TESTE.** Interface experimental para o gerador 7+1. Não fixa odds oficiais nem altera o catálogo.
 
+## Editor visual
+
+A seção **Editor visual** permite cadastrar cartas, definir raridade, número de colecionador, coleção, elegibilidade para booster e tratamentos permitidos. Também permite registrar a Fagulha e configurar os pesos de raridade e tratamento de cada um dos sete slots.
+
+- Os pesos são relativos: não precisam somar 100; zero desativa uma opção.
+- Raridade e tratamento são sorteados separadamente.
+- Nenhuma probabilidade é pré-preenchida.
+- O botão **Usar estes dados no gerador** carrega os registros na sessão atual para gerar ou simular.
+- Os botões de exportação baixam catálogo, configuração e Fagulha em JSON para guardar e reutilizar.
+- Os dados digitados ficam apenas na memória da página. Exporte os arquivos para não perdê-los ao fechar ou atualizar.
+
+O editor é uma alternativa aos campos de importação JSON, que continuam disponíveis.
+
+## Regras de integridade dos dados
+
+- Cada carta precisa de ID e nome únicos.
+- Para entrar em boosters, marque a carta como elegível e informe coleção e tratamentos compatíveis.
+- O gerador exige cartas distintas para os sete slots de cada booster.
+- Se faltar carta elegível para uma combinação sorteada, o booster falha com mensagem explícita; não troca raridade ou tratamento silenciosamente.
+- A Fagulha é cadastrada separadamente e ocupa o oitavo espaço garantido.
+- Não use dados fictícios como se fossem cartas reais do catálogo.
+
 ## Abrir localmente
 
-A interface usa módulos JavaScript do projeto. Na raiz do repositório, execute:
+Na raiz do repositório, execute:
 
 ```bash
 python -m http.server 8000
@@ -12,11 +34,9 @@ python -m http.server 8000
 
 Depois abra `http://localhost:8000/ferramentas/gerador/`.
 
-Também pode ser publicada por um serviço estático que sirva a raiz do repositório. Nenhuma dependência externa ou instalação npm é necessária.
+## Importação por JSON
 
-## Arquivos de entrada
-
-1. **Catálogo JSON:** array ou objeto com `cards`. Cada carta deve ter `id`, `name`, `rarity` e metadados `booster`:
+1. **Catálogo:** array ou objeto com `cards`. Cada carta precisa de `id`, `name`, `rarity` e metadados `booster`:
    ```json
    {
      "id": "ID-CARTA",
@@ -30,15 +50,14 @@ Também pode ser publicada por um serviço estático que sirva a raiz do reposit
      }
    }
    ```
-2. **Configuração:** objeto com sete slots. Cada slot tem `rarityWeights` e `treatmentWeights`. Os pesos devem ser definidos pelo proprietário; o aplicativo não sugere probabilidades.
+2. **Configuração:** objeto com sete slots. Cada slot tem `rarityWeights` e `treatmentWeights`.
 3. **Fagulha:** objeto separado com `id` e `name`.
-4. **Artes:** arquivos de imagem cujo nome corresponda ao ID, número de colecionador ou nome da carta. A arte da Fagulha e o dorso são selecionados separadamente.
-
-O catálogo atual do jogo não contém metadados de elegibilidade para boosters e tem apenas uma carta cadastrada. Portanto, não é possível gerar boosters reais até o catálogo crescer e os dados auxiliares serem preparados. Não use dados fictícios de teste como cartas reais.
+4. **Artes:** arquivos de imagem cujo nome corresponda ao ID, número de colecionador ou nome da carta. Arte da Fagulha e dorso são selecionados separadamente.
 
 ## Funcionalidades
 
-- Carregar catálogo, configuração e registro da Fagulha.
+- Gerenciar cartas e probabilidades pelo editor visual.
+- Exportar/importar dados JSON.
 - Gerar lote de 1 a 500 boosters.
 - Exibir cada booster e resumo agregado de raridades/tratamentos.
 - Simular 1.000 boosters.
@@ -48,8 +67,8 @@ O catálogo atual do jogo não contém metadados de elegibilidade para boosters 
 
 ## Limites conhecidos
 
-- A interface não cria cartas, não altera o JSON oficial e não define odds.
+- O editor não cria cartas oficiais nem define odds.
+- Os dados do editor não são persistidos automaticamente; exporte os JSONs.
 - A folha é um protótipo de imposição. Margens físicas, sangria, marcas de corte, perfil de cor e alinhamento duplex ainda exigem validação.
-- O verso selecionado é repetido nas oito posições. Faça uma prova em papel comum e confira a opção de virada da impressora antes de imprimir cartas finais.
-- O navegador pode redimensionar imagens ou aplicar margens se as opções de impressão não estiverem corretas. Use escala 100%, A4, margens zero e desative cabeçalhos/rodapés.
-- A interface não é hospedada automaticamente pelo GitHub; pode ser executada localmente ou publicada em hospedagem estática.
+- O verso selecionado é repetido nas oito posições. Faça prova em papel comum antes de imprimir cartas finais.
+- A ferramenta ainda precisa de teste manual no navegador com catálogo real e impressora.
