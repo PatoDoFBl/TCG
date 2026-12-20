@@ -84,12 +84,30 @@ function showTab(name) {
 let githubCatalogRoot = null;
 let githubCatalogSha = null;
 let githubLoadedTarget = null;
+const GITHUB_TOKEN_KEY = "tcg-booster-github-token-v1";
+function persistGithubToken(token) {
+  try {
+    if (token) localStorage.setItem(GITHUB_TOKEN_KEY, token);
+    else localStorage.removeItem(GITHUB_TOKEN_KEY);
+  } catch { githubStatus("Não foi possível guardar o token neste navegador. Verifique as permissões de armazenamento.", true); }
+}
+function restoreGithubToken() {
+  try {
+    const token = localStorage.getItem(GITHUB_TOKEN_KEY) || "";
+    const input = document.getElementById("githubToken");
+    if (input && token) {
+      input.value = token;
+      githubStatus("Token recuperado deste navegador. Por segurança, ele fica salvo apenas neste dispositivo; use “Apagar token” ao terminar.");
+    }
+  } catch { /* armazenamento indisponível: o token poderá ser inserido manualmente */ }
+}
 function githubStatus(message,error=false) {
   const node=document.getElementById("githubDbStatus");
   if(node){node.textContent=message;node.className="status"+(error?" error":" ok");}
 }
 function githubTarget() {
   const repo=readField("githubRepo"),branch=readField("githubBranch"),path=readField("githubCatalogPath"),token=readField("githubToken");
+  persistGithubToken(token);
   if(!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo))throw new Error("Informe o repositório no formato owner/nome.");
   if(!branch||!path||path.startsWith("/")||path.split("/").some(p=>p===".."||p==="."))throw new Error("Branch e caminho do catálogo inválidos.");
   if(!token)throw new Error("Informe um token GitHub com permissão Contents: Read and write.");
@@ -356,6 +374,8 @@ async function importJson(file,kind) {
 document.querySelectorAll("[data-tab]").forEach(button=>button.addEventListener("click",()=>showTab(button.dataset.tab)));
 document.getElementById("saveCardBtn").addEventListener("click",saveCardFromForm);
 document.getElementById("githubLoadBtn").addEventListener("click",loadGithubCatalog);
+document.getElementById("githubToken").addEventListener("input",e=>persistGithubToken(e.target.value.trim()));
+document.getElementById("githubClearTokenBtn").addEventListener("click",()=>{document.getElementById("githubToken").value="";persistGithubToken("");githubStatus("Token apagado deste navegador.");});
 document.getElementById("githubSaveBtn").addEventListener("click",saveGithubCatalog);
 document.getElementById("clearCardBtn").addEventListener("click",clearCardForm);
 document.getElementById("addCardBtn")?.addEventListener("click",()=>{clearCardForm();showTab("cadastro");document.getElementById("cardId").focus();});
@@ -395,5 +415,5 @@ document.getElementById("importConfigEditor").addEventListener("change",e=>impor
 document.getElementById("importSparkEditor").addEventListener("change",e=>importJson(e.target.files[0],"spark"));
 document.getElementById("resetOddsBtn").addEventListener("click",resetDefaultSlots);
 restoreDraft();applyDefaultSlots();setField("sparkId",editorSparkha.id);setField("sparkName",editorSparkha.name);
-renderCardEditor();renderSlotEditor();clearCardForm();
+renderCardEditor();renderSlotEditor();clearCardForm();restoreGithubToken();
 setEditorStatus(editorCards.length?"Rascunho local recuperado automaticamente.":"Cadastro pronto. Nenhuma carta foi criada automaticamente.");
