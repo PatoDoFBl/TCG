@@ -11,11 +11,15 @@
 - A raridade deve estar efetivamente visível na face da carta por meio do símbolo oficial. Escrever apenas o nome da raridade não cumpre o requisito.
 - Não afirme que consultou ou usou o arquivo sem tê-lo aberto na tarefa corrente.
 
-## 2. Raridade e tratamento artístico são independentes
-- Raridade é uma classificação própria; tratamento artístico é outra dimensão.
-- Uma carta de qualquer raridade pode receber Full Art, Arte Alternativa ou Arte Secreta, conforme decisões do proprietário.
-- Full Art não é raridade por si só.
-- Arte Alternativa e Arte Secreta são variantes/tratamentos, não níveis automáticos acima de Lendária.
+## 2. Limites de tratamento artístico por raridade — regra imutável
+- Raridade e tratamento artístico são dimensões distintas, mas a raridade determina o teto máximo de tratamento visual permitido para cada carta.
+- **Comum e Incomum:** até Foil.
+- **Rara:** até Full Art.
+- **Épica:** até Arte Alternativa (Alt Art).
+- **Lendária:** até Arte Secreta.
+- A hierarquia cumulativa é: Sem tratamento → Foil → Full Art → Arte Alternativa → Arte Secreta. Uma carta pode receber o tratamento correspondente ao seu teto ou qualquer nível inferior, nunca um superior.
+- Esses limites são **imutáveis** e devem ser aplicados em todas as cartas atuais e futuras, no gerador, nos validadores, na configuração de boosters e na produção de artes. Só podem ser alterados mediante ordem direta e explícita do proprietário.
+- Full Art, Alt Art e Arte Secreta são tratamentos visuais, não raridades adicionais.
 - Uma variante cosmética mantém atributos, habilidades, custos, efeitos e legalidade competitiva idênticos à versão regular, salvo decisão explícita em contrário do proprietário.
 - Não deduza raridade a partir do tratamento artístico.
 
