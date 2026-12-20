@@ -4,7 +4,7 @@
 
 ## Editor visual
 
-A seção **Editor visual** permite cadastrar cartas, definir raridade, número de colecionador, coleção, elegibilidade para booster e tratamentos permitidos. Também permite registrar a Fagulha e configurar os pesos de raridade e tratamento de cada um dos sete slots.
+A aba **Cadastro de cartas** oferece uma ficha completa para cadastrar e editar cada carta: ID, nome, código/número de colecionador, edição, coleção, tipo, elemento, raridade, vida, ataque base, descrição, habilidades em JSON e imagem (URL/caminho ou arquivo local). A arte carregada localmente é incorporada ao JSON exportado como data URL. A mesma ficha registra os tratamentos permitidos e um checkbox independente de elegibilidade para booster. A aba **Configuração dos boosters** reúne importação/exportação de JSON, registro da Fagulha e pesos dos sete slots.
 
 - Os pesos são relativos: não precisam somar 100; zero desativa uma opção.
 - Raridade e tratamento são sorteados separadamente.
@@ -15,12 +15,14 @@ A seção **Editor visual** permite cadastrar cartas, definir raridade, número 
 - O editor salva automaticamente um rascunho no armazenamento local do navegador e tenta recuperá-lo na próxima visita. Esse rascunho não é sincronizado entre dispositivos ou navegadores; exporte os JSONs para manter cópia externa.
 - É possível importar os três JSONs diretamente no editor, ajustar os dados visualmente e exportá-los novamente.
 
-O editor também permite importar JSON para edição. Os campos da seção de dados de entrada continuam disponíveis como alternativa para carregar os arquivos diretamente no gerador.
+O editor também permite importar JSON para edição. Os campos da seção de dados de entrada continuam disponíveis como alternativa para carregar os arquivos diretamente no gerador. O campo de tratamentos alimenta `booster.treatments`; use os mesmos identificadores em todos os registros e na configuração dos slots.
 
 ## Regras de integridade dos dados
 
 - Cada carta precisa de ID e nome únicos.
-- Para entrar em boosters, marque a carta como elegível e informe coleção e tratamentos compatíveis.
+- Para entrar em boosters, marque a carta como elegível e informe coleção e tratamentos compatíveis. Cartas importadas sem `booster.treatments` permanecem desabilitadas e sem tratamentos presumidos até revisão manual.
+- O catálogo exportado preserva campos adicionais já existentes, como `visual_variants`, `design_status` e `gameplay_status`; o editor não aprova automaticamente conteúdo de jogo.
+- O cadastro é um rascunho local: exportar JSON não altera sozinho `CARTAS/cartas.json` no GitHub.
 - O gerador exige cartas distintas para os sete slots de cada booster.
 - Se faltar carta elegível para uma combinação sorteada, o booster falha com mensagem explícita; não troca raridade ou tratamento silenciosamente.
 - A Fagulha é cadastrada separadamente e ocupa o oitavo espaço garantido.
