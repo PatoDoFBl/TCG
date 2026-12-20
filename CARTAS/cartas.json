@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "status": "prototipos_em_desenvolvimento",
-  "notes": "As cartas devem ser referenciadas nas conversas pelo código collector_number, no formato EE/CCC: número da edição com dois dígitos, seguido do número sequencial da carta na edição com três dígitos (ex.: 01/003 = carta 003 da edição 01). edition_number e card_number armazenam separadamente esses componentes. Dados de jogo e nomes ainda são provisórios; nenhuma habilidade ou atributo desta carta foi aprovado para balanceamento. O arquivo de padrão de raridades é a única referência visual autorizada e não deve ser alterado nem reinterpretado.",
+  "notes": "As cartas devem ser referenciadas nas conversas pelo código collector_number, no formato EE/CCC: número da edição com dois dígitos, seguido do número sequencial da carta na edição com três dígitos (ex.: 01/003 = carta 003 da edição 01). edition_number e card_number armazenam separadamente esses componentes. Dados de jogo e nomes ainda são provisórios; nenhuma habilidade ou atributo desta carta foi aprovado para balanceamento. O arquivo de padrão de raridades é a única referência visual autorizada e não deve ser alterado nem reinterpretado. Registros adicionados em branch de proposta em 20/12/2026. Numerações 01/005 em diante são sugestões de catalogação, exceto a carta existente 01/003 e Guardião de Basalto 01/004. Raridades sem aprovação explícita estão marcadas como provisórias. Cartas novas criadas nesta rodada estão marcadas PROPOSTA e não elegíveis para boosters. Cristal de Reparo e A Colecionadora permanecem incompletos. Booster habilitado nas cartas recuperadas com tratamento máximo inicial 'Sem tratamento' apenas como configuração conservadora e editável; não representa decisão final de acabamento.",
   "rarity_system": {
     "visual_standard": "CARTAS/padrao_raridades.svg",
     "usage_rule": "Usar o símbolo exatamente como aparece no arquivo de referência. Não redesenhar, reinterpretar ou modificar. Consultar o arquivo para cada raridade e variante."
@@ -49,7 +49,567 @@
         }
       ],
       "design_status": "visual_aprovado",
-      "gameplay_status": "nao_aprovado"
+      "gameplay_status": "nao_aprovado",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "rarity_status": "aprovado",
+      "collector_number_status": "aprovado"
+    },
+    {
+      "id": "GUARDIAO-DE-BASALTO-01-004",
+      "collector_number": "01/004",
+      "edition_number": "01",
+      "card_number": "004",
+      "name": "Guardião de Basalto",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Terra",
+      "rarity": "Comum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 10,
+        "attack": 2
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Casca Mineral",
+          "kind": "passiva",
+          "cost": 0,
+          "description": "Reduz em 1 o dano do primeiro ataque recebido em cada turno adversário."
+        }
+      ],
+      "rarity_status": "aprovado",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "referencia_visual_aprovada",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      }
+    },
+    {
+      "id": "COLOSSO-DE-SAL-01-005",
+      "collector_number": "01/005",
+      "edition_number": "01",
+      "card_number": "005",
+      "name": "Colosso de Sal",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Terra",
+      "rarity": "Comum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 12,
+        "attack": 1
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Persistência",
+          "kind": "passiva",
+          "cost": 0,
+          "description": "Uma vez por batalha, quando sua vida chegar a 4 ou menos, recupera 2 de vida."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "sem_arte_final",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      }
+    },
+    {
+      "id": "ENGUIA-PRISMATICA-01-006",
+      "collector_number": "01/006",
+      "edition_number": "01",
+      "card_number": "006",
+      "name": "Enguia Prismática",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Água",
+      "rarity": "Incomum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 9,
+        "attack": 2
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Refração",
+          "kind": "reativa",
+          "cost": 1,
+          "cost_resource": "Fagulhas",
+          "description": "Uma vez por turno, reduz em 2 o dano de um ataque recebido."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "sem_arte_final",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      }
+    },
+    {
+      "id": "CORREDORA-DE-BRUMA-01-007",
+      "collector_number": "01/007",
+      "edition_number": "01",
+      "card_number": "007",
+      "name": "Corredora de Bruma",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Ar",
+      "rarity": "Incomum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 8,
+        "attack": 3
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Passo do Vendaval",
+          "kind": "ativada",
+          "cost": 1,
+          "cost_resource": "Fagulhas",
+          "description": "Seu próximo ataque recebe +2 de dano."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "sem_arte_final",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      }
+    },
+    {
+      "id": "GARGULA-DE-GRANIZO-01-008",
+      "collector_number": "01/008",
+      "edition_number": "01",
+      "card_number": "008",
+      "name": "Gárgula de Granizo",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Ar",
+      "rarity": "Rara",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 9,
+        "attack": 3
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Queda Glacial",
+          "kind": "ativada",
+          "cost": 2,
+          "cost_resource": "Fagulhas",
+          "description": "Causa 5 de dano à criatura ativa adversária."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "sem_arte_final",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      }
+    },
+    {
+      "id": "ORACULO-DAS-MARES-01-009",
+      "collector_number": "01/009",
+      "edition_number": "01",
+      "card_number": "009",
+      "name": "Oráculo das Marés",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Água",
+      "rarity": "Incomum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 8,
+        "attack": 2
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Bênção das Águas",
+          "kind": "ativada",
+          "cost": 1,
+          "cost_resource": "Fagulhas",
+          "description": "Recupera 2 de vida da criatura ativa.",
+          "timing_note": "O uso a partir da reserva foi testado como regra experimental, não como regra oficial."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "sem_arte_final",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      }
+    },
+    {
+      "id": "RAJADA-CORTANTE-01-010",
+      "collector_number": "01/010",
+      "edition_number": "01",
+      "card_number": "010",
+      "name": "Rajada Cortante",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "tática",
+      "element": null,
+      "rarity": "Comum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {},
+      "stats_status": "nao_aplicavel",
+      "abilities": [
+        {
+          "name": "Rajada Cortante",
+          "kind": "efeito",
+          "cost": 1,
+          "cost_resource": "Fagulhas",
+          "description": "O próximo ataque recebe +2 de dano.",
+          "resolution": "Descartar após o uso."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "sem_arte_final",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      }
+    },
+    {
+      "id": "ESTILHACO-ARCANO-01-011",
+      "collector_number": "01/011",
+      "edition_number": "01",
+      "card_number": "011",
+      "name": "Estilhaço Arcano",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "tática",
+      "element": "Arcano",
+      "rarity": "Comum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {},
+      "stats_status": "nao_aplicavel",
+      "abilities": [
+        {
+          "name": "Estilhaço Arcano",
+          "kind": "efeito",
+          "cost": 2,
+          "cost_resource": "Fagulhas",
+          "description": "Causa 3 de dano à criatura ativa adversária.",
+          "resolution": "Descartar após o uso."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "sem_arte_final",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      }
+    },
+    {
+      "id": "MANTO-DE-NEVOA-01-012",
+      "collector_number": "01/012",
+      "edition_number": "01",
+      "card_number": "012",
+      "name": "Manto de Névoa",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "tática",
+      "element": null,
+      "rarity": "Comum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {},
+      "stats_status": "nao_aplicavel",
+      "abilities": [
+        {
+          "name": "Manto de Névoa",
+          "kind": "reativa",
+          "cost": 1,
+          "cost_resource": "Fagulhas",
+          "description": "Previne 2 de dano de um ataque recebido.",
+          "timing": "reação durante ataque adversário",
+          "resolution": "Descartar após o uso."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "sem_arte_final",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      }
+    },
+    {
+      "id": "CRISTAL-DE-REPARO-01-013",
+      "collector_number": "01/013",
+      "edition_number": "01",
+      "card_number": "013",
+      "name": "Cristal de Reparo",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "tática",
+      "element": null,
+      "rarity": "Comum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {},
+      "stats_status": "nao_aplicavel",
+      "abilities": [],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "sem_arte_final",
+      "gameplay_status": "incompleto_aguardando_efeito_e_custo",
+      "booster": {
+        "enabled": false,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "",
+        "treatments": []
+      }
+    },
+    {
+      "id": "A-COLECIONADORA-01-001",
+      "collector_number": "01/001",
+      "edition_number": "01",
+      "card_number": "001",
+      "name": "A Colecionadora",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "a definir",
+      "element": null,
+      "rarity": "Lendária",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {},
+      "stats_status": "incompleto",
+      "abilities": [
+        {
+          "name": "Acervo Oculto",
+          "kind": "a definir",
+          "description": "Nome de habilidade recuperado de conversa anterior; efeito e custo ainda não definidos."
+        },
+        {
+          "name": "Lacre de Contenção",
+          "kind": "a definir",
+          "description": "Nome de habilidade recuperado de conversa anterior; efeito e custo ainda não definidos."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "sem_arte_final",
+      "gameplay_status": "incompleto_aguardando_tipo_atributos_e_efeitos",
+      "booster": {
+        "enabled": false,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "",
+        "treatments": []
+      }
+    },
+    {
+      "id": "NUCLEO-ERRANTE-01-015",
+      "collector_number": "01/015",
+      "edition_number": "01",
+      "card_number": "015",
+      "name": "Núcleo Errante",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Arcano",
+      "rarity": "Incomum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 8,
+        "attack": 2
+      },
+      "stats_status": "proposta",
+      "abilities": [
+        {
+          "name": "Pulso Ressonante",
+          "kind": "ativada",
+          "cost": 1,
+          "cost_resource": "Fagulhas",
+          "description": "Causa 1 de dano à criatura ativa adversária e concede +1 de dano ao próximo ataque desta criatura.",
+          "status": "PROPOSTA"
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "sem_arte_final",
+      "gameplay_status": "proposta",
+      "booster": {
+        "enabled": false,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "",
+        "treatments": []
+      }
+    },
+    {
+      "id": "BRASEIRO-ANCESTRAL-01-016",
+      "collector_number": "01/016",
+      "edition_number": "01",
+      "card_number": "016",
+      "name": "Braseiro Ancestral",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Fogo",
+      "rarity": "Incomum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 9,
+        "attack": 2
+      },
+      "stats_status": "proposta",
+      "abilities": [
+        {
+          "name": "Combustão Interna",
+          "kind": "ativada",
+          "cost": 1,
+          "cost_resource": "Fagulhas",
+          "description": "Seu próximo ataque recebe +2 de dano; depois de atacar, esta criatura sofre 1 de dano.",
+          "status": "PROPOSTA"
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "sem_arte_final",
+      "gameplay_status": "proposta",
+      "booster": {
+        "enabled": false,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "",
+        "treatments": []
+      }
+    },
+    {
+      "id": "CONCHA-DO-VAZIO-01-017",
+      "collector_number": "01/017",
+      "edition_number": "01",
+      "card_number": "017",
+      "name": "Concha do Vazio",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Água",
+      "rarity": "Rara",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 10,
+        "attack": 1
+      },
+      "stats_status": "proposta",
+      "abilities": [
+        {
+          "name": "Câmara Abissal",
+          "kind": "reativa",
+          "cost": 2,
+          "cost_resource": "Fagulhas",
+          "description": "Quando esta criatura receber dano de um ataque, reduz esse dano em 3. Uma vez por turno.",
+          "status": "PROPOSTA"
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "sem_arte_final",
+      "gameplay_status": "proposta",
+      "booster": {
+        "enabled": false,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "",
+        "treatments": []
+      }
     }
   ]
 }

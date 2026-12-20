@@ -1,6 +1,6 @@
 # Gerador de boosters do TCG
 
-**Status: PROPOSTA TÉCNICA / EM TESTE.** A composição de 7 cartas colecionáveis + 1 Fagulha foi escolhida pelo criador para o protótipo. A distribuição padrão abaixo é uma configuração de protótipo solicitada pelo criador; permanece revisável e não é declaração de odds comerciais oficiais.
+**Status: PROPOSTA TÉCNICA / EM TESTE.** A composição de 7 cartas colecionáveis + 1 Fagulha foi escolhida pelo criador para o protótipo. As distribuições e tratamentos exemplificados são configurações de teste, não odds comerciais oficiais.
 
 ## Formato do protótipo
 
@@ -14,17 +14,18 @@
 
 ## Como o catálogo participa
 
-O gerador consome dados de cartas existentes, mas não altera `CARTAS/cartas.json`. Para entrar no sorteio, cada carta deve possuir metadados de booster:
+O gerador consome `CARTAS/cartas.json`, mas não altera o arquivo durante a geração. Para entrar no sorteio, cada carta deve possuir metadados de booster:
 
 ```json
 {
   "id": "ID-UNICO",
-  "name": "Nome da carta",
+  "name": "Nome",
   "rarity": "Comum",
   "collector_number": "01/001",
   "booster": {
     "enabled": true,
     "collection": "colecao-01",
+    "maximum_treatment": "foil",
     "treatments": ["none", "foil"]
   }
 }
@@ -32,29 +33,17 @@ O gerador consome dados de cartas existentes, mas não altera `CARTAS/cartas.jso
 
 - `enabled`: inclusão/exclusão explícita do booster.
 - `collection`: identificador usado para filtrar uma coleção específica.
-- `treatments`: acabamentos/variantes que a carta realmente possui e pode receber. Use `none` para a versão sem tratamento.
+- `maximum_treatment`: acabamento mais alto que a carta pode receber.
+- `treatments`: lista efetiva de acabamentos permitidos, derivada do máximo. Use `none` para a versão sem tratamento.
 - A Fagulha garantida é fornecida separadamente como registro `sparkha`; não precisa entrar no catálogo de cartas colecionáveis.
 
-Os metadados são um contrato técnico do gerador, não uma alteração aprovada no schema oficial de cartas.
+Os metadados de booster são dados operacionais do gerador; não aprovam raridade, gameplay ou conteúdo de carta.
 
 ## Configuração dos sete slots
 
-Cada slot recebe pesos para raridade e, opcionalmente, pesos independentes para tratamento:
+Cada slot recebe pesos para raridade e, opcionalmente, pesos independentes para tratamento. Os pesos são relativos e não precisam somar 100.
 
-```js
-const config = {
-  slots: Array.from({ length: 7 }, () => ({
-    rarityWeights: {
-      // Preencher com as raridades e pesos aprovados para este slot.
-    },
-    treatmentWeights: {
-      // Opcional; se omitido, somente "none" é usado.
-    }
-  }))
-};
-```
-
-**Distribuição padrão integrada (cenário de raridade crescente):**
+**Distribuição de raridade crescente — proposta de teste:**
 
 | Espaço | Comum | Incomum | Rara | Épica | Lendária |
 |---:|---:|---:|---:|---:|---:|
@@ -63,9 +52,9 @@ const config = {
 | 6 | 30% | 45% | 20% | 4% | 1% |
 | 7 | 5% | 30% | 50% | 13% | 2% |
 
-Os percentuais de cada linha somam 100%. A interface já carrega esses valores e oferece um botão para restaurá-los. Pesos podem ser ajustados na configuração.
+Esses pesos não estão aprovados como odds oficiais. A configuração só pode gerar um booster se cada raridade e tratamento sorteados tiverem cartas elegíveis suficientes, sem duplicação dentro do pacote.
 
-**Tratamentos padrão:** espaços 1–5 usam `none`; espaço 6 usa 50% `none`, 25% `foil` e 25% `reverse-holo`; espaço 7 garante `foil` ou `reverse-holo` (50% cada). `reverse-holo` permanece experimental e não faz parte da hierarquia cumulativa.
+**Tratamentos — proposta de teste:** espaços 1–5 usam `none`; espaço 6 usa 50% `none`, 25% `foil` e 25% `reverse-holo`; espaço 7 garante `foil` ou `reverse-holo` (50% cada). Reverse Holo permanece experimental e não faz parte da hierarquia cumulativa.
 
 ## Regras de integridade
 
@@ -75,18 +64,20 @@ Os percentuais de cada linha somam 100%. A interface já carrega esses valores e
 4. A raridade e o tratamento sorteados precisam ter ao menos uma carta elegível disponível.
 5. Uma carta escolhida é removida das opções dos slots seguintes daquele booster.
 6. Se um slot não tiver opções elegíveis, o gerador interrompe com erro explicativo. Não troca raridade ou tratamento silenciosamente e não entrega um booster incompleto como se estivesse completo.
-7. Cada booster é independente; duplicatas podem aparecer entre boosters diferentes, inclusive dentro do mesmo lote.
+7. Cada booster é independente; duplicatas podem aparecer entre boosters diferentes.
 8. A Fagulha é adicionada uma única vez ao resultado, garantida.
 
 ## Geração em lote
 
-A interface consumidora pode oferecer um campo de quantidade e chamar `generateBoosters(options, quantidade)`. A resposta contém a lista completa de boosters, além dos totais de cartas colecionáveis e Fagulhas. Se algum booster falhar, a operação inteira falha explicitamente em vez de devolver um lote parcial como completo.
+A interface permite gerar de 1 a 500 boosters e simular 1.000. A resposta contém a lista completa de boosters e totais agregados. Se algum booster falhar, a operação informa o erro em vez de devolver um lote parcial como completo.
 
 ## Estado atual do catálogo
 
-No catálogo consultado nesta branch, `CARTAS/cartas.json` contém somente um registro: Serpente Lunar. Portanto, ainda não é possível gerar um booster real com sete cartas distintas. O teste automatizado usa cartas fictícias exclusivamente como fixtures de teste; elas não são cartas do jogo. A Fagulha também ainda precisa de um registro de dados aprovado/definido para alimentar a geração real.
+A branch desta proposta contém **15 registros**: **10 cartas elegíveis para boosters**, 2 registros incompletos/provisórios desabilitados e 3 novas cartas marcadas PROPOSTA e desabilitadas. As dez elegíveis têm atualmente tratamento máximo configurado como “Sem tratamento”, apenas como configuração inicial conservadora. Parte das raridades e numerações também permanece provisória.
 
-As artes enviadas na conversa não são automaticamente incorporadas ao catálogo ou ao repositório. A montagem gráfica final depende de cadastrar os arquivos de frente e o arquivo de dorso escolhido, com caminhos estáveis e metadados correspondentes.
+Isso é suficiente em quantidade para selecionar sete cartas distintas em um booster simples, mas **não garante que todas as combinações de raridade dos pesos de teste sejam possíveis**: há apenas duas cartas marcadas como Rara e nenhuma Épica ou Lendária elegível. Portanto, a configuração de raridade crescente pode falhar em alguns sorteios. Não reduza nem altere os pesos silenciosamente para contornar isso.
+
+A Fagulha ainda precisa ser cadastrada separadamente na configuração do gerador. Não foi inventada uma Fagulha oficial, raridade ou arte nesta proposta. As artes das cartas e o dorso também precisam ser adicionados pelo criador antes de uma prova gráfica real.
 
 ## Imposição para impressão — primeira etapa
 
@@ -98,7 +89,7 @@ O módulo `scripts/print-sheet-layout.mjs` calcula a posição de oito cartas em
 - Espaçamento inicial configurável: **2 mm**.
 - A posição da grade é centralizada na folha.
 
-Esta etapa calcula apenas a geometria. Ainda não monta artes, sangria, marcas de corte, verso alinhado ou PDF. Esses passos dependem de validar arquivos de frente/verso, margens reais da impressora e requisitos de corte. A rotação e a imposição precisam ser conferidas em prova física antes de uso em lote.
+Esta etapa calcula apenas a geometria. Ainda não monta artes, sangria, marcas de corte, verso alinhado ou PDF. A rotação e a imposição precisam ser conferidas em prova física antes de uso em lote.
 
 ## Execução e testes
 
@@ -116,14 +107,15 @@ O módulo exporta:
 
 ## Pendências
 
-- Validar em testes se a distribuição padrão e os tratamentos produzem boosters completos com o catálogo real.
-- Validar a hierarquia cumulativa de acabamentos e a posição definitiva de Reverse Holo.
-- Definir o registro oficial da Fagulha e sua distribuição entre as cinco raridades.
-- Aprovar metadados de elegibilidade no catálogo/schema.
-- Validar a interface com o catálogo real.
-- Implementar montagem de frente/verso, sangria, marcas de corte e exportação PDF.
+- Definir e cadastrar a Fagulha separadamente, incluindo sua distribuição de raridade e arte.
+- Revisar raridades e numerações provisórias do catálogo.
+- Completar os dados de Cristal de Reparo e A Colecionadora.
+- Revisar as três cartas PROPOSTA antes de eventual aprovação.
+- Configurar odds compatíveis com o conjunto real de cartas elegíveis, sem transformar propostas em regras oficiais.
+- Validar a interface manualmente no navegador com o catálogo real.
+- Implementar/validar montagem de frente e verso, sangria, marcas de corte e PDF final.
 - Validar alinhamento duplex, margens e corte em impressora real.
 
 ## Decisão preservada
 
-Esta implementação não edita `DECISOES.md`, não altera dados das cartas e não transforma probabilidades de exemplo em configuração oficial.
+Esta implementação não edita `DECISOES.md`, não altera regras oficiais e não transforma probabilidades de exemplo em configuração oficial.
