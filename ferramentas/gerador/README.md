@@ -4,39 +4,37 @@
 
 ## Editor visual
 
-A aba **Cadastro de cartas** oferece uma ficha completa para cadastrar e editar cada carta: ID, nome, código/número de colecionador, edição, coleção, tipo, elemento, raridade, vida, ataque base, descrição, habilidades em JSON e imagem (URL/caminho ou arquivo local). A arte carregada localmente é incorporada ao JSON exportado como data URL. A mesma ficha oferece uma lista de tratamento mínimo: Sem tratamento, Foil, Full Art, Arte Alternativa ou Arte Secreta. A hierarquia é cumulativa (o mínimo escolhido e os níveis acima); Reverse Holo fica como opção experimental separada. A elegibilidade para booster continua sendo uma escolha independente. A aba **Configuração dos boosters** reúne importação/exportação de JSON, registro da Fagulha e pesos dos sete slots.
+A aba **Cadastro de cartas** oferece uma ficha completa para cadastrar e editar cada carta: ID, nome, código/número de colecionador, edição, coleção, tipo, elemento, raridade, vida, ataque base, descrição, habilidades em JSON e imagem (URL/caminho ou arquivo local). A arte carregada localmente é incorporada ao JSON exportado como data URL. O campo **Tratamento máximo da carta** define o nível mais alto permitido: a carta pode receber o nível escolhido ou qualquer nível inferior, nunca um superior. A hierarquia cumulativa é Sem tratamento → Foil → Full Art → Arte Alternativa → Arte Secreta. Reverse Holo permanece como opção experimental separada. A elegibilidade para booster continua sendo uma escolha independente. A aba **Configuração dos boosters** reúne importação/exportação de JSON, registro separado da Fagulha e pesos dos sete slots.
 
 - Os pesos são relativos: não precisam somar 100; zero desativa uma opção.
 - Raridade e tratamento são sorteados separadamente.
-- Os tratamentos usam opções padronizadas; o campo de mínimo evita digitação manual e monta automaticamente a lista cumulativa.
-- A distribuição padrão de raridade crescente já vem preenchida nos sete espaços e pode ser restaurada com um botão. É uma configuração de protótipo, não uma aprovação de odds oficiais.
+- O máximo de tratamento é armazenado em `booster.maximum_treatment`; a lista cumulativa permitida é derivada desse limite.
+- A distribuição padrão de raridade crescente é uma configuração de protótipo, não uma aprovação de odds oficiais.
 - O botão **Usar estes dados no gerador** carrega os registros na sessão atual para gerar ou simular.
-- Os botões de exportação baixam catálogo, configuração e Fagulha em JSON para guardar e reutilizar. O modelo de configuração também inclui a distribuição padrão de raridade e tratamentos.
+- Os botões de exportação baixam catálogo, configuração e registro da Fagulha em JSON para guardar e reutilizar.
 - O editor salva automaticamente um rascunho no armazenamento local do navegador e tenta recuperá-lo na próxima visita. Esse rascunho não é sincronizado entre dispositivos ou navegadores; exporte os JSONs para manter cópia externa.
 - É possível importar os três JSONs diretamente no editor, ajustar os dados visualmente e exportá-los novamente.
-
-O editor também permite importar JSON para edição. Os campos da seção de dados de entrada continuam disponíveis como alternativa para carregar os arquivos diretamente no gerador. A lista selecionada alimenta `booster.minimum_treatment` e `booster.treatments`; Reverse Holo é armazenado separadamente na lista como acabamento experimental.
 
 ## Regras de integridade dos dados
 
 - Cada carta precisa de ID e nome únicos.
-- Para entrar em boosters, marque a carta como elegível e informe coleção e tratamento mínimo. Cartas importadas sem `booster.treatments` permanecem desabilitadas e sem tratamentos presumidos até revisão manual.
-- O catálogo exportado preserva campos adicionais já existentes, como `visual_variants`, `design_status` e `gameplay_status`; o editor não aprova automaticamente conteúdo de jogo.
+- Para entrar em boosters, marque a carta como elegível e informe coleção e tratamento máximo. Cartas importadas sem metadados de tratamento permanecem desabilitadas até revisão manual.
+- O catálogo exportado preserva campos adicionais como `visual_variants`, `design_status` e `gameplay_status`; o editor não aprova automaticamente conteúdo de jogo.
 - O cadastro mantém um rascunho local, mas também oferece conexão direta com a API do GitHub: carregue `CARTAS/cartas.json`, edite as cartas e use **Salvar catálogo no GitHub** para gravar o catálogo no branch selecionado.
 - A integração envia imagens locais para `CARTAS/ARTES/` e grava referências no catálogo. Imagens já hospedadas por URL ou caminho são preservadas.
-- Para gravar no GitHub, abra https://github.com/settings/personal-access-tokens/new, crie um token fine-grained com Resource owner `PatoDoFBl`, Repository access restrito a `TCG` e apenas a permissão **Contents: Read and write**. O painel do site mostra o passo a passo completo. O token fica apenas em memória na página, não é salvo no rascunho nem enviado a outro servidor.
-- Antes de salvar, o editor compara o SHA do catálogo remoto com o SHA carregado. Se o arquivo mudou durante a edição, a gravação é bloqueada para evitar sobrescrever atualizações recentes; carregue novamente e reaplique suas mudanças.
+- Para gravar no GitHub, crie um token fine-grained com acesso restrito ao repositório `PatoDoFBl/TCG` e permissão **Contents: Read and write**. O painel do site mostra o passo a passo completo. O token é usado pelo navegador para chamar a API do GitHub; não o compartilhe e evite usar a ferramenta em computadores públicos.
+- Antes de salvar, o editor compara o SHA do catálogo remoto com o SHA carregado. Se o arquivo mudou durante a edição, a gravação é bloqueada para evitar sobrescrever atualizações recentes.
 - A integração grava no branch escolhido (padrão `main`) por commits da API do GitHub. Cada imagem nova/alterada é enviada antes do JSON; se o envio de uma imagem falhar, o catálogo JSON não é atualizado.
-- O gerador exige cartas distintas para os sete slots de cada booster.
+- O gerador exige sete cartas colecionáveis distintas para cada booster.
 - Se faltar carta elegível para uma combinação sorteada, o booster falha com mensagem explícita; não troca raridade ou tratamento silenciosamente.
-- A Fagulha é cadastrada separadamente e ocupa o oitavo espaço garantido.
+- A Fagulha é fornecida separadamente e ocupa o oitavo espaço garantido.
 - Não use dados fictícios como se fossem cartas reais do catálogo.
 
 ## Banco de cartas no GitHub
 
-O catálogo oficial é `CARTAS/cartas.json`, um objeto JSON com metadados de catálogo e a lista `cards`. A interface não cria uma segunda base paralela: ela lê e atualiza esse arquivo, preservando os metadados de nível superior e os campos existentes de cada carta. O registro inclui os metadados `booster` separados dos dados de jogo. Imagens novas ficam em `CARTAS/ARTES/` e são referenciadas por `asset` e `image_url`.
+O catálogo é `CARTAS/cartas.json`, um objeto JSON com metadados de catálogo e a lista `cards`. A interface lê e atualiza esse arquivo, preservando metadados de nível superior e campos existentes. Imagens novas ficam em `CARTAS/ARTES/` e são referenciadas por `asset` e `image_url`.
 
-A integração é executada no navegador, diretamente contra `api.github.com`; não existe servidor intermediário. Use um token fine-grained de escopo mínimo, apenas para este repositório, com permissão Contents de leitura e escrita. Não compartilhe o token e evite usar a ferramenta em computadores públicos.
+A integração é executada no navegador, diretamente contra a API do GitHub; não existe servidor intermediário. Use um token fine-grained de escopo mínimo, apenas para este repositório, com permissão Contents de leitura e escrita. O token salvo no navegador deve ser tratado como uma credencial: qualquer pessoa com acesso ao perfil do navegador pode reutilizá-lo. Para revogá-lo, faça isso nas configurações do GitHub.
 
 ## Abrir localmente
 
@@ -60,12 +58,13 @@ Depois abra `http://localhost:8000/ferramentas/gerador/`.
      "booster": {
        "enabled": true,
        "collection": "colecao-01",
+       "maximum_treatment": "foil",
        "treatments": ["none", "foil"]
      }
    }
    ```
 2. **Configuração:** objeto com sete slots. Cada slot tem `rarityWeights` e `treatmentWeights`.
-3. **Fagulha:** objeto separado com `id` e `name`.
+3. **Fagulha:** objeto separado com `id` e `name`; a raridade e os tratamentos dela são independentes das sete cartas colecionáveis.
 4. **Artes:** arquivos de imagem cujo nome corresponda ao ID, número de colecionador ou nome da carta. Arte da Fagulha e dorso são selecionados separadamente.
 
 ## Funcionalidades
@@ -85,4 +84,4 @@ Depois abra `http://localhost:8000/ferramentas/gerador/`.
 - O rascunho do editor fica somente no armazenamento local deste navegador; exporte os JSONs para backup.
 - A folha é um protótipo de imposição. Margens físicas, sangria, marcas de corte, perfil de cor e alinhamento duplex ainda exigem validação.
 - O verso selecionado é repetido nas oito posições. Faça prova em papel comum antes de imprimir cartas finais.
-- A ferramenta ainda precisa de teste manual no navegador com catálogo real e impressora.
+- A interface ainda precisa de teste manual no navegador com catálogo real e impressora.
