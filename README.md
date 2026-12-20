@@ -26,3 +26,9 @@ Toda contribuição deve ser marcada como PROPOSTA, EM TESTE, APROVADO ou DESCAR
 ## Versionamento
 
 - [Versionamento de regras e protótipos](VERSIONAMENTO_PROPOSTA.md) — PROPOSTA de convenção; não aprova formato final ou compatibilidade.
+
+
+## Planejamento do projeto
+
+- [Versionamento de regras e protótipos](VERSIONAMENTO_PROPOSTA.md) — proposta de convenção de versões.
+- [Roadmap por gates](ROADMAP_PROPOSTA.md) — proposta de fases e critérios; não define prazos ou compromissos.
