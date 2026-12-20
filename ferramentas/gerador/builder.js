@@ -22,7 +22,7 @@ const editorSlots = defaultRarityWeights.map((rarityWeights,i)=>({rarityWeights:
 let editorSparkha = {id:"", name:""};
 let editingIndex = null;
 let pendingImageData = "";
-const pendingVariantData = {};
+const pendingVariantImages = {};
 
 function el(tag, attrs={}, children=[]) {
   const node=document.createElement(tag);
@@ -170,27 +170,31 @@ function dataUrlParts(dataUrl) {
   if(!match)throw new Error("A imagem local de uma carta não está em formato válido.");
   return {mime:match[1],base64:match[2].replace(/\s/g,"")};
 }
-async function uploadOneArtwork(dataUrl,card,target,suffix) {
-  const {mime,base64}=dataUrlParts(dataUrl);
+async function uploadOneArtwork(image,card,target,suffix="") {
+  if(!String(image||"").startsWith("data:image/"))return null;
+  const {mime,base64}=dataUrlParts(image);
   if(base64.length>14_000_000)throw new Error("A imagem de "+card.name+" é muito grande. Reduza para menos de aproximadamente 10 MB.");
-  const extension=({"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif"})[mime];
+  const extension=({ "image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif" })[mime];
   if(!extension)throw new Error("Formato de imagem não suportado para "+card.name+". Use PNG, JPG, WEBP ou GIF.");
   const safeId=String(card.id).toLowerCase().replace(/[^a-z0-9-]+/g,"-").replace(/^-+|-+$/g,"");
-  const path="CARTAS/ARTES/"+safeId+(suffix?"-"+suffix:"")+"."+extension;
+  const path="CARTAS/ARTES/"+safeId+suffix+"."+extension;
   const url="https://api.github.com/repos/"+target.repo+"/contents/"+path.split("/").map(encodeURIComponent).join("/");
-  let sha;try{const existing=await githubApi(url+"?ref="+encodeURIComponent(target.branch),target.token);sha=existing.sha;}catch(error){if(!String(error.message).includes("não encontrado"))throw error;}
-  const body={message:"Add/update artwork for "+card.name+(suffix?" ("+suffix+")":""),content:base64,branch:target.branch};if(sha)body.sha=sha;
+  let sha;
+  try { const existing=await githubApi(url+"?ref="+encodeURIComponent(target.branch),target.token);sha=existing.sha; }
+  catch(error){if(!String(error.message).includes("não encontrado"))throw error;}
+  const body={message:"Add/update artwork for "+card.name,content:base64,branch:target.branch};
+  if(sha)body.sha=sha;
   await githubApi(url,target.token,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
-  const raw="https://raw.githubusercontent.com/"+target.repo+"/"+encodeURIComponent(target.branch)+"/"+path.split("/").map(encodeURIComponent).join("/");
-  return {asset:path,image_url:raw};
+  return {asset:path,image_url:"https://raw.githubusercontent.com/"+target.repo+"/"+encodeURIComponent(target.branch)+"/"+path.split("/").map(encodeURIComponent).join("/")};
 }
 async function uploadCardImage(card,target) {
   let saved={...card};
-  if((saved.image_url||"").startsWith("data:image/"))saved={...saved,...await uploadOneArtwork(saved.image_url,saved,target,"")};
+  const base=await uploadOneArtwork(card.image_url,saved,target);
+  if(base)saved={...saved,...base};
   const variants=[];
-  for(const variant of saved.visual_variants||[]){
-    if((variant.image_url||"").startsWith("data:image/"))variants.push({...variant,...await uploadOneArtwork(variant.image_url,saved,target,variant.treatment)});
-    else variants.push(variant);
+  for(const variant of Array.isArray(card.visual_variants)?card.visual_variants:[]){
+    const uploaded=await uploadOneArtwork(variant.image_url,saved,target,"-"+variant.treatment);
+    variants.push({...variant,...(uploaded||{})});
   }
   if(variants.length)saved.visual_variants=variants;
   return saved;
@@ -235,20 +239,20 @@ async function saveGithubCatalog() {
 }
 
 function clearCardForm() {
-  editingIndex=null; pendingImageData=""; Object.keys(pendingVariantData).forEach(key=>delete pendingVariantData[key]);
-  ["FullArt","AlternateArt","SecretArt"].forEach(key=>{document.getElementById("card"+key+"File").value="";const p=document.getElementById("card"+key+"Preview");p.src="";p.classList.add("hidden");});
-  ["cardId","cardName","cardNumber","cardEditionNumber","cardSequenceNumber","cardCollection","cardEdition","cardLife","cardAttack","cardDescription","cardAbilities","cardImageUrl","cardBoosterCollection"].forEach(id=>setField(id,""));
+  editingIndex=null; pendingImageData=""; Object.keys(pendingVariantImages).forEach(key=>delete pendingVariantImages[key]);
+  ["cardId","cardName","cardNumber","cardEditionNumber","cardSequenceNumber","cardCollection","cardEdition","cardLife","cardAttack","cardDescription","cardAbilities","cardImageUrl","cardBoosterCollection","cardFullArtUrl","cardAlternateArtUrl","cardSecretArtUrl"].forEach(id=>setField(id,""));
   ["cardType","cardElement"].forEach(id=>setField(id,""));
   setField("cardRarity","Comum");
   setField("cardTreatmentMaximum","none");document.getElementById("cardReverseHolo").checked=false;
   document.getElementById("cardBoosterEnabled").checked=false;
   document.getElementById("cardImageFile").value="";
+  ["FullArt","AlternateArt","SecretArt"].forEach(id=>{document.getElementById("card"+id+"File").value="";const p=document.getElementById("card"+id+"Preview");p.src="";p.classList.add("hidden");});
   document.getElementById("cardImagePreview").src="";
   document.getElementById("cardImagePreview").classList.add("hidden");
   document.getElementById("saveCardBtn").textContent="Salvar carta";
 }
 function fillCardForm(card,index) {
-  editingIndex=index; pendingImageData=""; Object.keys(pendingVariantData).forEach(key=>delete pendingVariantData[key]);
+  editingIndex=index; pendingImageData="";
   setField("cardId",card.id);setField("cardName",card.name);setField("cardNumber",card.collector_number);
   setField("cardEditionNumber",card.edition_number);setField("cardSequenceNumber",card.card_number);
   setField("cardCollection",card.collection);setField("cardEdition",card.edition);
@@ -256,19 +260,15 @@ function fillCardForm(card,index) {
   setField("cardLife",card.stats?.life);setField("cardAttack",card.stats?.attack);
   setField("cardDescription",card.description||card.notes||"");
   setField("cardAbilities",JSON.stringify(card.abilities||[],null,2));
-  setField("cardImageUrl",card.image_url||card.asset||card.visual_variants?.find(v=>v.asset)?.asset||"");
+  setField("cardImageUrl",card.image_url||card.asset||"");
+  const variants=card.visual_variants||[];
+  for(const [t,id] of [["full-art","FullArt"],["alternate-art","AlternateArt"],["secret-art","SecretArt"]]){const v=variants.find(item=>item.treatment===t)||{};setField("card"+id+"Url",v.image_url||v.asset||"");const preview=document.getElementById("card"+id+"Preview");const src=v.image_url||v.asset||"";if(src){preview.src=src.startsWith("CARTAS/")?"../../"+src:src;preview.classList.remove("hidden");}else{preview.src="";preview.classList.add("hidden");}document.getElementById("card"+id+"File").value="";}
   setField("cardTreatmentMaximum",card.booster?.maximum_treatment||"");document.getElementById("cardReverseHolo").checked=(card.booster?.treatments||[]).includes("reverse-holo");
   setField("cardBoosterCollection",card.booster?.collection||card.collection||"");
   document.getElementById("cardBoosterEnabled").checked=card.booster?.enabled===true;
   const preview=document.getElementById("cardImagePreview");
   if(cardImage(card)){preview.src=cardImage(card);preview.classList.remove("hidden");}else{preview.src="";preview.classList.add("hidden");}
   document.getElementById("cardImageFile").value="";
-  for(const [treatment,key] of [["full-art","FullArt"],["alternate-art","AlternateArt"],["secret-art","SecretArt"]]){
-    const variant=card.visual_variants?.find(item=>item.treatment===treatment),p=document.getElementById("card"+key+"Preview");
-    const source=variant?.image_url||variant?.asset||"";
-    if(source){p.src=source.startsWith("CARTAS/")?"../../"+source:source;p.classList.remove("hidden");}else{p.src="";p.classList.add("hidden");}
-    document.getElementById("card"+key+"File").value="";
-  }
   document.getElementById("saveCardBtn").textContent="Atualizar carta";
   showTab("cadastro");
   document.getElementById("cardId").focus();
@@ -308,11 +308,9 @@ function saveCardFromForm() {
     const maximumTreatment=readField("cardTreatmentMaximum");
     const treatments=treatmentsFromMaximum(maximumTreatment,document.getElementById("cardReverseHolo").checked);
     const imageUrl=pendingImageData||readField("cardImageUrl");
-    const variantMap=new Map((editingIndex!==null?(editorCards[editingIndex].visual_variants||[]):[]).map(item=>[item.treatment,{...item}]));
-    for(const [treatment,key] of [["full-art","FullArt"],["alternate-art","AlternateArt"],["secret-art","SecretArt"]]){
-      if(pendingVariantData[treatment])variantMap.set(treatment,{treatment,image_url:pendingVariantData[treatment]});
-    }
-    const visualVariants=[...variantMap.values()];
+    const previousVariants=editingIndex!==null?(editorCards[editingIndex].visual_variants||[]):[];
+    const visualVariants=[];
+    for(const [t,id] of [["full-art","FullArt"],["alternate-art","AlternateArt"],["secret-art","SecretArt"]]){const existing=previousVariants.find(item=>item.treatment===t)||{};const source=pendingVariantImages[t]||readField("card"+id+"Url")||existing.image_url||existing.asset||"";if(source)visualVariants.push({...existing,treatment:t,image_url:source});}
     const card={
       ...(editingIndex!==null?editorCards[editingIndex]:{}),
       id,name,collector_number:number,
@@ -410,15 +408,6 @@ document.getElementById("cardImageUrl").addEventListener("input",e=>{
   pendingImageData="";const preview=document.getElementById("cardImagePreview");
   if(e.target.value){preview.src=e.target.value;preview.classList.remove("hidden");}else preview.classList.add("hidden");
 });
-for(const [treatment,key] of [["full-art","FullArt"],["alternate-art","AlternateArt"],["secret-art","SecretArt"]]){
-  document.getElementById("card"+key+"File").addEventListener("change",async event=>{
-    const file=event.target.files[0];if(!file)return;
-    if(!file.type.startsWith("image/"))return setEditorStatus("Selecione um arquivo de imagem.",true);
-    pendingVariantData[treatment]=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=reject;reader.readAsDataURL(file);});
-    const p=document.getElementById("card"+key+"Preview");p.src=pendingVariantData[treatment];p.classList.remove("hidden");
-    setEditorStatus("Arte "+treatment+" carregada para esta versão da carta.");
-  });
-}
 document.getElementById("sparkId").addEventListener("input",e=>{editorSparkha.id=e.target.value.trim();saveDraft();});
 document.getElementById("sparkName").addEventListener("input",e=>{editorSparkha.name=e.target.value.trim();saveDraft();});
 document.getElementById("exportCatalogBtn").addEventListener("click",()=>{
