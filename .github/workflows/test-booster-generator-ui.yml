@@ -21,5 +21,7 @@ jobs:
           node-version: 20
       - name: Check browser module syntax
         run: node --check --input-type=module < ferramentas/gerador/app.js
+      - name: Check visual editor module syntax
+        run: node --check --input-type=module < ferramentas/gerador/builder.js
       - name: Run generator tests
         run: node --test scripts/booster-generator.test.mjs
