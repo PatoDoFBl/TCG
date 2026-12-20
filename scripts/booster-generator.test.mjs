@@ -122,3 +122,28 @@ test("monta oito cartas em A4 retrato, giradas em 90 graus, em 2 colunas por 4 l
   assert.ok(layout.cards.every(card => card.xMm + layout.cardWidthMm <= layout.pageWidthMm));
   assert.ok(layout.cards.every(card => card.yMm + layout.cardHeightMm <= layout.pageHeightMm));
 });
+
+
+test("raridade limita tratamentos mesmo quando o catálogo declara um nível superior", () => {
+  const rarityCases = [
+    ["Comum", "foil"], ["Incomum", "foil"], ["Rara", "full-art"],
+    ["Épica", "alternate-art"], ["Lendária", "secret-art"]
+  ];
+  for (const [rarity, ceiling] of rarityCases) {
+    const card = { id: "LIMIT-" + rarity, name: rarity, rarity, booster: {
+      enabled: true, treatments: ["none", "foil", "full-art", "alternate-art", "secret-art", "reverse-holo"], maximum_treatment: "secret-art"
+    }};
+    const oneCard = Array.from({length:7}, (_,i)=>({...card,id:card.id+"-"+i}));
+    const treatmentConfig = {slots:Array.from({length:7},()=>({rarityWeights:{[rarity]:1},treatmentWeights:{[ceiling]:1}}))};
+    const result = generateBooster({cards:oneCard,config:treatmentConfig,sparkha,random:constantRandom(0.1)});
+    assert.ok(result.pulls.every(pull=>pull.treatment===ceiling));
+  }
+});
+
+test("carta Rara não pode receber Arte Alternativa ou Arte Secreta", () => {
+  const rareCards = Array.from({length:7},(_,i)=>({id:"RARE-"+i,name:"Rara "+i,rarity:"Rara",booster:{enabled:true,maximum_treatment:"secret-art",treatments:["none","foil","full-art","alternate-art","secret-art"]}}));
+  for (const treatment of ["alternate-art","secret-art"]) {
+    const treatmentConfig={slots:Array.from({length:7},()=>({rarityWeights:{Rara:1},treatmentWeights:{[treatment]:1}}))};
+    assert.throws(()=>generateBooster({cards:rareCards,config:treatmentConfig,sparkha,random:constantRandom(0.1)}),/Não há cartas elegíveis/);
+  }
+});
