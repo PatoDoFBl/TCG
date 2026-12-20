@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { generateBooster, simulateBoosters } from "./booster-generator.mjs";
+import { generateBooster, generateBoosters, simulateBoosters } from "./booster-generator.mjs";
 
 const sparkha = { id: "FAGULHA-BASE", name: "Fagulha", kind: "resource" };
 const cards = Array.from({ length: 12 }, (_, index) => ({
@@ -75,6 +75,28 @@ test("sorteia e aplica tratamento somente quando a carta o suporta", () => {
     cards: foilOnlyCards, config: treatmentConfig, sparkha, random: constantRandom(0.2)
   });
   assert.ok(result.pulls.every(pull => pull.treatment === "foil"));
+});
+
+test("gera vários boosters completos em lote e permite repetição entre boosters", () => {
+  const result = generateBoosters(
+    { cards, config, sparkha, collection: "colecao-teste" },
+    2,
+    { random: constantRandom(0.2) }
+  );
+  assert.equal(result.boostersGenerated, 2);
+  assert.equal(result.totalCards, 20);
+  assert.equal(result.totalCollectibleCards, 18);
+  assert.equal(result.totalGuaranteedSparkhas, 2);
+  assert.equal(result.boosters.length, 2);
+  assert.ok(result.boosters.every(booster => booster.pulls.length === 9));
+  assert.ok(result.boosters.every(booster => booster.guaranteed.guaranteed));
+});
+
+test("rejeita quantidade de lote inválida", () => {
+  assert.throws(
+    () => generateBoosters({ cards, config, sparkha }, 0),
+    /inteiro positivo/
+  );
 });
 
 test("simulação agrega distribuição sem alterar a regra de Fagulha garantida", () => {
