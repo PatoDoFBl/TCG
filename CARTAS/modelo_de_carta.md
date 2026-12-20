@@ -39,3 +39,14 @@
 ## Composição do set
 
 - [Composição do primeiro set](composicao_set_inicial_proposta.md) — PROPOSTA de quantidade e distribuição; não aprova set de 60 criaturas, tipos duplos ou recursos totais.
+
+
+## Ferramentas e critérios complementares
+
+- [Composição do primeiro set](composicao_set_inicial_proposta.md) — proposta de quantidade e distribuição; não aprova tamanho do set.
+- [Qualidade visual de cartas](qualidade_visual_proposta.md) — critérios de avaliação; não aprova tamanho físico ou acabamento final.
+- [Checklist de revisão de cartas](checklist_revisao_cartas_proposta.md) — checklist de conferência; não aprova cartas.
+- Execute `node scripts/validate-cards.js` para validar campos essenciais e identificadores do banco.
+- Execute `node scripts/validate-card-assets.js` para verificar referências a arquivos e estrutura básica dos SVGs.
+- Consulte `CARTAS/schema_cartas.json` para a estrutura de referência do banco; execute `node scripts/validate-card-schema.js` para checagens estruturais básicas.
+- Execute `node scripts/list-cards.js` para listar os dados registrados das cartas.
