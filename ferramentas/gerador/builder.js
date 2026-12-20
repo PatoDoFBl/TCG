@@ -57,7 +57,8 @@ function renderSlotEditor() {
     const treatments=el("div",{class:"treatment-rows"});
     Object.entries(slot.treatmentWeights).forEach(([name,weight])=>{
       const treatmentRow=el("div",{class:"treatment-row"});
-      treatmentRow.append(field("Tratamento",name,()=>{}));
+      const treatmentName=el("div",{class:"editor-field"});treatmentName.append(el("span",{text:"Tratamento"}),el("strong",{text:name}));
+      treatmentRow.append(treatmentName);
       treatmentRow.append(field("Peso",weight,v=>slot.treatmentWeights[name]=Number(v),"number"));
       const remove=el("button",{type:"button",class:"secondary",text:"Remover"});
       remove.addEventListener("click",()=>{delete slot.treatmentWeights[name];renderSlotEditor();});
