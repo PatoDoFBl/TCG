@@ -24,8 +24,9 @@ function readJson(file) {
 function keyify(value) {
   return String(value ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
 }
-function imageFor(card) {
-  const source = state.images.get(keyify(card.id)) || state.images.get(keyify(card.collector_number)) || state.images.get(keyify(card.name)) || card.image_url || card.asset || card.visual_variants?.find(variant => variant.asset)?.asset || null;
+function imageFor(card, treatment = "none") {
+  const variant = card.visual_variants?.find(item => item.treatment === treatment);
+  const source = (variant?.image_url || variant?.asset) || state.images.get(keyify(card.id)) || state.images.get(keyify(card.collector_number)) || state.images.get(keyify(card.name)) || card.image_url || card.asset || null;
   if (typeof source === "string" && source.startsWith("CARTAS/")) return new URL("../../" + source, import.meta.url).href;
   return source;
 }
@@ -116,7 +117,7 @@ function renderBoosters(batch) {
     booster.pulls.forEach(pull => {
       const source = state.cards.find(item => item.id === pull.cardId);
       const row = document.createElement("div"); row.className = "pull";
-      const src = source ? imageFor(source) : null;
+      const src = source ? imageFor(source, pull.treatment) : null;
       if (src) { const img = document.createElement("img"); img.className = "thumb"; img.src = src; img.alt = pull.name; row.append(img); }
       const detail = document.createElement("div"); detail.innerHTML = `<strong>${escapeHtml(pull.name)}</strong><br><span class="note">${escapeHtml(pull.rarity)} · ${escapeHtml(pull.treatment)} · ${escapeHtml(pull.collectorNumber || "")}</span>`; row.append(detail); card.append(row);
     });
