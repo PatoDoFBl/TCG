@@ -19,7 +19,3 @@ Use este espaço para possibilidades ainda não aprovadas.
 5. Qual direção temática parece mais interessante?
 
 Nenhuma ideia foi promovida a decisão oficial na criação desta estrutura.
-
-## Proposta documentada
-
-- [Troca e duplicatas](troca_duplicatas_proposta.md) — PROPOSTA de colecionismo; não aprova troca direta, pontos ou limites.
