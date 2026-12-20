@@ -22,6 +22,7 @@ Sair das ideias gerais e estabelecer uma estrutura para um primeiro protótipo f
 - [Protocolo de simulação entre IAs](protocolo_de_partida_IA.md)
 - [Registro e plano de testes](registro_de_testes.md)
 - [Métricas mínimas de playtest](metricas_playtest_proposta.md) — PROPOSTA para comparar sessões sem confundir opinião e evidência.
+- [Protótipo físico e impressão](prototipo_impressao_proposta.md) — PROPOSTA para validar papel, corte, sleeve e acabamento antes de produção.
 
 ## Convenções de status
 
