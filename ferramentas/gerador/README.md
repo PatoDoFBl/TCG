@@ -4,27 +4,27 @@
 
 ## Editor visual
 
-A aba **Cadastro de cartas** oferece uma ficha completa para cadastrar e editar cada carta: ID, nome, código/número de colecionador, edição, coleção, tipo, elemento, raridade, vida, ataque base, descrição, habilidades em JSON e imagem (URL/caminho ou arquivo local). A arte carregada localmente é incorporada ao JSON exportado como data URL. A mesma ficha registra os tratamentos permitidos e um checkbox independente de elegibilidade para booster. A aba **Configuração dos boosters** reúne importação/exportação de JSON, registro da Fagulha e pesos dos sete slots.
+A aba **Cadastro de cartas** oferece uma ficha completa para cadastrar e editar cada carta: ID, nome, código/número de colecionador, edição, coleção, tipo, elemento, raridade, vida, ataque base, descrição, habilidades em JSON e imagem (URL/caminho ou arquivo local). A arte carregada localmente é incorporada ao JSON exportado como data URL. A mesma ficha oferece uma lista de tratamento mínimo: Sem tratamento, Foil, Full Art, Arte Alternativa ou Arte Secreta. A hierarquia é cumulativa (o mínimo escolhido e os níveis acima); Reverse Holo fica como opção experimental separada. A elegibilidade para booster continua sendo uma escolha independente. A aba **Configuração dos boosters** reúne importação/exportação de JSON, registro da Fagulha e pesos dos sete slots.
 
 - Os pesos são relativos: não precisam somar 100; zero desativa uma opção.
 - Raridade e tratamento são sorteados separadamente.
-- Os nomes dos tratamentos são livres e definidos no editor; devem corresponder exatamente aos valores cadastrados em cada carta. A interface não presume uma taxonomia oficial de acabamentos.
-- Nenhuma probabilidade é pré-preenchida.
+- Os tratamentos usam opções padronizadas; o campo de mínimo evita digitação manual e monta automaticamente a lista cumulativa.
+- A distribuição padrão de raridade crescente já vem preenchida nos sete espaços e pode ser restaurada com um botão. É uma configuração de protótipo, não uma aprovação de odds oficiais.
 - O botão **Usar estes dados no gerador** carrega os registros na sessão atual para gerar ou simular.
 - Os botões de exportação baixam catálogo, configuração e Fagulha em JSON para guardar e reutilizar.
 - O editor salva automaticamente um rascunho no armazenamento local do navegador e tenta recuperá-lo na próxima visita. Esse rascunho não é sincronizado entre dispositivos ou navegadores; exporte os JSONs para manter cópia externa.
 - É possível importar os três JSONs diretamente no editor, ajustar os dados visualmente e exportá-los novamente.
 
-O editor também permite importar JSON para edição. Os campos da seção de dados de entrada continuam disponíveis como alternativa para carregar os arquivos diretamente no gerador. O campo de tratamentos alimenta `booster.treatments`; use os mesmos identificadores em todos os registros e na configuração dos slots.
+O editor também permite importar JSON para edição. Os campos da seção de dados de entrada continuam disponíveis como alternativa para carregar os arquivos diretamente no gerador. A lista selecionada alimenta `booster.minimum_treatment` e `booster.treatments`; Reverse Holo é armazenado separadamente na lista como acabamento experimental.
 
 ## Regras de integridade dos dados
 
 - Cada carta precisa de ID e nome únicos.
-- Para entrar em boosters, marque a carta como elegível e informe coleção e tratamentos compatíveis. Cartas importadas sem `booster.treatments` permanecem desabilitadas e sem tratamentos presumidos até revisão manual.
+- Para entrar em boosters, marque a carta como elegível e informe coleção e tratamento mínimo. Cartas importadas sem `booster.treatments` permanecem desabilitadas e sem tratamentos presumidos até revisão manual.
 - O catálogo exportado preserva campos adicionais já existentes, como `visual_variants`, `design_status` e `gameplay_status`; o editor não aprova automaticamente conteúdo de jogo.
 - O cadastro mantém um rascunho local, mas também oferece conexão direta com a API do GitHub: carregue `CARTAS/cartas.json`, edite as cartas e use **Salvar catálogo no GitHub** para gravar o catálogo no branch selecionado.
 - A integração envia imagens locais para `CARTAS/ARTES/` e grava referências no catálogo. Imagens já hospedadas por URL ou caminho são preservadas.
-- Para gravar no GitHub, crie um Fine-grained Personal Access Token limitado ao repositório, com permissão **Contents: Read and write**. Informe-o no campo de token; ele fica apenas em memória na página, não é salvo no rascunho nem enviado a outro servidor. Ao recarregar, será necessário informar novamente.
+- Para gravar no GitHub, abra https://github.com/settings/personal-access-tokens/new, crie um token fine-grained com Resource owner `PatoDoFBl`, Repository access restrito a `TCG` e apenas a permissão **Contents: Read and write**. O painel do site mostra o passo a passo completo. O token fica apenas em memória na página, não é salvo no rascunho nem enviado a outro servidor.
 - Antes de salvar, o editor compara o SHA do catálogo remoto com o SHA carregado. Se o arquivo mudou durante a edição, a gravação é bloqueada para evitar sobrescrever atualizações recentes; carregue novamente e reaplique suas mudanças.
 - A integração grava no branch escolhido (padrão `main`) por commits da API do GitHub. Cada imagem nova/alterada é enviada antes do JSON; se o envio de uma imagem falhar, o catálogo JSON não é atualizado.
 - O gerador exige cartas distintas para os sete slots de cada booster.
