@@ -75,7 +75,7 @@ As opções a testar são:
 
 O custo em vida pode parecer neutro em teoria, mas pode se tornar dano inevitável em decks que alternam ataque e cura.
 
-O custo normal da carta deve continuar sendo pago mesmo quando o poder for ativado por uma reação. Fagulhas não são aprovadas nesta proposta.
+O custo normal da carta e qualquer custo próprio de poder precisam ser distinguidos. Fagulhas já foram definidas como recurso central e universal, enquanto Mana é complementar e opcional; esta proposta não define custos operacionais, quantidades, pagamento ou janelas de uso desses recursos.
 
 ## Timing
 
