@@ -61,7 +61,7 @@
         "damage": 2,
         "cost": 0,
         "cost_resource": null,
-        "description": "A Serpente comprime a água ao redor do corpo e a libera em uma onda estreita e veloz. A pressão concentrada transforma a corrente em um corte líquido que atinge a criatura ativa adversária, causando 2 de dano."
+        "description": "A Serpente lança uma onda de água comprimida em alta velocidade, cortando a criatura adversária e causando 2 de dano."
       }
     },
     {
@@ -108,7 +108,7 @@
         "damage": 2,
         "cost": 0,
         "cost_resource": null,
-        "description": "O Guardião finca os pés no solo e concentra o peso de seu corpo em um punho de basalto. O impacto faz a rocha vibrar e transmite um pequeno tremor pelo terreno, atingindo a criatura ativa adversária e causando 2 de dano."
+        "description": "O Guardião concentra o peso de seu corpo em um poderoso golpe de pedra, causando 2 de dano à criatura adversária."
       }
     },
     {
@@ -155,7 +155,7 @@
         "damage": 1,
         "cost": 0,
         "cost_resource": null,
-        "description": "O Colosso arrasta sua estrutura cristalizada e desfere um golpe pesado. Apesar da grande massa, seus cristais se fragmentam e dissipam parte da força no impacto; os estilhaços e a pancada ainda atingem a criatura ativa adversária, causando 1 de dano."
+        "description": "O Colosso desfere um golpe com sua estrutura de sal cristalizado, atingindo a criatura adversária e causando 1 de dano."
       }
     },
     {
@@ -203,7 +203,7 @@
         "damage": 2,
         "cost": 0,
         "cost_resource": null,
-        "description": "A Enguia acumula energia entre suas escamas prismáticas e a descarrega em um arco luminoso. A corrente percorre a água e atravessa as defesas do alvo como um choque concentrado, causando 2 de dano à criatura ativa adversária."
+        "description": "A Enguia libera uma descarga elétrica por suas escamas prismáticas, atingindo a criatura adversária e causando 2 de dano."
       }
     },
     {
@@ -251,7 +251,7 @@
         "damage": 3,
         "cost": 0,
         "cost_resource": null,
-        "description": "A Corredora se desfaz parcialmente em névoa e reaparece em alta velocidade ao lado do alvo. O deslocamento repentino comprime o ar e cria um corte de pressão que atinge a criatura ativa adversária, causando 3 de dano."
+        "description": "A Corredora avança em alta velocidade e cria um corte de vento ao passar pela criatura adversária, causando 3 de dano."
       }
     },
     {
@@ -299,7 +299,7 @@
         "damage": 3,
         "cost": 0,
         "cost_resource": null,
-        "description": "A Gárgula ganha altura e mergulha envolta por uma corrente de ar gelado. Ao se aproximar, condensa a umidade em fragmentos de granizo que acompanham a queda e atingem a criatura ativa adversária, causando 3 de dano."
+        "description": "A Gárgula mergulha dos céus envolta por granizo, atingindo a criatura adversária com o impacto e causando 3 de dano."
       }
     },
     {
@@ -348,7 +348,7 @@
         "damage": 2,
         "cost": 0,
         "cost_resource": null,
-        "description": "O Oráculo conduz a água ao redor de si e a reúne em um jato estreito. A corrente ganha força ao ser comprimida e atinge o alvo como um golpe de pressão, causando 2 de dano à criatura ativa adversária."
+        "description": "O Oráculo dispara um jato de água comprimida contra a criatura adversária, causando 2 de dano."
       }
     },
     {
@@ -580,7 +580,7 @@
         "damage": 2,
         "cost": 0,
         "cost_resource": null,
-        "description": "O Núcleo oscila e reúne energia arcana em seu centro. Ao liberar a carga, produz uma onda de ressonância que se propaga pelo ar e golpeia a criatura ativa adversária, causando 2 de dano."
+        "description": "O Núcleo libera um pulso de energia arcana concentrada, atingindo a criatura adversária e causando 2 de dano."
       }
     },
     {
@@ -627,7 +627,7 @@
         "damage": 2,
         "cost": 0,
         "cost_resource": null,
-        "description": "O Braseiro alimenta as chamas internas e concentra o calor em um dos membros. Ao golpear, libera uma explosão curta de calor e brasas que queima e atinge a criatura ativa adversária, causando 2 de dano."
+        "description": "O Braseiro desfere um golpe envolto em chamas, atingindo a criatura adversária e causando 2 de dano."
       }
     },
     {
@@ -674,7 +674,7 @@
         "damage": 1,
         "cost": 0,
         "cost_resource": null,
-        "description": "A Concha absorve água e energia das profundezas em seu interior oco. Ao se fechar e abrir novamente, expulsa uma onda densa e lenta; sua força é menor, mas a pressão alcança a criatura ativa adversária e causa 1 de dano."
+        "description": "A Concha libera uma onda de água acumulada em seu interior, atingindo a criatura adversária e causando 1 de dano."
       }
     }
   ]
