@@ -21,7 +21,6 @@ Sair das ideias gerais e estabelecer uma estrutura para um primeiro protótipo f
 - [Regras experimentais beta 0.1](regras_beta_0.1.md)
 - [Protocolo de simulação entre IAs](protocolo_de_partida_IA.md)
 - [Registro e plano de testes](registro_de_testes.md)
-- [Checklist da beta física](checklist_beta_fisica_proposta.md) — checklist de preparação; não declara uma beta aprovada.
 
 ## Convenções de status
 
