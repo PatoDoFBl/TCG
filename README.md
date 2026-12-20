@@ -2,33 +2,58 @@
 
 Este repositório é a fonte oficial do TCG autoral em desenvolvimento.
 
-## Estado atual
-O projeto está em concepção. Nenhum universo, regra, recurso, tipo de carta ou sistema de raridade foi aprovado. A estrutura organiza o trabalho; não representa decisões de design.
+## Estado do projeto
+
+O projeto está em desenvolvimento, com decisões oficiais já registradas e outras mecânicas ainda em proposta ou teste. A presença de uma ideia em documentos de trabalho não a torna regra oficial.
+
+### Decisões formalmente aprovadas
+
+- **NUM-001:** numeração de cartas no formato `EE/CCC`.
+- **COM-001:** toda Criatura possui exatamente um ataque base gratuito; pode ter um segundo poder opcional.
+
+Consulte [DECISOES.md](DECISOES.md), que é a referência normativa para decisões aprovadas.
 
 ## Comece por aqui
-1. Leia [Bíblia do Jogo](BIBLIA_DO_JOGO.md).
-2. Siga [AGENTS.md](AGENTS.md) e [CLAUDE.md](CLAUDE.md).
-3. Consulte [DECISOES.md](DECISOES.md) antes de tratar propostas como aprovadas.
-4. Registre ideias em [IDEIAS/backlog.md](IDEIAS/backlog.md).
 
-## Estrutura
-- `BIBLIA_DO_JOGO.md`: visão e estado do projeto.
-- `AGENTS.md` e `CLAUDE.md`: protocolo para assistentes.
-- `DECISOES.md`: decisões aprovadas.
-- `REGRAS/`: documentação das regras.
-- `CARTAS/`: modelo e dados das cartas.
-- `UNIVERSO/`: narrativa e identidade.
-- `BALANCEAMENTO/`: testes e histórico.
-- `IDEIAS/`: backlog.
+1. [Bíblia do Jogo](BIBLIA_DO_JOGO.md) — visão geral, contexto e questões de design.
+2. [Registro de decisões](DECISOES.md) — decisões formalmente aprovadas.
+3. [AGENTS.md](AGENTS.md) — protocolo de colaboração e integridade do projeto.
+4. [Regras](REGRAS/README.md) — estrutura aprovada e propostas em avaliação.
+5. [Cartas](CARTAS/protocolo_de_cartas.md) — protocolo obrigatório, modelo e banco de cartas.
+6. [Universo](UNIVERSO/direcao_tematica.md) — direção temática e desenvolvimento narrativo.
+7. [Balanceamento](BALANCEAMENTO/testes.md) — planejamento, testes e histórico.
+8. [Backlog](IDEIAS/backlog.md) — ideias ainda não decididas.
+9. [Beta](BETA/README.md) — documentos experimentais e materiais de playtest.
 
-Toda contribuição deve ser marcada como PROPOSTA, EM TESTE, APROVADO ou DESCARTADO. Só o proprietário aprova decisões oficiais.
+## Estrutura do repositório
 
-## Versionamento
+- `BIBLIA_DO_JOGO.md`: visão geral e estado documentado do projeto.
+- `DECISOES.md`: única referência para decisões formalmente aprovadas.
+- `REGRAS/`: regras aprovadas, propostas e questões em aberto.
+- `CARTAS/`: banco, schema, modelo, protocolo e artes.
+- `UNIVERSO/`: identidade temática, personagens e história.
+- `BALANCEAMENTO/`: planejamento, métricas e histórico de testes.
+- `IDEIAS/`: backlog de propostas.
+- `BETA/`: regras e materiais de protótipos.
+- `BOOSTERS/`: documentação do gerador de boosters.
+- `scripts/`: validadores, testes e lógica reutilizável.
+- `ferramentas/gerador/`: interface web do gerador e editor de cartas.
 
-- [Versionamento de regras e protótipos](VERSIONAMENTO_PROPOSTA.md) — PROPOSTA de convenção; não aprova formato final ou compatibilidade.
+## Ferramentas
 
+- [Gerador de Boosters](https://patodofbl.github.io/TCG/ferramentas/gerador/) — interface web para cadastro, configuração, geração e impressão experimental.
+- [Documentação do gerador](ferramentas/gerador/README.md) — funcionamento, limites e instruções.
 
-## Ferramentas de protótipo\n\n- [Gerador visual de boosters](ferramentas/gerador/README.md) — interface experimental para geração 7+1 e prévia de folhas A4; requer catálogo elegível e configuração de odds fornecida pelo proprietário.\n\n## Planejamento do projeto
+O gerador não define cartas oficiais nem aprova probabilidades. Odds e parâmetros de produto dependem de decisão explícita do proprietário.
 
-- [Versionamento de regras e protótipos](VERSIONAMENTO_PROPOSTA.md) — proposta de convenção de versões.
+## Versionamento e planejamento
+
+- [Versionamento de regras e protótipos](VERSIONAMENTO_PROPOSTA.md) — proposta de convenção.
 - [Roadmap por gates](ROADMAP_PROPOSTA.md) — proposta de fases e critérios; não define prazos ou compromissos.
+
+## Convenções de contribuição
+
+- Identifique conteúdo como **PROPOSTA**, **EM TESTE**, **APROVADO** ou **DESCARTADO**.
+- Somente o proprietário aprova regras, cartas, lore, balanceamento e decisões de produto.
+- Preserve dados e artes existentes; não apague arquivos sem confirmar que são redundantes e não utilizados.
+- Para mudanças relevantes, use branch e Pull Request, descrevendo arquivos alterados, validações e pendências.
