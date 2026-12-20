@@ -49,6 +49,8 @@ function pickOne(items, random) {
   return items[Math.floor(validateRandom(random) * items.length)];
 }
 
+const TREATMENT_LEVELS = ["none", "foil", "full-art", "alternate-art", "secret-art"];
+
 function normalizeCard(card) {
   assert(card && typeof card === "object", "Cada carta precisa ser um objeto.");
   assert(typeof card.id === "string" && card.id.trim(),
@@ -58,12 +60,19 @@ function normalizeCard(card) {
   assert(typeof card.rarity === "string" && card.rarity.trim(),
     `Carta "${card.id}" precisa ter raridade-base.`);
   const booster = card.booster ?? {};
+  const legacyTreatments = Array.isArray(booster.treatments) ? booster.treatments : [];
+  // Compatibilidade: maximum_treatment era o campo antigo; seu valor selecionado vira o novo piso.
+  const minimumTreatment = booster.minimum_treatment ?? booster.maximum_treatment ?? TREATMENT_LEVELS.find(level => legacyTreatments.includes(level)) ?? "none";
+  const minimumIndex = TREATMENT_LEVELS.indexOf(minimumTreatment);
+  const treatments = minimumIndex < 0 ? [] : TREATMENT_LEVELS.slice(minimumIndex);
+  if (legacyTreatments.includes("reverse-holo")) treatments.push("reverse-holo");
   return {
     ...card,
     booster: {
       enabled: booster.enabled === true,
       collection: booster.collection ?? null,
-      treatments: Array.isArray(booster.treatments) ? booster.treatments : ["none"]
+      minimum_treatment: minimumTreatment,
+      treatments
     }
   };
 }
