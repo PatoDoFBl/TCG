@@ -45,4 +45,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log("card_schema_valid");
+console.log("card_structure_valid: key fields and identifiers checked against the repository schema");
