@@ -4,7 +4,7 @@
 
 ## Editor visual
 
-A aba **Cadastro de cartas** oferece uma ficha completa para cadastrar e editar cada carta: ID, nome, código/número de colecionador, edição, coleção, tipo, elemento, raridade, vida, ataque base, descrição, habilidades em JSON e imagem (URL/caminho ou arquivo local). A arte-base e as artes opcionais Full Art, Arte Alternativa e Arte Secreta podem ser cadastradas separadamente na mesma ficha. Arquivos locais são incorporados ao JSON como data URLs e, ao salvar no GitHub, enviados para `CARTAS/ARTES/` com referências individuais em `visual_variants`. O campo **Tratamento máximo da carta** define o nível mais alto permitido: a carta pode receber o nível escolhido ou qualquer nível inferior, nunca um superior. A hierarquia cumulativa é Sem tratamento → Foil → Full Art → Arte Alternativa → Arte Secreta. Reverse Holo permanece como opção experimental separada. A elegibilidade para booster continua sendo uma escolha independente. A aba **Configuração dos boosters** reúne importação/exportação de JSON, registro separado da Fagulha e pesos dos sete slots.
+A aba **Cadastro de cartas** oferece uma ficha completa para cadastrar e editar cada carta: ID, nome, código/número de colecionador, edição, coleção, tipo, elemento, raridade, vida, ataque base, descrição, descrição visual, frase de ambientação, habilidades em JSON e imagem (URL/caminho ou arquivo local). A arte-base e as artes opcionais Full Art, Arte Alternativa e Arte Secreta podem ser cadastradas separadamente na mesma ficha. Arquivos locais são incorporados ao JSON como data URLs e, ao salvar no GitHub, enviados para `CARTAS/ARTES/` com referências individuais em `visual_variants`. O campo **Tratamento máximo da carta** define o nível mais alto permitido: a carta pode receber o nível escolhido ou qualquer nível inferior, nunca um superior. A hierarquia cumulativa é Sem tratamento → Foil → Full Art → Arte Alternativa → Arte Secreta. Reverse Holo permanece como opção experimental separada. A elegibilidade para booster continua sendo uma escolha independente. A aba **Configuração dos boosters** reúne importação/exportação de JSON, registro separado da Fagulha e pesos dos sete slots.
 
 - Os pesos são relativos: não precisam somar 100; zero desativa uma opção.
 - Raridade e tratamento são sorteados separadamente.
@@ -19,7 +19,7 @@ A aba **Cadastro de cartas** oferece uma ficha completa para cadastrar e editar 
 
 - Cada carta precisa de ID e nome únicos.
 - Para entrar em boosters, marque a carta como elegível e informe coleção e tratamento máximo. Cartas importadas sem metadados de tratamento permanecem desabilitadas até revisão manual.
-- O catálogo exportado preserva campos adicionais como `visual_variants`, `design_status` e `gameplay_status`; o editor não aprova automaticamente conteúdo de jogo.
+- O catálogo exportado preserva campos adicionais como `visual_variants`, `art_prompts`, `visual_description`, `flavor_text`, `design_status` e `gameplay_status`; o editor não aprova automaticamente conteúdo de jogo.
 - O cadastro mantém um rascunho local, mas também oferece conexão direta com a API do GitHub: carregue `CARTAS/cartas.json`, edite as cartas e use **Salvar catálogo no GitHub** para gravar o catálogo no branch selecionado.
 - A integração envia a arte-base e cada arte especial local para `CARTAS/ARTES/` e grava referências no catálogo. A prévia do booster e a folha de impressão selecionam a arte correspondente ao tratamento sorteado, recorrendo à arte-base quando não houver uma variante cadastrada. Imagens já hospedadas por URL ou caminho são preservadas.
 - Para gravar no GitHub, crie um token fine-grained com acesso restrito ao repositório `PatoDoFBl/TCG` e permissão **Contents: Read and write**. O painel do site mostra o passo a passo completo. O token é usado pelo navegador para chamar a API do GitHub; não o compartilhe e evite usar a ferramenta em computadores públicos.
@@ -81,6 +81,7 @@ Depois abra `http://localhost:8000/ferramentas/gerador/`.
 ## Limites conhecidos
 
 - O editor não cria cartas oficiais nem define odds.
+- A elegibilidade de Alt Art e Arte Secreta no assistente acompanha, por enquanto, os limites de tratamento já codificados no editor. Há uma divergência documental a revisar: `CARTAS/protocolo_de_cartas.md` afirma que raridade e tratamento são independentes, enquanto `rarityTreatmentCeilings` restringe tratamentos por raridade. Não tratar essa regra como decisão nova; confirmar com o proprietário.
 - O rascunho do editor fica somente no armazenamento local deste navegador; exporte os JSONs para backup.
 - A folha é um protótipo de imposição. Margens físicas, sangria, marcas de corte, perfil de cor e alinhamento duplex ainda exigem validação.
 - O verso selecionado é repetido nas oito posições. Faça prova em papel comum antes de imprimir cartas finais.
