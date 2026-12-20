@@ -26,5 +26,5 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Validate card JSON against repository structure
+      - name: Validate key card JSON structure
         run: node scripts/validate-card-schema.js
