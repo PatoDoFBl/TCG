@@ -55,7 +55,7 @@ function normalizeCard(card) {
   c.stats={...(card.stats||{})};
   c.abilities=Array.isArray(card.abilities)?card.abilities:[];
   const oldTreatments=Array.isArray(card.booster?.treatments)?[...card.booster.treatments]:[];
-  const inferredMaximum=card.booster?.maximum_treatment??card.booster?.maximum_treatment??[...treatmentLevels].reverse().find(level=>oldTreatments.includes(level))??"";
+  const inferredMaximum=card.booster?.maximum_treatment??card.booster?.minimum_treatment??[...treatmentLevels].reverse().find(level=>oldTreatments.includes(level))??"";
   const reverseHolo=oldTreatments.includes("reverse-holo");
   c.booster={enabled:card.booster?.enabled===true,collection:card.booster?.collection??card.collection??"",maximum_treatment:inferredMaximum,treatments:treatmentsFromMaximum(inferredMaximum,reverseHolo)};
   return c;
