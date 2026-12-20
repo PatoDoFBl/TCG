@@ -172,7 +172,27 @@ function preparePrint() {
   $("printArea").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 function templateConfig() {
-  return { status: "PROPOSTA / preencher antes de gerar", slots: Array.from({ length: 7 }, () => ({ rarityWeights: {} })) };
+  const rarityWeights = [
+    { "Comum":70, "Incomum":25, "Rara":5, "Épica":0, "Lendária":0 },
+    { "Comum":70, "Incomum":25, "Rara":5, "Épica":0, "Lendária":0 },
+    { "Comum":70, "Incomum":25, "Rara":5, "Épica":0, "Lendária":0 },
+    { "Comum":45, "Incomum":40, "Rara":13, "Épica":1.8, "Lendária":0.2 },
+    { "Comum":45, "Incomum":40, "Rara":13, "Épica":1.8, "Lendária":0.2 },
+    { "Comum":30, "Incomum":45, "Rara":20, "Épica":4, "Lendária":1 },
+    { "Comum":5, "Incomum":30, "Rara":50, "Épica":13, "Lendária":2 }
+  ];
+  const treatmentWeights = [
+    { none:100 }, { none:100 }, { none:100 }, { none:100 }, { none:100 },
+    { none:50, foil:25, "reverse-holo":25 },
+    { foil:50, "reverse-holo":50 }
+  ];
+  return {
+    status: "PROPOSTA / distribuição padrão crescente para protótipo",
+    slots: rarityWeights.map((rarity, index) => ({
+      rarityWeights: { ...rarity },
+      treatmentWeights: { ...treatmentWeights[index] }
+    }))
+  };
 }
 function downloadJson(data, filename) {
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });

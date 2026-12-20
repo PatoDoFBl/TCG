@@ -317,7 +317,7 @@ function renderSlotEditor() {
     panel.append(el("p",{class:"note",text:"Tratamentos padrão: espaços 1–5 sem acabamento; espaço 6 tem 50% sem tratamento, 25% Foil e 25% Reverse Holo; espaço 7 garante Foil ou Reverse Holo. Reverse Holo permanece experimental."}));
     const treatments=el("div",{class:"treatment-rows"});
     Object.entries(slot.treatmentWeights).forEach(([name,weight])=>{
-      const tr=el("div",{class:"treatment-row"});const nm=el("div",{class:"editor-field"});nm.append(el("span",{text:"Tratamento"}),el("strong",{text:name}));tr.append(nm);
+      const tr=el("div",{class:"treatment-row"});const nm=el("div",{class:"editor-field"});nm.append(el("span",{text:"Tratamento"}),el("strong",{text:treatmentLabels[name]||name}));tr.append(nm);
       tr.append(field("Peso",weight,v=>slot.treatmentWeights[name]=Number(v),"number"));
       const rm=el("button",{type:"button",class:"secondary",text:"Remover"});rm.addEventListener("click",()=>{delete slot.treatmentWeights[name];saveDraft();renderSlotEditor();});tr.append(rm);treatments.append(tr);
     });
