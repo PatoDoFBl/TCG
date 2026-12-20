@@ -556,21 +556,21 @@
       "edition": "1ª Edição",
       "type": "criatura",
       "element": "Terra",
-      "element_status": "provisorio",
+      "element_status": "aprovado",
       "rarity": "Comum",
       "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
       "stats": {
         "life": 11,
         "attack": 2
       },
-      "stats_status": "proposta",
+      "stats_status": "aprovado",
       "abilities": [],
-      "rarity_status": "provisorio",
-      "collector_number_status": "proposta_de_catalogacao",
+      "rarity_status": "aprovado",
+      "collector_number_status": "aprovado",
       "art_treatments": [],
       "visual_variants": [],
-      "design_status": "sem_arte_final",
-      "gameplay_status": "PROPOSTA",
+      "design_status": "conceito_aprovado_arte_pendente",
+      "gameplay_status": "APROVADO",
       "description": "Uma criatura serena dos bosques antigos, com galhadas entrelaçadas a raízes e folhas minerais. Sua presença faz a vegetação crescer ao redor.",
       "flavor_text": "Onde seus cascos tocam a terra, a floresta desperta.",
       "visual_description": "Cervo de porte robusto em uma clareira ancestral; galhadas formadas por raízes vivas, musgo e pequenos cristais terrosos. Fantasia arcana natural, sem elementos mecânicos.",
@@ -586,7 +586,9 @@
         "collection": "1ª Coleção",
         "maximum_treatment": "",
         "treatments": []
-      }
+      },
+      "approval_status": "APROVADO",
+      "booster_status": "pendente_de_arte_e_configuracao_de_colecao"
     },
     {
       "id": "NUCLEO-ERRANTE-01-015",
