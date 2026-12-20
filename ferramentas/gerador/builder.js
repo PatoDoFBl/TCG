@@ -55,14 +55,15 @@ function normalizeCard(card) {
   c.stats={...(card.stats||{})};
   c.abilities=Array.isArray(card.abilities)?card.abilities:[];
   const oldTreatments=Array.isArray(card.booster?.treatments)?[...card.booster.treatments]:[];
-  const inferredMinimum=card.booster?.minimum_treatment??treatmentLevels.find(level=>oldTreatments.includes(level))??"";
-  c.booster={enabled:card.booster?.enabled===true,collection:card.booster?.collection??card.collection??"",minimum_treatment:inferredMinimum,treatments:oldTreatments};
+  const inferredMaximum=card.booster?.maximum_treatment??card.booster?.maximum_treatment??[...treatmentLevels].reverse().find(level=>oldTreatments.includes(level))??"";
+  const reverseHolo=oldTreatments.includes("reverse-holo");
+  c.booster={enabled:card.booster?.enabled===true,collection:card.booster?.collection??card.collection??"",maximum_treatment:inferredMaximum,treatments:treatmentsFromMaximum(inferredMaximum,reverseHolo)};
   return c;
 }
 function readField(id){return document.getElementById(id).value.trim();}
-function treatmentsFromMinimum(minimum,reverseHolo=false){
-  const start=treatmentLevels.indexOf(minimum);
-  const treatments=start<0?[]:treatmentLevels.slice(start);
+function treatmentsFromMaximum(maximum,reverseHolo=false){
+  const end=treatmentLevels.indexOf(maximum);
+  const treatments=end<0?[]:treatmentLevels.slice(0,end+1);
   if(reverseHolo)treatments.push("reverse-holo");
   return treatments;
 }
@@ -199,7 +200,7 @@ async function saveGithubCatalog() {
       if(!card.id||!card.name||!card.collector_number)throw new Error("Cada carta precisa de ID, nome e número de colecionador.");
       if(ids.has(card.id))throw new Error("ID duplicado: "+card.id);ids.add(card.id);
       if(!rarityOptions.includes(card.rarity))throw new Error("Raridade inválida em "+card.name+".");
-      if(card.booster?.enabled&&(!card.booster.collection||!card.booster.minimum_treatment||!card.booster.treatments?.length))throw new Error("A carta "+card.name+" está elegível, mas falta coleção ou tratamento mínimo.");
+      if(card.booster?.enabled&&(!card.booster.collection||!card.booster.maximum_treatment||!card.booster.treatments?.length))throw new Error("A carta "+card.name+" está elegível, mas falta coleção ou tratamento máximo.");
     }
     githubStatus("Verificando se o catálogo mudou no GitHub…");
     const current=await githubApi(githubContentsUrl(target.repo,target.path,target.branch),target.token);
@@ -232,7 +233,7 @@ function clearCardForm() {
   ["cardId","cardName","cardNumber","cardEditionNumber","cardSequenceNumber","cardCollection","cardEdition","cardLife","cardAttack","cardDescription","cardAbilities","cardImageUrl","cardBoosterCollection"].forEach(id=>setField(id,""));
   ["cardType","cardElement"].forEach(id=>setField(id,""));
   setField("cardRarity","Comum");
-  setField("cardTreatmentMinimum","none");document.getElementById("cardReverseHolo").checked=false;
+  setField("cardTreatmentMaximum","none");document.getElementById("cardReverseHolo").checked=false;
   document.getElementById("cardBoosterEnabled").checked=false;
   document.getElementById("cardImageFile").value="";
   document.getElementById("cardImagePreview").src="";
@@ -249,7 +250,7 @@ function fillCardForm(card,index) {
   setField("cardDescription",card.description||card.notes||"");
   setField("cardAbilities",JSON.stringify(card.abilities||[],null,2));
   setField("cardImageUrl",card.image_url||card.asset||card.visual_variants?.find(v=>v.asset)?.asset||"");
-  setField("cardTreatmentMinimum",card.booster?.minimum_treatment||"");document.getElementById("cardReverseHolo").checked=(card.booster?.treatments||[]).includes("reverse-holo");
+  setField("cardTreatmentMaximum",card.booster?.maximum_treatment||"");document.getElementById("cardReverseHolo").checked=(card.booster?.treatments||[]).includes("reverse-holo");
   setField("cardBoosterCollection",card.booster?.collection||card.collection||"");
   document.getElementById("cardBoosterEnabled").checked=card.booster?.enabled===true;
   const preview=document.getElementById("cardImagePreview");
@@ -271,7 +272,7 @@ function renderCardEditor() {
     const main=el("div",{class:"card-row-main"});
     main.append(el("strong",{text:(card.collector_number?card.collector_number+" · ":"")+(card.name||"Sem nome")}));
     main.append(el("div",{class:"note",text:[card.rarity,card.type,card.element].filter(Boolean).join(" · ")}));
-    main.append(el("div",{class:"note",text:"Tratamento mínimo: "+(treatmentLabels[card.booster.minimum_treatment]||"não definido")+" · Opções: "+(card.booster.treatments.map(t=>treatmentLabels[t]||t).join(", ")||"não definidas")}));
+    main.append(el("div",{class:"note",text:"Tratamento máximo: "+(treatmentLabels[card.booster.maximum_treatment]||"não definido")+" · Opções: "+(card.booster.treatments.map(t=>treatmentLabels[t]||t).join(", ")||"não definidas")}));
     const checkLabel=el("label",{class:"editor-check"});
     const check=el("input",{type:"checkbox"});check.checked=card.booster.enabled;
     check.addEventListener("change",()=>{card.booster.enabled=check.checked;saveDraft();});
@@ -291,8 +292,8 @@ function saveCardFromForm() {
     let abilities=[];
     const rawAbilities=readField("cardAbilities");
     if(rawAbilities){abilities=JSON.parse(rawAbilities);if(!Array.isArray(abilities))throw new Error("Habilidades precisa ser uma lista JSON.");}
-    const minimumTreatment=readField("cardTreatmentMinimum");
-    const treatments=treatmentsFromMinimum(minimumTreatment,document.getElementById("cardReverseHolo").checked);
+    const maximumTreatment=readField("cardTreatmentMaximum");
+    const treatments=treatmentsFromMaximum(maximumTreatment,document.getElementById("cardReverseHolo").checked);
     const imageUrl=pendingImageData||readField("cardImageUrl");
     const card={
       ...(editingIndex!==null?editorCards[editingIndex]:{}),
@@ -308,11 +309,11 @@ function saveCardFromForm() {
       abilities,
       description:readField("cardDescription"),
       ...(imageUrl?{image_url:imageUrl}:{}),
-      booster:{enabled:document.getElementById("cardBoosterEnabled").checked,collection:readField("cardBoosterCollection"),minimum_treatment:minimumTreatment,treatments}
+      booster:{enabled:document.getElementById("cardBoosterEnabled").checked,collection:readField("cardBoosterCollection"),maximum_treatment:maximumTreatment,treatments}
     };
     if(!card.edition_number&&number.includes("/"))card.edition_number=number.split("/")[0];
     if(!card.card_number&&number.includes("/"))card.card_number=number.split("/")[1];
-    if(card.booster.enabled&&(!minimumTreatment||!treatments.length))throw new Error("Escolha o tratamento mínimo antes de habilitar a carta para boosters.");
+    if(card.booster.enabled&&(!maximumTreatment||!treatments.length))throw new Error("Escolha o tratamento máximo antes de habilitar a carta para boosters.");
     if(editingIndex===null)editorCards.push(card);else editorCards[editingIndex]=card;
     saveDraft();renderCardEditor();clearCardForm();
     setEditorStatus("Carta salva no rascunho local. Exporte o catálogo JSON para guardar ou versionar no GitHub.");
@@ -350,7 +351,7 @@ function validateEditor() {
   if(!editorCards.length)throw new Error("Adicione ou importe ao menos uma carta.");
   if(editorCards.some(c=>!String(c.id||"").trim()||!String(c.name||"").trim()||!String(c.collector_number||"").trim()))throw new Error("Todas as cartas precisam de ID, nome e número de colecionador.");
   const ids=editorCards.map(c=>String(c.id).trim());if(new Set(ids).size!==ids.length)throw new Error("Há IDs duplicados.");
-  if(editorCards.some(c=>!rarityOptions.includes(c.rarity)||c.booster.enabled&&(!c.booster.minimum_treatment||!c.booster.treatments.length||!c.booster.collection)))throw new Error("Cada carta elegível precisa de raridade, coleção e tratamento mínimo definido.");
+  if(editorCards.some(c=>!rarityOptions.includes(c.rarity)||c.booster.enabled&&(!c.booster.maximum_treatment||!c.booster.treatments.length||!c.booster.collection)))throw new Error("Cada carta elegível precisa de raridade, coleção e tratamento máximo definido.");
   if(!editorSparkha.id.trim()||!editorSparkha.name.trim())throw new Error("Preencha ID e nome da Fagulha.");
   editorSlots.forEach((slot,i)=>{for(const [label,weights] of [["raridade",slot.rarityWeights],["tratamento",slot.treatmentWeights]]){const values=Object.values(weights||{});if(!values.some(v=>Number.isFinite(v)&&v>0))throw new Error("Configure ao menos um peso positivo de "+label+" no slot "+(i+1)+".");if(values.some(v=>!Number.isFinite(v)||v<0))throw new Error("Peso inválido no slot "+(i+1)+".");}});
 }
