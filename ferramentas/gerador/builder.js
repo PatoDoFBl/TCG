@@ -196,7 +196,7 @@ function fillCardForm(card,index) {
   setField("cardLife",card.stats?.life);setField("cardAttack",card.stats?.attack);
   setField("cardDescription",card.description||card.notes||"");
   setField("cardAbilities",JSON.stringify(card.abilities||[],null,2));
-  setField("cardImageUrl",card.image_url||card.asset||"");
+  setField("cardImageUrl",card.image_url||card.asset||card.visual_variants?.find(v=>v.asset)?.asset||"");
   setField("cardTreatments",(card.booster?.treatments||[]).join(", "));
   setField("cardBoosterCollection",card.booster?.collection||card.collection||"");
   document.getElementById("cardBoosterEnabled").checked=card.booster?.enabled===true;
@@ -207,7 +207,7 @@ function fillCardForm(card,index) {
   showTab("cadastro");
   document.getElementById("cardId").focus();
 }
-function cardImage(card){return card.image_url||card.asset||card.visual_variants?.find(v=>v.asset)?.asset||"";}
+function cardImage(card){const source=card.image_url||card.asset||card.visual_variants?.find(v=>v.asset)?.asset||"";return source.startsWith("CARTAS/")?"../../"+source:source;}
 function renderCardEditor() {
   const root=document.getElementById("cardEditorRows");root.replaceChildren();
   if(!editorCards.length){root.append(el("p",{class:"note",text:"Nenhuma carta cadastrada ainda."}));return;}
