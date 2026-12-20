@@ -73,6 +73,12 @@ Se `treatmentWeights` for omitido, o gerador usa apenas `none`. Para sortear tra
 
 A interface consumidora pode oferecer um campo de quantidade e chamar `generateBoosters(options, quantidade)`. A resposta contém a lista completa de boosters, além dos totais de cartas colecionáveis e Fagulhas. Se algum booster falhar, a operação inteira falha explicitamente em vez de devolver um lote parcial como completo.
 
+## Estado atual do catálogo
+
+No catálogo consultado nesta branch, `CARTAS/cartas.json` contém somente um registro: Serpente Lunar. Portanto, ainda não é possível gerar um booster real com sete cartas distintas. O teste automatizado usa cartas fictícias exclusivamente como fixtures de teste; elas não são cartas do jogo. A Fagulha também ainda precisa de um registro de dados aprovado/definido para alimentar a geração real.
+
+As artes enviadas na conversa não são automaticamente incorporadas ao catálogo ou ao repositório. A montagem gráfica final depende de cadastrar os arquivos de frente e o arquivo de dorso escolhido, com caminhos estáveis e metadados correspondentes.
+
 ## Imposição para impressão — primeira etapa
 
 O módulo `scripts/print-sheet-layout.mjs` calcula a posição de oito cartas em A4 retrato:
