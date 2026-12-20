@@ -3,6 +3,7 @@ const rarityOptions = ["Comum", "Incomum", "Rara", "Épica", "Lendária"];
 const treatmentLevels = ["none", "foil", "full-art", "alternate-art", "secret-art"];
 const rarityTreatmentCeilings = {"Comum":"foil","Incomum":"foil","Rara":"full-art","Épica":"alternate-art","Lendária":"secret-art"};
 function ceilingForRarity(rarity){return rarityTreatmentCeilings[rarity]||"none";}
+function canUseTreatment(rarity,treatment){return treatmentLevels.indexOf(treatment)>=0&&treatmentLevels.indexOf(treatment)<=treatmentLevels.indexOf(ceilingForRarity(rarity));}
 function clampMaximumForRarity(rarity,maximum){const ceiling=ceilingForRarity(rarity);return treatmentLevels.indexOf(maximum)>treatmentLevels.indexOf(ceiling)?ceiling:maximum;}
 const treatmentLabels = {none:"Sem tratamento",foil:"Foil", "full-art":"Full Art", "alternate-art":"Arte Alternativa", "secret-art":"Arte Secreta", "reverse-holo":"Reverse Holo"};
 const defaultRarityWeights = [
@@ -247,9 +248,9 @@ function updateTreatmentControls(){
   for(const option of select.options){const index=treatmentLevels.indexOf(option.value);option.disabled=option.value!==""&&index>ceilingIndex;}
   if(treatmentLevels.indexOf(select.value)>ceilingIndex)select.value=ceiling;
   for(const [t,id] of [["full-art","FullArt"],["alternate-art","AlternateArt"],["secret-art","SecretArt"]]){
-    const unavailable=treatmentLevels.indexOf(t)>ceilingIndex;
+    const unavailable=!canUseTreatment(rarity,t);
     for(const suffix of ["File","Url"]){const input=document.getElementById("card"+id+suffix);input.disabled=unavailable;if(unavailable)input.title="Indisponível para a raridade "+rarity+" (máximo: "+treatmentLabels[ceiling]+").";else input.removeAttribute("title");}
-    const preview=document.getElementById("card"+id+"Preview");if(unavailable)preview.classList.add("hidden");
+    const preview=document.getElementById("card"+id+"Preview");if(unavailable){delete pendingVariantImages[t];setField("card"+id+"Url","");document.getElementById("card"+id+"File").value="";preview.removeAttribute("src");preview.classList.add("hidden");}
   }
   const note=document.querySelector("#cardTreatmentMaximum")?.parentElement?.querySelector(".note");if(note)note.textContent="Limite da raridade "+rarity+": "+treatmentLabels[ceiling]+". Você pode escolher qualquer nível inferior, nunca superior.";
 }
@@ -324,9 +325,9 @@ function saveCardFromForm() {
     const treatments=treatmentsFromMaximum(maximumTreatment,document.getElementById("cardReverseHolo").checked);
     const imageUrl=pendingImageData||readField("cardImageUrl");
     const previousVariants=editingIndex!==null?(editorCards[editingIndex].visual_variants||[]):[];
-    const visualVariants=[];
+    const visualVariants=previousVariants.filter(item=>!["full-art","alternate-art","secret-art"].includes(item.treatment));
     const rarityCeilingIndex=treatmentLevels.indexOf(ceilingForRarity(rarity));
-    for(const [t,id] of [["full-art","FullArt"],["alternate-art","AlternateArt"],["secret-art","SecretArt"]]){if(treatmentLevels.indexOf(t)>rarityCeilingIndex)continue;const existing=previousVariants.find(item=>item.treatment===t)||{};const source=pendingVariantImages[t]||readField("card"+id+"Url")||existing.image_url||existing.asset||"";if(source)visualVariants.push({...existing,treatment:t,image_url:source});}
+    for(const [t,id] of [["full-art","FullArt"],["alternate-art","AlternateArt"],["secret-art","SecretArt"]]){if(!canUseTreatment(rarity,t)){if(pendingVariantImages[t]||readField("card"+id+"Url"))throw new Error("A raridade "+rarity+" não permite "+treatmentLabels[t]+". O limite é "+treatmentLabels[ceilingForRarity(rarity)]+".");continue;}const existing=previousVariants.find(item=>item.treatment===t)||{};const source=pendingVariantImages[t]||readField("card"+id+"Url")||existing.image_url||existing.asset||"";if(source)visualVariants.push({...existing,treatment:t,image_url:source});}
     const card={
       ...(editingIndex!==null?editorCards[editingIndex]:{}),
       id,name,collector_number:number,
@@ -429,13 +430,14 @@ for(const [t,id] of [["full-art","FullArt"],["alternate-art","AlternateArt"],["s
   document.getElementById("card"+id+"File").addEventListener("change",async e=>{
     const file=e.target.files[0];if(!file)return;
     if(!file.type.startsWith("image/"))return setEditorStatus("Selecione um arquivo de imagem.",true);
+    if(!canUseTreatment(readField("cardRarity"),t)){e.target.value="";return setEditorStatus("A raridade "+readField("cardRarity")+" não permite "+treatmentLabels[t]+". Máximo: "+treatmentLabels[ceilingForRarity(readField("cardRarity"))]+".",true);}
     pendingVariantImages[t]=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=reject;reader.readAsDataURL(file);});
     const preview=document.getElementById("card"+id+"Preview");preview.src=pendingVariantImages[t];preview.classList.remove("hidden");
     setField("card"+id+"Url","");saveDraft();setEditorStatus("Arte "+t+" carregada. Salve a carta para incorporá-la ao catálogo.");
   });
   document.getElementById("card"+id+"Url").addEventListener("input",e=>{
     delete pendingVariantImages[t];const preview=document.getElementById("card"+id+"Preview");
-    if(e.target.value){preview.src=e.target.value.startsWith("CARTAS/")?"../../"+e.target.value:e.target.value;preview.classList.remove("hidden");}else preview.classList.add("hidden");
+    if(e.target.value&&!canUseTreatment(readField("cardRarity"),t)){e.target.value="";preview.removeAttribute("src");preview.classList.add("hidden");return setEditorStatus("A raridade "+readField("cardRarity")+" não permite "+treatmentLabels[t]+". Máximo: "+treatmentLabels[ceilingForRarity(readField("cardRarity"))]+".",true);}if(e.target.value){preview.src=e.target.value.startsWith("CARTAS/")?"../../"+e.target.value:e.target.value;preview.classList.remove("hidden");}else preview.classList.add("hidden");
   });
 }
 document.getElementById("sparkId").addEventListener("input",e=>{editorSparkha.id=e.target.value.trim();saveDraft();});
