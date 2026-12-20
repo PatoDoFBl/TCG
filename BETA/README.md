@@ -33,3 +33,12 @@ Sair das ideias gerais e estabelecer uma estrutura para um primeiro protótipo f
 ## Importante
 
 Nenhuma sugestão de Claude ou ChatGPT é aprovada automaticamente. O criador é a autoridade final. Alterações relevantes devem ser discutidas em Pull Requests; não fazer merge sem aprovação explícita do criador.
+
+
+## Modelos e propostas complementares
+
+- [Métricas mínimas de playtest](metricas_playtest_proposta.md) — proposta de registro e comparação; não aprova regras de balanceamento.
+- [Modelo de sessão de playtest](modelo_sessao_playtest.md) — ficha vazia para registrar uma sessão.
+- [Checklist de preparação da beta física](checklist_beta_fisica_proposta.md) — checklist; não declara beta pronta.
+- [Modelo de ficha de deck](modelo_ficha_deck.md) — ficha vazia; não contém deck aprovado.
+- [Modelo de handoff entre IAs](modelo_handoff_ias.md) — modelo de comunicação; não promove propostas a decisões.
