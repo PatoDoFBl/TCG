@@ -12,9 +12,10 @@ A seção **Editor visual** permite cadastrar cartas, definir raridade, número 
 - Nenhuma probabilidade é pré-preenchida.
 - O botão **Usar estes dados no gerador** carrega os registros na sessão atual para gerar ou simular.
 - Os botões de exportação baixam catálogo, configuração e Fagulha em JSON para guardar e reutilizar.
-- Os dados digitados ficam apenas na memória da página. Exporte os arquivos para não perdê-los ao fechar ou atualizar.
+- O editor salva automaticamente um rascunho no armazenamento local do navegador e tenta recuperá-lo na próxima visita. Esse rascunho não é sincronizado entre dispositivos ou navegadores; exporte os JSONs para manter cópia externa.
+- É possível importar os três JSONs diretamente no editor, ajustar os dados visualmente e exportá-los novamente.
 
-O editor é uma alternativa aos campos de importação JSON, que continuam disponíveis.
+O editor também permite importar JSON para edição. Os campos da seção de dados de entrada continuam disponíveis como alternativa para carregar os arquivos diretamente no gerador.
 
 ## Regras de integridade dos dados
 
@@ -69,7 +70,7 @@ Depois abra `http://localhost:8000/ferramentas/gerador/`.
 ## Limites conhecidos
 
 - O editor não cria cartas oficiais nem define odds.
-- Os dados do editor não são persistidos automaticamente; exporte os JSONs.
+- O rascunho do editor fica somente no armazenamento local deste navegador; exporte os JSONs para backup.
 - A folha é um protótipo de imposição. Margens físicas, sangria, marcas de corte, perfil de cor e alinhamento duplex ainda exigem validação.
 - O verso selecionado é repetido nas oito posições. Faça prova em papel comum antes de imprimir cartas finais.
 - A ferramenta ainda precisa de teste manual no navegador com catálogo real e impressora.
