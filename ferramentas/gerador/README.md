@@ -15,6 +15,14 @@ A aba **Cadastro de cartas** oferece uma ficha completa para cadastrar e editar 
 - O editor salva automaticamente um rascunho no armazenamento local do navegador e tenta recuperá-lo na próxima visita. Esse rascunho não é sincronizado entre dispositivos ou navegadores; exporte os JSONs para manter cópia externa.
 - É possível importar os três JSONs diretamente no editor, ajustar os dados visualmente e exportá-los novamente.
 
+## Assistente de prompts de arte
+
+- O painel fica na ficha de cada carta e oferece um prompt para a arte principal, sempre disponível, além de prompts para Alt Art e Arte Secreta quando permitidos pela raridade.
+- Os prompts são montados com nome e número da carta, tipo, elemento, descrição visual, frase de ambientação, nome/descrição do ataque base e poderes adicionais.
+- Edite os textos livremente, use **Atualizar prompts com os dados da carta** para reconstruí-los a partir dos campos atuais e copie cada prompt para o gerador de imagens de sua preferência.
+- Os textos são salvos em `art_prompts.main`, `art_prompts.alternate` e `art_prompts.secret`, junto com a carta. Eles são rascunhos de produção: não geram imagens, não aprovam artes e não alteram regras ou dados de jogo.
+- A disponibilidade segue obrigatoriamente a regra imutável **VIS-001**: Comum/Incomum até Foil; Rara até Full Art; Épica até Alt Art; Lendária até Arte Secreta. A interface oculta e desabilita os prompts de tratamentos acima do teto. Só uma ordem direta e explícita do proprietário pode alterar esses limites.
+
 ## Regras de integridade dos dados
 
 - Cada carta precisa de ID e nome únicos.
@@ -81,7 +89,7 @@ Depois abra `http://localhost:8000/ferramentas/gerador/`.
 ## Limites conhecidos
 
 - O editor não cria cartas oficiais nem define odds.
-- A elegibilidade de Alt Art e Arte Secreta no assistente acompanha, por enquanto, os limites de tratamento já codificados no editor. Os limites por raridade são regra imutável, conforme `CARTAS/protocolo_de_cartas.md`: Comum/Incomum até Foil; Rara até Full Art; Épica até Alt Art; Lendária até Arte Secreta. Só podem ser alterados por ordem direta e explícita do proprietário.
+- A elegibilidade de tratamentos e prompts especiais segue a regra imutável **VIS-001**, registrada em `DECISOES.md` e detalhada em `CARTAS/protocolo_de_cartas.md`: Comum/Incomum até Foil; Rara até Full Art; Épica até Alt Art; Lendária até Arte Secreta. A interface oculta e bloqueia opções acima do teto; nenhuma ferramenta ou agente pode criar exceções. Só uma ordem direta e explícita do proprietário pode alterar a regra.
 - O rascunho do editor fica somente no armazenamento local deste navegador; exporte os JSONs para backup.
 - A folha é um protótipo de imposição. Margens físicas, sangria, marcas de corte, perfil de cor e alinhamento duplex ainda exigem validação.
 - O verso selecionado é repetido nas oito posições. Faça prova em papel comum antes de imprimir cartas finais.
