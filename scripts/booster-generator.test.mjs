@@ -122,3 +122,32 @@ test("monta oito cartas em A4 retrato, giradas em 90 graus, em 2 colunas por 4 l
   assert.ok(layout.cards.every(card => card.xMm + layout.cardWidthMm <= layout.pageWidthMm));
   assert.ok(layout.cards.every(card => card.yMm + layout.cardHeightMm <= layout.pageHeightMm));
 });
+
+
+test("tratamento mínimo Full Art permite Full Art, Arte Alternativa e Arte Secreta, nunca níveis inferiores", () => {
+  const premiumCards = Array.from({ length: 7 }, (_, index) => ({
+    id: `PREMIUM-${index + 1}`,
+    name: `Premium ${index + 1}`,
+    rarity: "Rara",
+    booster: { enabled: true, minimum_treatment: "full-art" }
+  }));
+  const premiumConfig = {
+    slots: Array.from({ length: 7 }, () => ({
+      rarityWeights: { Rara: 1 },
+      treatmentWeights: { "full-art": 1, "alternate-art": 1, "secret-art": 1 }
+    }))
+  };
+  const result = generateBooster({ cards: premiumCards, config: premiumConfig, sparkha, random: constantRandom(0.2) });
+  assert.ok(result.pulls.every(pull => ["full-art", "alternate-art", "secret-art"].includes(pull.treatment)));
+});
+
+test("tratamento mínimo Full Art não permite sorteio Foil ou sem tratamento", () => {
+  const premiumCards = Array.from({ length: 7 }, (_, index) => ({
+    id: `PREMIUM-LOW-${index + 1}`, name: `Premium ${index + 1}`, rarity: "Rara",
+    booster: { enabled: true, minimum_treatment: "full-art" }
+  }));
+  const lowerTreatmentConfig = {
+    slots: Array.from({ length: 7 }, () => ({ rarityWeights: { Rara: 1 }, treatmentWeights: { foil: 1 } }))
+  };
+  assert.throws(() => generateBooster({ cards: premiumCards, config: lowerTreatmentConfig, sparkha, random: constantRandom(0.2) }), /Não há cartas elegíveis/);
+});
