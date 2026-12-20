@@ -68,14 +68,6 @@ function normalizeCard(card) {
   };
 }
 
-function chooseTreatment(card, slotConfig, random, slotNumber) {
-  const weights = slotConfig.treatmentWeights ?? { none: 1 };
-  const treatment = weightedChoice(weights, random, `Slot ${slotNumber} / tratamentos`);
-  assert(card.booster.treatments.includes(treatment),
-    `A carta "${card.name}" não possui o tratamento "${treatment}" sorteado para o slot ${slotNumber}. Nenhuma substituição automática foi feita.`);
-  return treatment;
-}
-
 /**
  * @param {object} options
  * @param {object[]} options.cards Catálogo completo; cada carta usa booster.enabled,
@@ -93,8 +85,7 @@ export function generateBooster({ cards, config, sparkha, collection, random = M
   assert(sparkha && typeof sparkha === "object" && typeof sparkha.id === "string" && sparkha.id.trim(),
     "Informe o registro da Fagulha garantida com id não vazio.");
 
-  // Valida a fonte aleatória antes de qualquer sorteio; as chamadas seguintes também são validadas.
-  validateRandom(random);
+  assert(typeof random === "function", "random precisa ser uma função.");
 
   const normalizedCards = cards.map(normalizeCard);
   const ids = new Set();
