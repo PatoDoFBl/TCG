@@ -3,7 +3,10 @@
   "$id": "https://github.com/PatoDoFBl/TCG/raw/main/CARTAS/schema_cartas.json",
   "title": "Banco de cartas do TCG",
   "type": "object",
-  "required": ["schema_version", "cards"],
+  "required": [
+    "schema_version",
+    "cards"
+  ],
   "properties": {
     "schema_version": {
       "type": "integer",
@@ -75,11 +78,22 @@
           },
           "element_status": {
             "type": "string",
-            "enum": ["provisorio", "em_teste", "aprovado", "descartado"]
+            "enum": [
+              "provisorio",
+              "em_teste",
+              "aprovado",
+              "descartado"
+            ]
           },
           "rarity": {
             "type": "string",
-            "enum": ["Comum", "Incomum", "Rara", "Épica", "Lendária"]
+            "enum": [
+              "Comum",
+              "Incomum",
+              "Rara",
+              "Épica",
+              "Lendária"
+            ]
           },
           "rarity_symbol_source": {
             "type": "string",
@@ -123,9 +137,102 @@
           },
           "gameplay_status": {
             "type": "string"
+          },
+          "base_attack": {
+            "type": "object",
+            "required": [
+              "name",
+              "damage",
+              "cost",
+              "cost_resource",
+              "description"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "damage": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "cost": {
+                "type": "number",
+                "const": 0
+              },
+              "cost_resource": {
+                "type": "null"
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": true
           }
         },
-        "additionalProperties": true
+        "additionalProperties": true,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "criatura"
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "base_attack",
+                "stats",
+                "abilities"
+              ],
+              "properties": {
+                "abilities": {
+                  "type": "array",
+                  "maxItems": 1
+                },
+                "stats": {
+                  "type": "object",
+                  "required": [
+                    "attack"
+                  ],
+                  "properties": {
+                    "attack": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "enum": [
+                    "tática",
+                    "item"
+                  ]
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "not": {
+                "required": [
+                  "base_attack"
+                ]
+              }
+            }
+          }
+        ]
       }
     }
   },
