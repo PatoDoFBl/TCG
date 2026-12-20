@@ -64,8 +64,10 @@ function normalizeCard(card) {
   // Compatibilidade: maximum_treatment era o campo antigo; seu valor selecionado vira o novo piso.
   const minimumTreatment = booster.minimum_treatment ?? booster.maximum_treatment ?? TREATMENT_LEVELS.find(level => legacyTreatments.includes(level)) ?? "none";
   const minimumIndex = TREATMENT_LEVELS.indexOf(minimumTreatment);
-  const treatments = minimumIndex < 0 ? [] : TREATMENT_LEVELS.slice(minimumIndex);
-  if (legacyTreatments.includes("reverse-holo")) treatments.push("reverse-holo");
+  const derivedTreatments = minimumIndex < 0 ? [] : TREATMENT_LEVELS.slice(minimumIndex);
+  if (legacyTreatments.includes("reverse-holo")) derivedTreatments.push("reverse-holo");
+  // Registros legados preservam a lista explícita; o editor gera a lista a partir do mínimo ao salvar.
+  const treatments = Array.isArray(booster.treatments) ? [...booster.treatments] : derivedTreatments;
   return {
     ...card,
     booster: {
