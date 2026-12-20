@@ -4,7 +4,7 @@
 
 ## Editor visual
 
-A aba **Cadastro de cartas** oferece uma ficha completa para cadastrar e editar cada carta: ID, nome, código/número de colecionador, edição, coleção, tipo, elemento, raridade, vida, ataque base, descrição, habilidades em JSON e imagem (URL/caminho ou arquivo local). A arte carregada localmente é incorporada ao JSON exportado como data URL. O campo **Tratamento máximo da carta** define o nível mais alto permitido: a carta pode receber o nível escolhido ou qualquer nível inferior, nunca um superior. A hierarquia cumulativa é Sem tratamento → Foil → Full Art → Arte Alternativa → Arte Secreta. Reverse Holo permanece como opção experimental separada. A elegibilidade para booster continua sendo uma escolha independente. A aba **Configuração dos boosters** reúne importação/exportação de JSON, registro separado da Fagulha e pesos dos sete slots.
+A aba **Cadastro de cartas** oferece uma ficha completa para cadastrar e editar cada carta: ID, nome, código/número de colecionador, edição, coleção, tipo, elemento, raridade, vida, ataque base, descrição, habilidades em JSON e arte principal, além de imagens independentes para Full Art, Arte Alternativa e Arte Secreta. As artes carregadas localmente são incorporadas ao JSON como data URL. Cada versão fica em `visual_variants`; ao salvar no GitHub, cada imagem recebe seu próprio arquivo em `CARTAS/ARTES/`. O campo **Tratamento máximo da carta** define o nível mais alto permitido: a carta pode receber o nível escolhido ou qualquer nível inferior, nunca um superior. A hierarquia cumulativa é Sem tratamento → Foil → Full Art → Arte Alternativa → Arte Secreta. Reverse Holo permanece como opção experimental separada. A elegibilidade para booster continua sendo uma escolha independente. A aba **Configuração dos boosters** reúne importação/exportação de JSON, registro separado da Fagulha e pesos dos sete slots.
 
 - Os pesos são relativos: não precisam somar 100; zero desativa uma opção.
 - Raridade e tratamento são sorteados separadamente.
@@ -85,3 +85,8 @@ Depois abra `http://localhost:8000/ferramentas/gerador/`.
 - A folha é um protótipo de imposição. Margens físicas, sangria, marcas de corte, perfil de cor e alinhamento duplex ainda exigem validação.
 - O verso selecionado é repetido nas oito posições. Faça prova em papel comum antes de imprimir cartas finais.
 - A interface ainda precisa de teste manual no navegador com catálogo real e impressora.
+
+
+### Artes por tratamento
+
+A ficha de cada carta permite cadastrar uma arte principal e imagens independentes para **Full Art**, **Arte Alternativa** e **Arte Secreta**. O catálogo guarda essas versões em `visual_variants`, identificadas pelo campo `treatment`. Ao gerar boosters, a prévia procura primeiro a imagem correspondente ao tratamento sorteado e usa a arte principal como fallback. Ao salvar no GitHub, cada imagem é enviada separadamente para `CARTAS/ARTES/`.
