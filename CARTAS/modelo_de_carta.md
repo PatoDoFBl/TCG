@@ -22,6 +22,7 @@
 - **Efeito:**
 - **Texto de ambientação:**
 - **Descrição visual:**
+- **Prompts de arte (opcionais):** `art_prompts.main`, `art_prompts.alternate` e `art_prompts.secret`; rascunhos editáveis para orientar a criação da arte, sem status de aprovação.
 - **Imagem final aprovada:**
 - **Status:** PROPOSTA / EM TESTE / APROVADO / DESCARTADO
 - **Versão e notas de teste:**
