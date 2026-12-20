@@ -3,7 +3,7 @@
  * Não define probabilidades oficiais: elas são fornecidas na configuração.
  */
 
-export const COLLECTIBLE_SLOTS = 9;
+export const COLLECTIBLE_SLOTS = 7;
 export const GUARANTEED_SPARKHA_SLOT = 1;
 export const BOOSTER_SIZE = COLLECTIBLE_SLOTS + GUARANTEED_SPARKHA_SLOT;
 
@@ -25,6 +25,14 @@ function validateWeights(weights, label) {
   return entries.filter(([, value]) => value > 0);
 }
 
+function validateRandom(random) {
+  assert(typeof random === "function", "random precisa ser uma função.");
+  const value = random();
+  assert(Number.isFinite(value) && value >= 0 && value < 1,
+    "random precisa retornar um número no intervalo [0, 1).");
+  return value;
+}
+
 function weightedChoice(weights, random, label) {
   const entries = validateWeights(weights, label);
   const total = entries.reduce((sum, [, weight]) => sum + weight, 0);
@@ -35,14 +43,6 @@ function weightedChoice(weights, random, label) {
     if (point < cursor) return key;
   }
   return entries.at(-1)[0];
-}
-
-function validateRandom(random) {
-  assert(typeof random === "function", "random precisa ser uma função.");
-  const value = random();
-  assert(Number.isFinite(value) && value >= 0 && value < 1,
-    "random precisa retornar um número no intervalo [0, 1).");
-  return value;
 }
 
 function pickOne(items, random) {
@@ -70,10 +70,10 @@ function normalizeCard(card) {
 
 /**
  * @param {object} options
- * @param {object[]} options.cards Catálogo completo; cada carta usa booster.enabled,
+ * @param {object[]} options.cards Catálogo; cada carta usa booster.enabled,
  *   booster.collection e booster.treatments para controlar elegibilidade.
- * @param {object} options.config Configuração com exatamente nove slots colecionáveis.
- * @param {object} options.sparkha Carta/registro de Fagulha garantida, fora do catálogo.
+ * @param {object} options.config Configuração com exatamente sete slots colecionáveis.
+ * @param {object} options.sparkha Registro da Fagulha garantida, fora do catálogo.
  * @param {string} [options.collection] Coleção a filtrar.
  * @param {() => number} [options.random] Fonte aleatória injetável para testes.
  */
@@ -84,7 +84,6 @@ export function generateBooster({ cards, config, sparkha, collection, random = M
     `O booster precisa configurar exatamente ${COLLECTIBLE_SLOTS} slots colecionáveis.`);
   assert(sparkha && typeof sparkha === "object" && typeof sparkha.id === "string" && sparkha.id.trim(),
     "Informe o registro da Fagulha garantida com id não vazio.");
-
   assert(typeof random === "function", "random precisa ser uma função.");
 
   const normalizedCards = cards.map(normalizeCard);
@@ -103,14 +102,10 @@ export function generateBooster({ cards, config, sparkha, collection, random = M
     assert(slotConfig && typeof slotConfig === "object",
       `Configuração inválida no slot ${slotNumber}.`);
 
-    const rarity = weightedChoice(
-      slotConfig.rarityWeights,
-      random,
-      `Slot ${slotNumber} / raridades`
-    );
-    const treatmentWeights = slotConfig.treatmentWeights ?? { none: 1 };
+    const rarity = weightedChoice(slotConfig.rarityWeights, random,
+      `Slot ${slotNumber} / raridades`);
     const treatment = weightedChoice(
-      treatmentWeights,
+      slotConfig.treatmentWeights ?? { none: 1 },
       random,
       `Slot ${slotNumber} / tratamentos`
     );
@@ -153,9 +148,8 @@ export function generateBooster({ cards, config, sparkha, collection, random = M
 }
 
 /**
- * Gera vários boosters completos em uma única chamada.
- * Cada booster é independente: não há duplicatas dentro de um booster,
- * mas a mesma carta pode aparecer em boosters diferentes do mesmo lote.
+ * Gera um lote completo. Não há duplicatas dentro de cada booster,
+ * mas cartas podem repetir entre boosters diferentes.
  */
 export function generateBoosters(options, amount, { random = Math.random } = {}) {
   assert(Number.isInteger(amount) && amount > 0,
@@ -173,16 +167,14 @@ export function generateBoosters(options, amount, { random = Math.random } = {})
   };
 }
 
-/**
-
- * Cada booster é sorteado independentemente, sem duplicatas internas.
- */
+/** Simula lotes e agrega frequência por raridade, tratamento e carta. */
 export function simulateBoosters(options, amount, { random = Math.random } = {}) {
-  assert(Number.isInteger(amount) && amount > 0, "amount precisa ser um inteiro positivo.");
+  assert(Number.isInteger(amount) && amount > 0,
+    "amount precisa ser um inteiro positivo.");
   const rarityCounts = {};
   const treatmentCounts = {};
   const cardCounts = {};
-  for (let i = 0; i < amount; i += 1) {
+  for (let index = 0; index < amount; index += 1) {
     const booster = generateBooster({ ...options, random });
     for (const pull of booster.pulls) {
       rarityCounts[pull.rarity] = (rarityCounts[pull.rarity] ?? 0) + 1;
@@ -199,4 +191,3 @@ export function simulateBoosters(options, amount, { random = Math.random } = {})
     cardCounts
   };
 }
-
