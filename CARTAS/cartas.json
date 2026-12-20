@@ -49,7 +49,17 @@
         }
       ],
       "design_status": "visual_aprovado",
-      "gameplay_status": "nao_aprovado"
+      "gameplay_status": "nao_aprovado",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "rarity_status": "aprovado",
+      "collector_number_status": "aprovado"
     },
     {
       "id": "GUARDIAO-DE-BASALTO-01-004",
@@ -443,10 +453,10 @@
       }
     },
     {
-      "id": "A-COLECIONADORA-01-014",
-      "collector_number": "01/014",
+      "id": "A-COLECIONADORA-01-001",
+      "collector_number": "01/001",
       "edition_number": "01",
-      "card_number": "014",
+      "card_number": "001",
       "name": "A Colecionadora",
       "collection": "1ª Coleção",
       "edition": "1ª Edição",
