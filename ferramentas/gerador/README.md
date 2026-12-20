@@ -11,7 +11,7 @@ A aba **Cadastro de cartas** oferece uma ficha completa para cadastrar e editar 
 - Os tratamentos usam opções padronizadas; o campo de mínimo evita digitação manual e monta automaticamente a lista cumulativa.
 - A distribuição padrão de raridade crescente já vem preenchida nos sete espaços e pode ser restaurada com um botão. É uma configuração de protótipo, não uma aprovação de odds oficiais.
 - O botão **Usar estes dados no gerador** carrega os registros na sessão atual para gerar ou simular.
-- Os botões de exportação baixam catálogo, configuração e Fagulha em JSON para guardar e reutilizar.
+- Os botões de exportação baixam catálogo, configuração e Fagulha em JSON para guardar e reutilizar. O modelo de configuração também inclui a distribuição padrão de raridade e tratamentos.
 - O editor salva automaticamente um rascunho no armazenamento local do navegador e tenta recuperá-lo na próxima visita. Esse rascunho não é sincronizado entre dispositivos ou navegadores; exporte os JSONs para manter cópia externa.
 - É possível importar os três JSONs diretamente no editor, ajustar os dados visualmente e exportá-los novamente.
 
