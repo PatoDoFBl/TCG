@@ -81,7 +81,7 @@ Depois abra `http://localhost:8000/ferramentas/gerador/`.
 ## Limites conhecidos
 
 - O editor não cria cartas oficiais nem define odds.
-- A elegibilidade de Alt Art e Arte Secreta no assistente acompanha, por enquanto, os limites de tratamento já codificados no editor. Há uma divergência documental a revisar: `CARTAS/protocolo_de_cartas.md` afirma que raridade e tratamento são independentes, enquanto `rarityTreatmentCeilings` restringe tratamentos por raridade. Não tratar essa regra como decisão nova; confirmar com o proprietário.
+- A elegibilidade de Alt Art e Arte Secreta no assistente acompanha, por enquanto, os limites de tratamento já codificados no editor. Os limites por raridade são regra imutável, conforme `CARTAS/protocolo_de_cartas.md`: Comum/Incomum até Foil; Rara até Full Art; Épica até Alt Art; Lendária até Arte Secreta. Só podem ser alterados por ordem direta e explícita do proprietário.
 - O rascunho do editor fica somente no armazenamento local deste navegador; exporte os JSONs para backup.
 - A folha é um protótipo de imposição. Margens físicas, sangria, marcas de corte, perfil de cor e alinhamento duplex ainda exigem validação.
 - O verso selecionado é repetido nas oito posições. Faça prova em papel comum antes de imprimir cartas finais.
