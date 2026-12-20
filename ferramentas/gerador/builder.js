@@ -125,11 +125,11 @@ async function importJson(file,kind) {
     if(kind==="cards"){
       const cards=Array.isArray(data)?data:data.cards;
       if(!Array.isArray(cards))throw new Error("O catálogo precisa ser um array ou conter cards.");
-      editorCards.splice(0,editorCards.length,...cards.map(c=>({...c,booster:{enabled:c.booster?.enabled===true,collection:c.booster?.collection??"",treatments:Array.isArray(c.booster?.treatments)?c.booster.treatments:["none"]}})));
+      editorCards.splice(0,editorCards.length,...cards.map(c=>({...c,booster:{enabled:c.booster?.enabled===true,collection:c.booster?.collection??c.collection??"",treatments:Array.isArray(c.booster?.treatments)?c.booster.treatments:["none"]}})));
       renderCardEditor();
     } else if(kind==="config"){
       if(!Array.isArray(data.slots)||data.slots.length!==7)throw new Error("A configuração precisa ter exatamente sete slots.");
-      data.slots.forEach((s,i)=>{editorSlots[i].rarityWeights={...(s.rarityWeights||{})};editorSlots[i].treatmentWeights={...(s.treatmentWeights||{})};});
+      data.slots.forEach((s,i)=>{editorSlots[i].rarityWeights=Object.fromEntries(Object.entries(s.rarityWeights||{}).map(([k,v])=>[k,Number(v)]));editorSlots[i].treatmentWeights=Object.fromEntries(Object.entries(s.treatmentWeights||{}).map(([k,v])=>[k,Number(v)]));});
       renderSlotEditor();
     } else {
       if(!data||typeof data.id!=="string"||typeof data.name!=="string")throw new Error("A Fagulha precisa ter id e name como texto.");
@@ -148,6 +148,7 @@ document.getElementById("sparkName").addEventListener("input",e=>{editorSparkha.
 document.getElementById("exportCatalogBtn").addEventListener("click",()=>{
   try {if(!editorCards.length||editorCards.some(c=>!String(c.id||"").trim()||!String(c.name||"").trim()))throw new Error("Todas as cartas precisam de ID e nome.");
     const ids=editorCards.map(c=>String(c.id).trim());if(new Set(ids).size!==ids.length)throw new Error("Há IDs duplicados.");
+    if(editorCards.some(c=>!rarityOptions.includes(c.rarity)||!Array.isArray(c.booster?.treatments)||!c.booster.treatments.length))throw new Error("Cada carta precisa de raridade válida e ao menos um tratamento permitido.");
     downloadEditorJson({cards:editorCards},"catalogo-cartas.json");
   } catch(e){setEditorStatus(e.message,true);}
 });
