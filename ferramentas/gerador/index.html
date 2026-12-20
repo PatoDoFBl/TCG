@@ -10,6 +10,7 @@
     main{max-width:1180px;margin:0 auto;padding:28px 18px 64px}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(28px,5vw,42px);line-height:1.05;margin-bottom:8px}h2{font-size:20px;margin-bottom:12px}h3{font-size:15px;margin-bottom:8px}.sub{color:var(--muted);max-width:780px}.panel{background:linear-gradient(145deg,#1b2230,#151b25);border:1px solid var(--line);border-radius:16px;padding:18px;margin:18px 0;box-shadow:0 12px 30px #0002}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field label,.label{font-size:13px;color:var(--muted)}input,select,textarea,button{font:inherit}input[type=file],input[type=number],input[type=text],textarea{width:100%;background:#0e1420;border:1px solid #46536b;color:var(--text);border-radius:9px;padding:10px}input[type=number]{max-width:130px}textarea{min-height:220px;resize:vertical;font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}button{border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;background:var(--accent);color:white}button.secondary{background:#303c52}button:disabled{opacity:.45;cursor:not-allowed}.note{font-size:13px;color:var(--muted)}.warning{border-left:3px solid #e2aa4a;padding:10px 12px;background:#33291866;color:#f4d7a2;border-radius:6px}.status{margin-top:12px;padding:12px;border-radius:10px;background:#0d1420;border:1px solid var(--line);white-space:pre-wrap}.status.error{border-color:#9e4545;color:#ffb2b2}.status.ok{border-color:#387e72;color:#a7e9d9}.booster-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.booster{background:#111824;border:1px solid var(--line);border-radius:12px;padding:12px}.booster h3{display:flex;justify-content:space-between}.pull{display:flex;gap:10px;align-items:center;border-top:1px solid #2c3545;padding:8px 0}.thumb{width:42px;height:58px;object-fit:cover;border-radius:4px;background:#29354a}.pill{font-size:11px;border-radius:20px;padding:2px 7px;background:#303a50;color:#c8d4e8}.stats{display:flex;gap:10px;flex-wrap:wrap}.stat{background:#111824;border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-width:130px}.stat strong{display:block;font-size:23px}.hidden{display:none!important}.print-area{margin-top:20px}.sheet{width:210mm;height:297mm;background:white;color:#111;display:grid;grid-template-columns:repeat(2,88mm);grid-template-rows:repeat(4,63mm);gap:2mm;align-content:center;justify-content:center;margin:18px auto;border:1px dashed #59657a;position:relative}.print-card{width:88mm;height:63mm;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#eee;position:relative}.print-card img{width:63mm;height:88mm;object-fit:cover;transform:rotate(90deg);display:block}.print-card .placeholder{font-size:12px;text-align:center;padding:8px;color:#333}.print-label{position:absolute;bottom:3mm;left:3mm;font:8px system-ui;color:#666;background:#ffffffbb;padding:1mm 2mm;border-radius:2px}.sheet-title{color:var(--muted);text-align:center;font-size:13px}.footer{margin-top:30px;color:var(--muted);font-size:12px}
     @media print{body{background:white;color:#111}main{max-width:none;padding:0;margin:0}.no-print{display:none!important}.print-area{margin:0}.sheet{margin:0;border:0;page-break-after:always;break-after:page}.sheet:last-child{page-break-after:auto;break-after:auto}@page{size:A4 portrait;margin:0}}
   
+    .tabbar{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tab{background:#303c52}.tab.active{background:var(--accent)}.tab-panel{padding-top:6px}.card-preview{max-width:180px;max-height:250px;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:#0e1420;padding:5px}.card-row{display:flex;gap:12px;align-items:center;background:#111824;border:1px solid var(--line);border-radius:12px;padding:10px;margin:9px 0}.card-row img{width:54px;height:76px;object-fit:cover;border-radius:5px;background:#29354a}.card-row-main{flex:1;min-width:0}.card-row-actions{display:flex;gap:6px;flex-wrap:wrap}.card-row-actions button{padding:7px 10px;font-size:12px}
     .editor-card,.slot-editor{background:#111824;border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}.editor-card{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}.editor-field{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted)}.editor-field input,.editor-field select{width:100%;min-width:0;background:#0e1420;border:1px solid #46536b;color:var(--text);border-radius:8px;padding:8px}.editor-check{display:flex;gap:8px;align-items:center;font-size:13px}.weight-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px;margin:8px 0 14px}.slot-editor h3{margin-bottom:10px}.wide{grid-column:1/-1}
 </style>
 </head>
@@ -24,18 +25,47 @@
   <section class="panel no-print">
     <h2>1. Editor visual — sem JSON manual</h2>
     <p class="note">Cadastre ou importe cartas, Fagulha e pesos diretamente aqui. O rascunho é salvo automaticamente neste navegador; exporte os JSONs para manter uma cópia externa. Os pesos são definidos por você, sem valores sugeridos.</p>
-    <div class="grid"><div class="field"><label for="importCatalogEditor">Importar catálogo JSON para editar</label><input id="importCatalogEditor" type="file" accept=".json,application/json"></div><div class="field"><label for="importConfigEditor">Importar configuração JSON para editar</label><input id="importConfigEditor" type="file" accept=".json,application/json"></div><div class="field"><label for="importSparkEditor">Importar Fagulha JSON para editar</label><input id="importSparkEditor" type="file" accept=".json,application/json"></div></div>
+    <div class="tabbar" role="tablist"><button type="button" class="tab active" data-tab="cadastro">Cadastro de cartas</button><button type="button" class="tab secondary" data-tab="configuracao">Configuração dos boosters</button></div>
     <div id="editorStatus" class="status">Editor inicializando…</div>
-    <h3>Catálogo de cartas</h3>
-    <div id="cardEditorRows"></div>
-    <div class="actions"><button id="addCardBtn" class="secondary" type="button">Adicionar carta</button><button id="exportCatalogBtn" class="secondary" type="button">Exportar catálogo JSON</button></div>
-    <h3 style="margin-top:20px">Fagulha garantida</h3>
+    <div class="tab-panel" data-tab-panel="cadastro">
+      <h3>Ficha da carta</h3>
+      <p class="note">Preencha os dados da carta e salve. Os tratamentos são registrados na própria ficha; a elegibilidade para booster é uma escolha separada.</p>
+      <div class="grid">
+        <label class="editor-field"><span>ID único *</span><input id="cardId" type="text" placeholder="Ex.: SERPENTE-LUNAR-01-003"></label>
+        <label class="editor-field"><span>Nome *</span><input id="cardName" type="text" placeholder="Nome da carta"></label>
+        <label class="editor-field"><span>Código / nº colecionador *</span><input id="cardNumber" type="text" placeholder="01/003"></label>
+        <label class="editor-field"><span>Número da edição</span><input id="cardEditionNumber" type="text" placeholder="01"></label>
+        <label class="editor-field"><span>Número da carta</span><input id="cardSequenceNumber" type="text" placeholder="003"></label>
+        <label class="editor-field"><span>Coleção</span><input id="cardCollection" type="text" placeholder="1ª Coleção"></label>
+        <label class="editor-field"><span>Edição</span><input id="cardEdition" type="text" placeholder="1ª Edição"></label>
+        <label class="editor-field"><span>Tipo</span><select id="cardType"><option value="">Não definido</option><option value="criatura">Criatura</option><option value="tática">Tática</option><option value="item">Item</option></select></label>
+        <label class="editor-field"><span>Elemento</span><select id="cardElement"><option value="">Não definido</option><option>Arcano</option><option>Terra</option><option>Água</option><option>Ar</option><option>Fogo</option></select></label>
+        <label class="editor-field"><span>Raridade *</span><select id="cardRarity"><option>Comum</option><option>Incomum</option><option>Rara</option><option>Épica</option><option>Lendária</option></select></label>
+        <label class="editor-field"><span>Vida</span><input id="cardLife" type="number" min="0" step="1" placeholder="—"></label>
+        <label class="editor-field"><span>Ataque base</span><input id="cardAttack" type="number" min="0" step="1" placeholder="—"></label>
+        <label class="editor-field wide"><span>Descrição / observações</span><textarea id="cardDescription" rows="2" placeholder="Texto descritivo da carta (opcional)"></textarea></label>
+        <label class="editor-field wide"><span>Habilidades (JSON em formato de lista)</span><textarea id="cardAbilities" rows="4" placeholder='[ { "name": "Nome", "cost": 1, "description": "Efeito..." } ]'></textarea></label>
+        <label class="editor-field wide"><span>Imagem — URL ou caminho do arquivo</span><input id="cardImageUrl" type="text" placeholder="CARTAS/minha-carta.png ou https://..."></label>
+        <label class="editor-field wide"><span>Ou carregar imagem local</span><input id="cardImageFile" type="file" accept="image/*"></label>
+        <div class="wide"><img id="cardImagePreview" class="card-preview hidden" alt="Prévia da arte da carta"></div>
+        <label class="editor-field wide"><span>Tratamentos permitidos (separados por vírgula)</span><input id="cardTreatments" type="text" placeholder="Ex.: foil, full-art"></label>
+        <label class="editor-field"><span>Coleção no gerador (filtro)</span><input id="cardBoosterCollection" type="text" placeholder="Ex.: colecao-01"></label>
+        <label class="editor-check"><input id="cardBoosterEnabled" type="checkbox"><span>Elegível para entrar nos boosters</span></label>
+      </div>
+      <div class="actions"><button id="saveCardBtn" type="button">Salvar carta</button><button id="clearCardBtn" class="secondary" type="button">Limpar formulário</button><button id="exportCatalogBtn" class="secondary" type="button">Exportar catálogo JSON</button></div>
+      <h3 style="margin-top:22px">Cartas cadastradas</h3><div id="cardEditorRows"></div>
+    </div>
+    <div class="tab-panel hidden" data-tab-panel="configuracao">
+      <h3>Importar dados existentes</h3>
+      <div class="grid"><div class="field"><label for="importCatalogEditor">Importar catálogo JSON</label><input id="importCatalogEditor" type="file" accept=".json,application/json"></div><div class="field"><label for="importConfigEditor">Importar configuração JSON</label><input id="importConfigEditor" type="file" accept=".json,application/json"></div><div class="field"><label for="importSparkEditor">Importar Fagulha JSON</label><input id="importSparkEditor" type="file" accept=".json,application/json"></div></div>
+      <h3 style="margin-top:20px">Fagulha garantida</h3>
     <div class="grid"><label class="editor-field"><span>ID</span><input id="sparkId" type="text"></label><label class="editor-field"><span>Nome</span><input id="sparkName" type="text"></label></div>
     <div class="actions"><button id="exportSparkBtn" class="secondary" type="button">Exportar Fagulha JSON</button></div>
     <h3 style="margin-top:20px">Pesos dos sete slots</h3>
     <p class="note">Os valores são pesos relativos, não precisam somar 100. Zero desativa uma opção. Raridade e tratamento são sorteados separadamente.</p>
     <div id="slotEditorRows"></div>
     <div class="actions"><button id="exportConfigBtn" class="secondary" type="button">Exportar configuração JSON</button><button id="useEditorDataBtn" type="button">Usar estes dados no gerador</button></div>
+    </div>
   </section>
 
   <section class="panel no-print">
