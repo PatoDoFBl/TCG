@@ -49,6 +49,9 @@ function pickOne(items, random) {
   return items[Math.floor(validateRandom(random) * items.length)];
 }
 
+const TREATMENT_LEVELS = ["none", "foil", "full-art", "alternate-art", "secret-art"];
+const RARITY_TREATMENT_CEILINGS = {"Comum":"foil","Incomum":"foil","Rara":"full-art","Épica":"alternate-art","Lendária":"secret-art"};
+
 function normalizeCard(card) {
   assert(card && typeof card === "object", "Cada carta precisa ser um objeto.");
   assert(typeof card.id === "string" && card.id.trim(),
@@ -58,12 +61,19 @@ function normalizeCard(card) {
   assert(typeof card.rarity === "string" && card.rarity.trim(),
     `Carta "${card.id}" precisa ter raridade-base.`);
   const booster = card.booster ?? {};
+  const ceiling = RARITY_TREATMENT_CEILINGS[card.rarity] ?? "none";
+  const ceilingIndex = TREATMENT_LEVELS.indexOf(ceiling);
+  const maximum = booster.maximum_treatment ?? [...TREATMENT_LEVELS].reverse().find(level => (booster.treatments ?? []).includes(level)) ?? "none";
+  const effectiveMaximum = TREATMENT_LEVELS.indexOf(maximum) > ceilingIndex ? ceiling : maximum;
+  const allowedTreatments = (Array.isArray(booster.treatments) ? booster.treatments : ["none"])
+    .filter(treatment => treatment === "reverse-holo" || TREATMENT_LEVELS.indexOf(treatment) <= TREATMENT_LEVELS.indexOf(effectiveMaximum));
   return {
     ...card,
     booster: {
       enabled: booster.enabled === true,
       collection: booster.collection ?? null,
-      treatments: Array.isArray(booster.treatments) ? booster.treatments : ["none"]
+      maximum_treatment: effectiveMaximum,
+      treatments: allowedTreatments
     }
   };
 }
