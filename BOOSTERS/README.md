@@ -66,10 +66,10 @@ Se `treatmentWeights` for omitido, o gerador usa apenas `none`. Para sortear tra
 4. A raridade e o tratamento sorteados precisam ter ao menos uma carta elegível disponível.
 5. Uma carta escolhida é removida das opções dos slots seguintes daquele booster.
 6. Se um slot não tiver opções elegíveis, o gerador interrompe com erro explicativo. Não troca raridade ou tratamento silenciosamente e não entrega um booster incompleto como se estivesse completo.
-7. Cada booster é independente; duplicatas podem aparecer entre boosters diferentes.
+7. Cada booster é independente; duplicatas podem aparecer entre boosters diferentes, inclusive dentro do mesmo lote.\n8. A geração em lote valida cada booster individualmente e interrompe com erro se algum deles não puder ser completado; não retorna o lote como se estivesse completo.
 8. A Fagulha é adicionada uma única vez ao resultado, garantida.
 
-## Execução e testes
+## Geração em lote\n\nA interface consumidora pode oferecer um campo de quantidade e chamar `generateBoosters(options, quantidade)`. A resposta contém a lista completa de boosters, além dos totais de cartas colecionáveis e Fagulhas. Não há limite arbitrário embutido no núcleo; uma interface pode impor um limite de segurança configurável para evitar lotes excessivos.\n\n## Execução e testes
 
 Requer Node.js 20 ou superior.
 
