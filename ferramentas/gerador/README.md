@@ -38,6 +38,14 @@ A aba **Cadastro de cartas** oferece uma ficha completa para cadastrar e editar 
 - A Fagulha é fornecida separadamente e ocupa o oitavo espaço garantido.
 - Não use dados fictícios como se fossem cartas reais do catálogo.
 
+## Tiragens promocionais numeradas
+
+- A ferramenta é separada dos boosters e aceita exclusivamente as cartas promocionais 01/001 (Founders Edition) e 01/002 (First Edition), quando estiverem cadastradas e tiverem arte disponível.
+- As tiragens são fixas conforme PROMO-001: 01/001 recebe #0, #1, #2 e #3; 01/002 recebe #0 duas vezes e #1 a #10 uma vez cada.
+- A ferramenta não permite alterar a edição, a quantidade ou a numeração, nem incluir outras cartas. Isso evita transformar a tiragem aprovada em um sistema genérico de promos.
+- O registro fica no armazenamento local do navegador e pode ser exportado em JSON. Ele não altera CARTAS/cartas.json, não cria cópias no catálogo e não habilita cartas para boosters.
+- A impressão aplica um selo visual e uma faixa de edição como camada sobre a arte original. A folha usa A4 retrato, cartas 63 × 88 mm e até nove exemplares por página. Faça uma prova em papel comum e confira margens e escala antes da impressão final.
+
 ## Banco de cartas no GitHub
 
 O catálogo é `CARTAS/cartas.json`, um objeto JSON com metadados de catálogo e a lista `cards`. A interface lê e atualiza esse arquivo, preservando metadados de nível superior e campos existentes. Imagens novas ficam em `CARTAS/ARTES/` e são referenciadas por `asset` e `image_url`.
