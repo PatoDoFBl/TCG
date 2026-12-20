@@ -42,6 +42,11 @@
           "treatment": "Arte expandida, com ilustração ocupando a maior parte da carta.",
           "asset": "CARTAS/serpente-lunar-01-003-preview.png",
           "asset_status": "versao_final_visual_aprovada"
+        },
+        {
+          "treatment": "full-art",
+          "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/serpente-lunar-01-003-full-art.png",
+          "asset": "CARTAS/ARTES/serpente-lunar-01-003-full-art.png"
         }
       ],
       "design_status": "visual_aprovado",
@@ -49,9 +54,11 @@
       "booster": {
         "enabled": true,
         "collection": "1ª Coleção",
-        "maximum_treatment": "none",
+        "maximum_treatment": "full-art",
         "treatments": [
-          "none"
+          "none",
+          "foil",
+          "full-art"
         ]
       },
       "rarity_status": "aprovado",
@@ -62,7 +69,10 @@
         "cost": 0,
         "cost_resource": null,
         "description": "A Serpente lança uma onda de água comprimida em alta velocidade, cortando a criatura adversária e causando 2 de dano."
-      }
+      },
+      "description": "",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/serpente-lunar-01-003.png",
+      "asset": "CARTAS/ARTES/serpente-lunar-01-003.png"
     },
     {
       "id": "GUARDIAO-DE-BASALTO-01-004",
