@@ -1,10 +1,10 @@
-# Relações e vantagens entre criaturas
+# Relações e vantagens elementais das criaturas
 
 **Status: PROPOSTA — não aprovada como regra.**
 
 ## Objetivo
 
-Explorar vantagens de confronto que acrescentem decisões estratégicas sem fazer o elemento, a raridade ou um ciclo fixo determinar sozinho o resultado de uma batalha.
+Explorar vantagens e desvantagens elementais que acrescentem decisões estratégicas sem fazer o elemento próprio da criatura determinar automaticamente seus confrontos.
 
 ## Elementos do jogo
 
@@ -16,101 +16,99 @@ O conjunto de elementos previsto para o TCG é:
 - Ar;
 - Fogo.
 
-Esses cinco elementos identificam a afinidade e a identidade das criaturas. A existência de um elemento não implica, por si só, vantagem ou desvantagem automática contra outro.
+O elemento de uma criatura representa sua afinidade e identidade. Ele não determina, por si só, quais elementos ela vence ou contra quais elementos tem desvantagem.
 
-## Princípio proposto: vantagem entre cartas
+## Princípio proposto: relações elementais próprias de cada carta
 
-A hipótese preferencial é que a vantagem seja definida no nível da criatura, de carta para carta, e não por uma matriz universal de elemento contra elemento.
+Cada carta de criatura poderá indicar contra quais elementos possui vantagem e contra quais possui desvantagem.
 
-Assim, uma criatura pode ter uma vantagem específica contra outra criatura, mesmo que ambas compartilhem um elemento. Da mesma forma, criaturas de um mesmo elemento não precisam ter todas os mesmos confrontos favoráveis.
+Essas relações são definidas individualmente para cada carta e **não ficam presas ao elemento que a própria criatura possui**. Por exemplo, uma criatura de Água poderia ter vantagem contra Fogo e desvantagem contra Arcano, mas outra criatura de Água poderia ter relações completamente diferentes.
 
-A relação deve ser legível na própria carta, por meio de texto curto, símbolo padronizado ou outro recurso visual a definir. O elemento continua sendo uma informação importante da criatura, mas não substitui essa relação individual.
+Portanto, não haverá necessariamente um ciclo universal em que todas as criaturas de um elemento vencem ou perdem para as mesmas categorias. O elemento do oponente é usado para verificar a relação indicada na carta atacante; o elemento próprio da carta não impõe automaticamente essa relação.
 
-A proposta ainda não define quais criaturas terão vantagens contra quais cartas, nem a forma exata de registrar essas relações. Isso deverá ser decidido durante a criação das cartas e validado em playtests.
+A proposta também não exige que uma criatura tenha vantagem ou desvantagem contra todos os elementos. Algumas relações podem ficar neutras, sem bônus ou penalidade.
 
 ## Criaturas com dois elementos
 
-O modelo carta contra carta permite que criaturas de dois elementos enfrentem criaturas de elemento único sem precisar somar automaticamente duas tabelas de vantagem.
+O mesmo princípio vale para criaturas com dois elementos: suas vantagens e desvantagens são as que estiverem indicadas em sua própria carta, sem receber automaticamente as relações associadas a cada elemento que possui.
+
+A interação entre uma carta com dois elementos e uma carta com um elemento precisa ser testada e formalizada. Em especial, ainda será necessário decidir como verificar a relação quando o alvo possui dois elementos e eles apontam para resultados diferentes.
 
 Princípios para testar:
 
-- a vantagem é a que estiver explicitamente indicada para aquela criatura ou confronto;
-- possuir dois elementos não concede, por si só, duas vantagens;
-- não somar vantagens automaticamente no mesmo ataque;
-- não presumir resistência ou desvantagem apenas pela combinação de elementos;
-- se nenhuma vantagem específica se aplicar, o confronto ocorre sem bônus de vantagem.
+- não conceder vantagens ou desvantagens automaticamente apenas por possuir determinado elemento;
+- não somar bônus ou penalidades automaticamente;
+- deixar explícito na regra como resolver alvos com dois elementos;
+- se não houver relação indicada para o elemento considerado, o confronto ocorre sem bônus ou penalidade.
 
-A forma de representar vantagens em criaturas de dois elementos ainda precisa ser testada para evitar excesso de texto e combinações difíceis de acompanhar.
+## Formas de representar as relações
 
-## Formas de representar a vantagem
+### Alternativa A — indicação na própria carta
 
-### Alternativa A — texto ou símbolo na própria carta
-
-Cada criatura registra sua vantagem de confronto diretamente na carta, usando uma redação curta ou um símbolo padronizado.
+Cada criatura lista, por texto curto ou símbolos padronizados, os elementos contra os quais tem vantagem e aqueles contra os quais tem desvantagem.
 
 **Vantagens**
-- deixa explícito que a relação pertence àquela criatura;
-- permite confrontos que não seguem um ciclo elemental universal;
-- facilita compreender por que uma carta específica tem vantagem sobre outra.
+- deixa claro que cada criatura tem relações próprias;
+- permite que criaturas do mesmo elemento tenham perfis de confronto diferentes;
+- não exige decorar um ciclo universal.
 
 **Desvantagens**
 - pode aumentar a quantidade de informação nas cartas;
-- exige padronização para manter a leitura rápida;
-- relações muito específicas podem ficar difíceis de consultar conforme o jogo crescer.
+- exige padronização visual para manter a leitura rápida;
+- muitas relações podem ocupar espaço e dificultar a leitura física.
 
-### Alternativa B — catálogo externo de confrontos
+### Alternativa B — catálogo externo por carta
 
-As cartas indicam uma referência ou identificador, e um catálogo central descreve as relações entre criaturas.
+Cada criatura possui uma referência, e um catálogo central registra suas vantagens e desvantagens elementais.
 
 **Vantagens**
 - reduz texto impresso;
-- permite organizar muitas relações em um só lugar.
+- permite organizar as relações em um só lugar.
 
 **Desvantagens**
 - exige consulta externa durante a partida;
 - pode deixar o combate mais lento;
-- dificulta identificar a vantagem apenas olhando as cartas.
+- dificulta identificar as relações olhando apenas a carta.
 
-A preferência inicial é testar a alternativa A, com texto enxuto ou símbolos consistentes. Isso não é uma decisão final de layout.
+A preferência inicial é testar a alternativa A, com símbolos ou texto enxuto. Isso não é uma decisão final de layout.
 
 ## Impacto no balanceamento
 
-Uma vantagem de confronto pode influenciar a escolha de criaturas e a construção dos decks. Ela não deve tornar uma carta automaticamente superior, nem fazer a raridade funcionar como indicação indireta de força.
+As relações elementais podem influenciar a escolha de criaturas e a construção dos decks. Elas não devem tornar uma carta automaticamente superior, nem fazer a raridade funcionar como indicação indireta de força.
 
-Para o protótipo, a vantagem deve:
+Para o protótipo, as relações devem:
 
-- ter efeito pequeno o suficiente para não decidir sozinha uma batalha;
-- não se acumular apenas porque uma criatura possui dois elementos;
-- respeitar defesa, resistência e demais efeitos das cartas;
+- ter efeito pequeno o suficiente para não decidir sozinhas uma batalha;
+- ser avaliadas como parte do conjunto de atributos e habilidades da carta;
+- respeitar defesa, resistência e demais efeitos;
 - não alterar custos ou vida automaticamente;
-- ser avaliada em conjunto com habilidades, Fagulhas, Mana e decisões durante o turno.
+- ser avaliadas em conjunto com habilidades, Fagulhas, Mana e decisões durante o turno.
 
-O efeito numérico ou funcional da vantagem permanece em aberto. Bônus de dano são apenas uma possibilidade; outras formas de vantagem também podem ser consideradas nos testes.
+O efeito numérico ou funcional de vantagem e desvantagem permanece em aberto. Bônus de dano e redução de dano são possibilidades, mas outros efeitos também podem ser considerados nos testes.
 
 ## Abusos e riscos possíveis
 
-- uma criatura receber vantagens demais e se tornar resposta universal;
-- vantagens muito específicas exigirem consulta frequente;
-- criaturas de dois elementos acumularem benefícios indevidos;
-- a raridade parecer determinar a força dos confrontos;
+- uma carta acumular vantagens contra elementos demais e se tornar resposta universal;
+- uma carta ter desvantagens excessivas e se tornar pouco utilizável;
+- criaturas com dois elementos gerarem dúvidas na resolução;
 - textos longos ou símbolos pouco claros prejudicarem a leitura física;
-- vantagens combinadas com habilidades ou recursos tornarem um confronto decisivo demais;
+- relações combinadas com habilidades ou recursos tornarem um confronto decisivo demais;
 - expansões criarem relações difíceis de compatibilizar com cartas antigas.
 
 ## Plano de teste
 
 1. Criar um pequeno grupo de criaturas dos cinco elementos.
-2. Definir algumas vantagens individuais entre cartas, sem estabelecer um ciclo elemental universal.
+2. Atribuir perfis diferentes de vantagem e desvantagem a criaturas que compartilham o mesmo elemento.
 3. Testar confrontos entre criaturas do mesmo elemento e de elementos diferentes.
-4. Incluir criaturas de dois elementos e verificar se a leitura continua simples, sem vantagens acumuladas.
+4. Incluir criaturas com dois elementos, tanto como atacante quanto como alvo.
 5. Comparar texto curto e símbolos para representar as relações.
 6. Registrar tempo de decisão, erros de interpretação, frequência de consulta e resultados dos confrontos.
-7. Ajustar ou remover vantagens que tornem uma criatura excessivamente dominante.
+7. Ajustar relações que tornem uma criatura excessivamente dominante ou pouco utilizável.
 
 ## Critérios para revisão
 
-- jogadores conseguem identificar a vantagem sem interromper constantemente o combate;
-- as relações não tornam uma criatura resposta universal;
-- criaturas de dois elementos não recebem vantagem dupla automática;
+- jogadores conseguem identificar vantagens e desvantagens sem interromper constantemente o combate;
+- criaturas do mesmo elemento podem ter perfis distintos e compreensíveis;
+- criaturas com dois elementos têm resolução clara;
 - o texto ou símbolo continua legível em impressão física;
 - novas cartas podem ser adicionadas sem exigir reinterpretação retroativa das relações já publicadas.
