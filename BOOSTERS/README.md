@@ -1,6 +1,6 @@
 # Gerador de boosters do TCG
 
-**Status: PROPOSTA TÉCNICA / EM TESTE.** A composição de 7 cartas colecionáveis + 1 Fagulha foi escolhida pelo criador para o protótipo. Odds, distribuição comercial e tratamentos ainda não são probabilidades oficiais.
+**Status: PROPOSTA TÉCNICA / EM TESTE.** A composição de 7 cartas colecionáveis + 1 Fagulha foi escolhida pelo criador para o protótipo. A distribuição padrão abaixo é uma configuração de protótipo solicitada pelo criador; permanece revisável e não é declaração de odds comerciais oficiais.
 
 ## Formato do protótipo
 
@@ -54,9 +54,18 @@ const config = {
 };
 ```
 
-**Não há probabilidades definidas nesta etapa.** Cada slot precisa receber pesos de raridade antes de gerar boosters. Pesos são relativos e podem ser números inteiros ou decimais; o sistema normaliza pela soma. Não reutilize percentuais de documentos antigos sem aprovação específica.
+**Distribuição padrão integrada (cenário de raridade crescente):**
 
-Se `treatmentWeights` for omitido, o gerador usa apenas `none`. Para sortear tratamentos especiais, configure os pesos explicitamente e cadastre a elegibilidade da carta.
+| Espaço | Comum | Incomum | Rara | Épica | Lendária |
+|---:|---:|---:|---:|---:|---:|
+| 1–3 | 70% | 25% | 5% | 0% | 0% |
+| 4–5 | 45% | 40% | 13% | 1,8% | 0,2% |
+| 6 | 30% | 45% | 20% | 4% | 1% |
+| 7 | 5% | 30% | 50% | 13% | 2% |
+
+Os percentuais de cada linha somam 100%. A interface já carrega esses valores e oferece um botão para restaurá-los. Pesos podem ser ajustados na configuração.
+
+**Tratamentos padrão:** espaços 1–5 usam `none`; espaço 6 usa 50% `none`, 25% `foil` e 25% `reverse-holo`; espaço 7 garante `foil` ou `reverse-holo` (50% cada). `reverse-holo` permanece experimental e não faz parte da hierarquia cumulativa.
 
 ## Regras de integridade
 
@@ -107,11 +116,11 @@ O módulo exporta:
 
 ## Pendências
 
-- Definir e aprovar as probabilidades de cada um dos sete slots.
-- Resolver a convenção oficial de tratamentos elegíveis: há documentos do projeto que descrevem cadeia cumulativa e outros que sugerem tratamentos independentes. O gerador exige elegibilidade explícita por carta e não impõe uma interpretação.
+- Validar em testes se a distribuição padrão e os tratamentos produzem boosters completos com o catálogo real.
+- Validar a hierarquia cumulativa de acabamentos e a posição definitiva de Reverse Holo.
 - Definir o registro oficial da Fagulha e sua distribuição entre as cinco raridades.
 - Aprovar metadados de elegibilidade no catálogo/schema.
-- Conectar a interface e o catálogo real.
+- Validar a interface com o catálogo real.
 - Implementar montagem de frente/verso, sangria, marcas de corte e exportação PDF.
 - Validar alinhamento duplex, margens e corte em impressora real.
 
