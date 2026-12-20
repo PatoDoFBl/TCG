@@ -408,6 +408,19 @@ document.getElementById("cardImageUrl").addEventListener("input",e=>{
   pendingImageData="";const preview=document.getElementById("cardImagePreview");
   if(e.target.value){preview.src=e.target.value;preview.classList.remove("hidden");}else preview.classList.add("hidden");
 });
+for(const [t,id] of [["full-art","FullArt"],["alternate-art","AlternateArt"],["secret-art","SecretArt"]]){
+  document.getElementById("card"+id+"File").addEventListener("change",async e=>{
+    const file=e.target.files[0];if(!file)return;
+    if(!file.type.startsWith("image/"))return setEditorStatus("Selecione um arquivo de imagem.",true);
+    pendingVariantImages[t]=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=reject;reader.readAsDataURL(file);});
+    const preview=document.getElementById("card"+id+"Preview");preview.src=pendingVariantImages[t];preview.classList.remove("hidden");
+    setField("card"+id+"Url","");saveDraft();setEditorStatus("Arte "+t+" carregada. Salve a carta para incorporá-la ao catálogo.");
+  });
+  document.getElementById("card"+id+"Url").addEventListener("input",e=>{
+    delete pendingVariantImages[t];const preview=document.getElementById("card"+id+"Preview");
+    if(e.target.value){preview.src=e.target.value.startsWith("CARTAS/")?"../../"+e.target.value:e.target.value;preview.classList.remove("hidden");}else preview.classList.add("hidden");
+  });
+}
 document.getElementById("sparkId").addEventListener("input",e=>{editorSparkha.id=e.target.value.trim();saveDraft();});
 document.getElementById("sparkName").addEventListener("input",e=>{editorSparkha.name=e.target.value.trim();saveDraft();});
 document.getElementById("exportCatalogBtn").addEventListener("click",()=>{
