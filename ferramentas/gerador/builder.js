@@ -43,7 +43,7 @@ function saveDraft() {
 }
 function restoreDraft() {
   try {
-    const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");
+    const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||localStorage.getItem("tcg-booster-editor-draft-v2")||"null");
     if(!saved)return;
     if(Array.isArray(saved.cards)) editorCards.push(...saved.cards.map(normalizeCard));
     if(Array.isArray(saved.slots)&&saved.slots.length===7) saved.slots.forEach((s,i)=>Object.assign(editorSlots[i],s));
@@ -79,7 +79,8 @@ function resetDefaultSlots(){
 function setField(id,value){document.getElementById(id).value=value??"";}
 function showTab(name) {
   document.querySelectorAll("[data-tab-panel]").forEach(p=>p.classList.toggle("hidden",p.dataset.tabPanel!==name));
-  
+  document.querySelectorAll("[data-tab]").forEach(b=>{const active=b.dataset.tab===name;b.classList.toggle("active",active);b.classList.toggle("secondary",!active);});
+}
 let githubCatalogRoot = null;
 let githubCatalogSha = null;
 let githubLoadedTarget = null;
@@ -180,7 +181,7 @@ async function saveGithubCatalog() {
       if(!card.id||!card.name||!card.collector_number)throw new Error("Cada carta precisa de ID, nome e número de colecionador.");
       if(ids.has(card.id))throw new Error("ID duplicado: "+card.id);ids.add(card.id);
       if(!rarityOptions.includes(card.rarity))throw new Error("Raridade inválida em "+card.name+".");
-      if(card.booster?.enabled&&(!card.booster.collection||!card.booster.treatments?.length))throw new Error("A carta "+card.name+" está elegível, mas falta coleção ou tratamento permitido.");
+      if(card.booster?.enabled&&(!card.booster.collection||!card.booster.minimum_treatment||!card.booster.treatments?.length))throw new Error("A carta "+card.name+" está elegível, mas falta coleção ou tratamento mínimo.");
     }
     githubStatus("Verificando se o catálogo mudou no GitHub…");
     const current=await githubApi(githubContentsUrl(target.repo,target.path,target.branch),target.token);
@@ -208,8 +209,6 @@ async function saveGithubCatalog() {
   }
 }
 
-document.querySelectorAll("[data-tab]").forEach(b=>{const active=b.dataset.tab===name;b.classList.toggle("active",active);b.classList.toggle("secondary",!active);});
-}
 function clearCardForm() {
   editingIndex=null; pendingImageData="";
   ["cardId","cardName","cardNumber","cardEditionNumber","cardSequenceNumber","cardCollection","cardEdition","cardLife","cardAttack","cardDescription","cardAbilities","cardImageUrl","cardBoosterCollection"].forEach(id=>setField(id,""));
