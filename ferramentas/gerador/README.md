@@ -22,11 +22,21 @@ O editor também permite importar JSON para edição. Os campos da seção de da
 - Cada carta precisa de ID e nome únicos.
 - Para entrar em boosters, marque a carta como elegível e informe coleção e tratamentos compatíveis. Cartas importadas sem `booster.treatments` permanecem desabilitadas e sem tratamentos presumidos até revisão manual.
 - O catálogo exportado preserva campos adicionais já existentes, como `visual_variants`, `design_status` e `gameplay_status`; o editor não aprova automaticamente conteúdo de jogo.
-- O cadastro é um rascunho local: exportar JSON não altera sozinho `CARTAS/cartas.json` no GitHub.
+- O cadastro mantém um rascunho local, mas também oferece conexão direta com a API do GitHub: carregue `CARTAS/cartas.json`, edite as cartas e use **Salvar catálogo no GitHub** para gravar o catálogo no branch selecionado.
+- A integração envia imagens locais para `CARTAS/ARTES/` e grava referências no catálogo. Imagens já hospedadas por URL ou caminho são preservadas.
+- Para gravar no GitHub, crie um Fine-grained Personal Access Token limitado ao repositório, com permissão **Contents: Read and write**. Informe-o no campo de token; ele fica apenas em memória na página, não é salvo no rascunho nem enviado a outro servidor. Ao recarregar, será necessário informar novamente.
+- Antes de salvar, o editor compara o SHA do catálogo remoto com o SHA carregado. Se o arquivo mudou durante a edição, a gravação é bloqueada para evitar sobrescrever atualizações recentes; carregue novamente e reaplique suas mudanças.
+- A integração grava no branch escolhido (padrão `main`) por commits da API do GitHub. Cada imagem nova/alterada é enviada antes do JSON; se o envio de uma imagem falhar, o catálogo JSON não é atualizado.
 - O gerador exige cartas distintas para os sete slots de cada booster.
 - Se faltar carta elegível para uma combinação sorteada, o booster falha com mensagem explícita; não troca raridade ou tratamento silenciosamente.
 - A Fagulha é cadastrada separadamente e ocupa o oitavo espaço garantido.
 - Não use dados fictícios como se fossem cartas reais do catálogo.
+
+## Banco de cartas no GitHub
+
+O catálogo oficial é `CARTAS/cartas.json`, um objeto JSON com metadados de catálogo e a lista `cards`. A interface não cria uma segunda base paralela: ela lê e atualiza esse arquivo, preservando os metadados de nível superior e os campos existentes de cada carta. O registro inclui os metadados `booster` separados dos dados de jogo. Imagens novas ficam em `CARTAS/ARTES/` e são referenciadas por `asset` e `image_url`.
+
+A integração é executada no navegador, diretamente contra `api.github.com`; não existe servidor intermediário. Use um token fine-grained de escopo mínimo, apenas para este repositório, com permissão Contents de leitura e escrita. Não compartilhe o token e evite usar a ferramenta em computadores públicos.
 
 ## Abrir localmente
 
