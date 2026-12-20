@@ -16,7 +16,9 @@ O projeto está em concepção. Nenhum universo, regra, recurso, tipo de carta o
 - `AGENTS.md` e `CLAUDE.md`: protocolo para assistentes.
 - `DECISOES.md`: decisões aprovadas.
 - `REGRAS/`: documentação das regras.
-- `CARTAS/`: modelo e dados das cartas.
+- `TEMPLATES/`: modelos visuais organizados por elemento e tipo de carta.
+- `CARTAS/FINALIZADAS/`: artes finais adicionadas manualmente e aprovadas pelo proprietário.
+- `CARTAS/`: modelo, dados e protocolo das cartas.
 - `UNIVERSO/`: narrativa e identidade.
 - `BALANCEAMENTO/`: testes e histórico.
 - `IDEIAS/`: backlog.
