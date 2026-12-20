@@ -242,6 +242,55 @@ async function saveGithubCatalog() {
   }
 }
 
+function cardPromptContext(){
+  let abilities=[];
+  try{const raw=readField("cardAbilities");if(raw)abilities=JSON.parse(raw);}catch{abilities=[];}
+  const lines=[
+    "Card: "+(readField("cardName")||"unnamed card")+(readField("cardNumber")?" ("+readField("cardNumber")+")":""),
+    "Type: "+(readField("cardType")||"fantasy card subject"),
+    "Element: "+(readField("cardElement")||"not specified"),
+    "Visual concept: "+(readField("cardVisualDescription")||readField("cardDescription")||"Create an original visual interpretation consistent with the card name."),
+    "Flavor: "+(readField("cardFlavorText")||""),
+    "Base action: "+[readField("cardBaseAttackName"),readField("cardBaseAttackDescription")].filter(Boolean).join(" — "),
+    "Abilities: "+abilities.map(a=>[a.name,a.description].filter(Boolean).join(": ")).filter(Boolean).join("; ")
+  ].filter(line=>!line.endsWith(": "));
+  return lines.join("\n");
+}
+function buildArtPrompts(){
+  const context=cardPromptContext();
+  const style="Original TCG fantasy illustration in the project's natural arcane fantasy direction: magical energy integrated with living nature, ancient materials, organic shapes, rich atmospheric depth, polished professional collectible-card concept art. No machinery, gears, guns, text, lettering, logos, card frame, border or watermark. Vertical portrait composition, clear focal subject, readable silhouette, refined details.";
+  return {
+    main: context+"\n\n"+style+"\nCreate the definitive main illustration. Show the subject and its defining visual traits clearly, with a composition that communicates its identity and role. Keep all important features inside the image area.",
+    alternate: context+"\n\n"+style+"\nCreate an Alt Art interpretation of the same exact card identity. Preserve recognizable anatomy, signature features, materials and defining motifs, but use a distinctly different pose, camera angle, composition, environment and visual rhythm from the main illustration. It must feel like a fresh artist's interpretation, not a recolor or a different character.",
+    secret: context+"\n\n"+style+"\nCreate a Secret Art showcase for this same exact card identity. Preserve every defining feature so the subject remains unmistakably the same, while presenting its most iconic, wondrous and visually spectacular moment. Use an ambitious cinematic composition, exceptional environmental storytelling, intricate magical effects and premium collector-art detail. Do not change the card's identity, powers or lore."
+  };
+}
+function setArtPromptFields(saved=null){
+  const prompts=buildArtPrompts();
+  document.getElementById("artPromptMain").value=saved?.main||prompts.main;
+  document.getElementById("artPromptAlternate").value=saved?.alternate||prompts.alternate;
+  document.getElementById("artPromptSecret").value=saved?.secret||prompts.secret;
+  updateArtPromptAvailability();
+}
+function updateArtPromptAvailability(){
+  const rarity=readField("cardRarity")||"Comum";
+  const alt=canUseTreatment(rarity,"alternate-art"),secret=canUseTreatment(rarity,"secret-art");
+  const altWrap=document.getElementById("artPromptAlternateWrap"),secretWrap=document.getElementById("artPromptSecretWrap");
+  altWrap.classList.toggle("hidden",!alt);secretWrap.classList.toggle("hidden",!secret);
+  document.getElementById("artPromptAlternate").disabled=!alt;
+  document.getElementById("artPromptSecret").disabled=!secret;
+  document.getElementById("artPromptAlternateEligibility").textContent=alt?"Elegível para "+rarity:"Não elegível";
+  document.getElementById("artPromptSecretEligibility").textContent=secret?"Elegível para "+rarity:"Não elegível";
+}
+async function copyArtPrompt(id){
+  const field=document.getElementById(id);
+  if(!field||field.disabled)return;
+  try{
+    if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(field.value);
+    else{field.focus();field.select();if(!document.execCommand("copy"))throw new Error("Cópia automática indisponível. Selecione e copie o texto manualmente.");}
+    setEditorStatus("Prompt copiado. Você pode colá-lo no gerador de imagens.");
+  }catch(error){field.focus();field.select();setEditorStatus(error.message||"Não foi possível copiar automaticamente; selecione o texto e copie manualmente.",true);}
+}
 function updateTreatmentControls(){
   const rarity=readField("cardRarity");const ceiling=ceilingForRarity(rarity);const ceilingIndex=treatmentLevels.indexOf(ceiling);
   const select=document.getElementById("cardTreatmentMaximum");
@@ -253,10 +302,11 @@ function updateTreatmentControls(){
     const preview=document.getElementById("card"+id+"Preview");const urlField=document.getElementById("card"+id+"Url");const fileField=document.getElementById("card"+id+"File");urlField.closest("label").classList.toggle("hidden",unavailable);fileField.closest("label").classList.toggle("hidden",unavailable);preview.parentElement.classList.toggle("hidden",unavailable);if(unavailable){delete pendingVariantImages[t];setField("card"+id+"Url","");fileField.value="";preview.removeAttribute("src");preview.classList.add("hidden");}
   }
   const note=document.querySelector("#cardTreatmentMaximum")?.parentElement?.querySelector(".note");if(note)note.textContent="Limite da raridade "+rarity+": "+treatmentLabels[ceiling]+". Você pode escolher qualquer nível inferior, nunca superior.";
+  updateArtPromptAvailability();
 }
 function clearCardForm() {
   editingIndex=null; pendingImageData=""; Object.keys(pendingVariantImages).forEach(key=>delete pendingVariantImages[key]);
-  ["cardId","cardName","cardNumber","cardEditionNumber","cardSequenceNumber","cardCollection","cardEdition","cardLife","cardAttack","cardBaseAttackName","cardBaseAttackDamage","cardBaseAttackDescription","cardDescription","cardAbilities","cardImageUrl","cardBoosterCollection","cardFullArtUrl","cardAlternateArtUrl","cardSecretArtUrl"].forEach(id=>setField(id,""));
+  ["cardId","cardName","cardNumber","cardEditionNumber","cardSequenceNumber","cardCollection","cardEdition","cardLife","cardAttack","cardBaseAttackName","cardBaseAttackDamage","cardBaseAttackDescription","cardDescription","cardVisualDescription","cardFlavorText","cardAbilities","cardImageUrl","cardBoosterCollection","cardFullArtUrl","cardAlternateArtUrl","cardSecretArtUrl","artPromptMain","artPromptAlternate","artPromptSecret"].forEach(id=>setField(id,""));
   ["cardType","cardElement"].forEach(id=>setField(id,""));
   setField("cardRarity","Comum");
   setField("cardTreatmentMaximum","foil");document.getElementById("cardReverseHolo").checked=false;
@@ -265,7 +315,7 @@ function clearCardForm() {
   ["FullArt","AlternateArt","SecretArt"].forEach(id=>{document.getElementById("card"+id+"File").value="";const p=document.getElementById("card"+id+"Preview");p.src="";p.classList.add("hidden");});
   document.getElementById("cardImagePreview").src="";
   document.getElementById("cardImagePreview").classList.add("hidden");
-  document.getElementById("saveCardBtn").textContent="Salvar carta";updateTreatmentControls();
+  document.getElementById("saveCardBtn").textContent="Salvar carta";setArtPromptFields();updateTreatmentControls();
 }
 function fillCardForm(card,index) {
   editingIndex=index; pendingImageData="";
@@ -275,6 +325,7 @@ function fillCardForm(card,index) {
   setField("cardType",card.type);setField("cardElement",card.element);setField("cardRarity",card.rarity||"Comum");
   setField("cardLife",card.stats?.life);setField("cardAttack",card.stats?.attack);setField("cardBaseAttackName",card.base_attack?.name||"");setField("cardBaseAttackDamage",card.base_attack?.damage??card.stats?.attack??"");setField("cardBaseAttackDescription",card.base_attack?.description||"");
   setField("cardDescription",card.description||card.notes||"");
+  setField("cardVisualDescription",card.visual_description||"");setField("cardFlavorText",card.flavor_text||"");
   setField("cardAbilities",JSON.stringify(card.abilities||[],null,2));
   setField("cardImageUrl",card.image_url||card.asset||"");
   const variants=card.visual_variants||[];
@@ -287,6 +338,7 @@ function fillCardForm(card,index) {
   document.getElementById("cardImageFile").value="";
   document.getElementById("saveCardBtn").textContent="Atualizar carta";
   showTab("cadastro");
+  setArtPromptFields(card.art_prompts||null);
   document.getElementById("cardId").focus();
 }
 function cardImage(card){const source=card.image_url||card.asset||card.visual_variants?.find(v=>v.asset)?.asset||"";return source.startsWith("CARTAS/")?"../../"+source:source;}
@@ -337,6 +389,7 @@ function saveCardFromForm() {
     const visualVariants=previousVariants.filter(item=>!["full-art","alternate-art","secret-art"].includes(item.treatment));
     const rarityCeilingIndex=treatmentLevels.indexOf(ceilingForRarity(rarity));
     for(const [t,id] of [["full-art","FullArt"],["alternate-art","AlternateArt"],["secret-art","SecretArt"]]){if(!canUseTreatment(rarity,t)){if(pendingVariantImages[t]||readField("card"+id+"Url"))throw new Error("A raridade "+rarity+" não permite "+treatmentLabels[t]+". O limite é "+treatmentLabels[ceilingForRarity(rarity)]+".");continue;}const existing=previousVariants.find(item=>item.treatment===t)||{};const source=pendingVariantImages[t]||readField("card"+id+"Url")||existing.image_url||existing.asset||"";if(source)visualVariants.push({...existing,treatment:t,image_url:source});}
+    const artPrompts={main:readField("artPromptMain"),alternate:canUseTreatment(rarity,"alternate-art")?readField("artPromptAlternate"):"",secret:canUseTreatment(rarity,"secret-art")?readField("artPromptSecret"):""};
     const card={
       ...(editingIndex!==null?editorCards[editingIndex]:{}),
       id,name,collector_number:number,
@@ -351,6 +404,9 @@ function saveCardFromForm() {
       ...(type==="criatura"?{base_attack:{name:baseAttackName,damage:Number(baseAttackDamage),cost:0,cost_resource:null,description:baseAttackDescription}}:{}),
       abilities,
       description:readField("cardDescription"),
+      visual_description:readField("cardVisualDescription"),
+      flavor_text:readField("cardFlavorText"),
+      art_prompts:artPrompts,
       ...(imageUrl?{image_url:imageUrl}:{}),
       ...(visualVariants.length?{visual_variants:visualVariants}:{}),
       booster:{enabled:document.getElementById("cardBoosterEnabled").checked,collection:readField("cardBoosterCollection"),maximum_treatment:maximumTreatment,treatments}
@@ -426,6 +482,8 @@ document.getElementById("githubSaveBtn").addEventListener("click",saveGithubCata
 document.getElementById("clearCardBtn").addEventListener("click",clearCardForm);
 document.getElementById("addCardBtn")?.addEventListener("click",()=>{clearCardForm();showTab("cadastro");document.getElementById("cardId").focus();});
 document.getElementById("cardRarity").addEventListener("change",updateTreatmentControls);
+document.getElementById("refreshArtPromptsBtn").addEventListener("click",()=>{setArtPromptFields();setEditorStatus("Prompts atualizados com os dados atuais da carta. Revise e salve para manter suas edições.");});
+document.querySelectorAll(".copy-art-prompt").forEach(button=>button.addEventListener("click",()=>copyArtPrompt(button.dataset.prompt)));
 document.getElementById("cardImageFile").addEventListener("change",async e=>{
   const file=e.target.files[0];if(!file)return;
   if(!file.type.startsWith("image/"))return setEditorStatus("Selecione um arquivo de imagem.",true);
