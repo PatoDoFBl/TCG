@@ -8,14 +8,9 @@ Testar uma coleção pequena o suficiente para cortar custos e grande o suficien
 
 ## Hipótese de 60 criaturas
 
-Uma proposta registrada no projeto sugere:
+O número de 60 criaturas é apenas uma hipótese de dimensionamento. Uma divisão ilustrativa seria 36 criaturas de elemento único e 24 de elemento duplo, mas ela não é uma distribuição aprovada e não se divide igualmente entre os cinco elementos e seus pares.
 
-- 36 criaturas de tipo único;
-- 24 criaturas de tipo duplo;
-- 9 criaturas de tipo único por tipo, caso existam quatro tipos;
-- 4 criaturas por combinação dupla, caso todas as seis combinações sejam usadas.
-
-Com quatro tipos existem 10 combinações possíveis se o conjunto contar tipos simples e pares: 4 tipos simples mais 6 pares.
+O projeto possui cinco elementos: Arcano, Terra, Água, Ar e Fogo. Com cinco elementos existem 15 combinações possíveis se o conjunto contar elementos simples e pares: 5 elementos simples mais 10 pares distintos. Não é necessário preencher todas as combinações.
 
 ## Contagem com outros números de tipos
 
@@ -24,6 +19,7 @@ O modelo matemático, não uma decisão de conteúdo:
 | Tipos | Combinações simples | Pares distintos | Combinações totais |
 |---|---:|---:|---:|
 | 4 | 4 | 6 | 10 |
+| 5 | 5 | 10 | 15 |
 | 6 | 6 | 15 | 21 |
 | 8 | 8 | 28 | 36 |
 | 10 | 10 | 45 | 55 |
@@ -92,9 +88,7 @@ Antes de aprovar:
 
 ## Recursos e cartas especiais
 
-A contagem de 60 criaturas não define o conjunto total. Itens, feitiços, Fagulhas, evolução e cartas de ambiente podem aumentar ou substituir partes do set.
-
-Proibir recursos colecionáveis de terem poder competitivo automático não é automático; a regra deve ser definida separadamente.
+A contagem de 60 criaturas não define o conjunto total. Itens e outros tipos de carta podem aumentar ou substituir partes do set. Fagulhas são o recurso central e universal, gerado pela mecânica do jogo e independente da compra de cartas. Mana é complementar e opcional, podendo aparecer em cartas do deck para potencializar efeitos específicos. Esta proposta não define como recursos entram em boosters nem suas quantidades.
 
 ## Abusos possíveis
 
