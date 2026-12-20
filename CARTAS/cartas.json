@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "status": "prototipos_em_desenvolvimento",
-  "notes": "As cartas devem ser referenciadas nas conversas pelo código collector_number, no formato EE/CCC: número da edição com dois dígitos, seguido do número sequencial da carta na edição com três dígitos (ex.: 01/003 = carta 003 da edição 01). edition_number e card_number armazenam separadamente esses componentes. Dados de jogo e nomes ainda são provisórios; nenhuma habilidade ou atributo desta carta foi aprovado para balanceamento. O arquivo de padrão de raridades é a única referência visual autorizada e não deve ser alterado nem reinterpretado. Registros adicionados em branch de proposta em 20/12/2026. Numerações 01/005 em diante são sugestões de catalogação, exceto a carta existente 01/003 e Guardião de Basalto 01/004. Raridades sem aprovação explícita estão marcadas como provisórias. Cartas novas criadas nesta rodada estão marcadas PROPOSTA e não elegíveis para boosters. Cristal de Reparo e A Colecionadora permanecem incompletos. Booster habilitado nas cartas recuperadas com tratamento máximo inicial 'Sem tratamento' apenas como configuração conservadora e editável; não representa decisão final de acabamento.",
+  "notes": "As cartas devem ser referenciadas nas conversas pelo código collector_number, no formato EE/CCC: número da edição com dois dígitos, seguido do número sequencial da carta na edição com três dígitos (ex.: 01/003 = carta 003 da edição 01). edition_number e card_number armazenam separadamente esses componentes. Dados de jogo e nomes ainda são provisórios; nenhuma habilidade ou atributo desta carta foi aprovado para balanceamento. O arquivo de padrão de raridades é a única referência visual autorizada e não deve ser alterado nem reinterpretado. Registros adicionados em branch de proposta em 20/12/2026. Numerações 01/005 em diante são sugestões de catalogação, exceto cartas com aprovação explicitamente registrada. A carta 01/014 Cervo das Raízes foi criada como PROPOSTA para preencher a lacuna; seus dados, elemento, raridade, atributos e texto ainda dependem de aprovação. Cartas novas e incompletas permanecem desabilitadas para boosters. Booster habilitado nas cartas recuperadas com tratamento máximo inicial 'Sem tratamento' apenas como configuração conservadora e editável; não representa decisão final de acabamento.",
   "rarity_system": {
     "visual_standard": "CARTAS/padrao_raridades.svg",
     "usage_rule": "Usar o símbolo exatamente como aparece no arquivo de referência. Não redesenhar, reinterpretar ou modificar. Consultar o arquivo para cada raridade e variante."
@@ -539,6 +539,48 @@
       "visual_variants": [],
       "design_status": "sem_arte_final",
       "gameplay_status": "incompleto_aguardando_efeito_e_custo",
+      "booster": {
+        "enabled": false,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "",
+        "treatments": []
+      }
+    },
+    {
+      "id": "CERVO-DAS-RAIZES-01-014",
+      "collector_number": "01/014",
+      "edition_number": "01",
+      "card_number": "014",
+      "name": "Cervo das Raízes",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Terra",
+      "element_status": "provisorio",
+      "rarity": "Comum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 11,
+        "attack": 2
+      },
+      "stats_status": "proposta",
+      "abilities": [],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "sem_arte_final",
+      "gameplay_status": "PROPOSTA",
+      "description": "Uma criatura serena dos bosques antigos, com galhadas entrelaçadas a raízes e folhas minerais. Sua presença faz a vegetação crescer ao redor.",
+      "flavor_text": "Onde seus cascos tocam a terra, a floresta desperta.",
+      "visual_description": "Cervo de porte robusto em uma clareira ancestral; galhadas formadas por raízes vivas, musgo e pequenos cristais terrosos. Fantasia arcana natural, sem elementos mecânicos.",
+      "base_attack": {
+        "name": "Investida Enraizada",
+        "damage": 2,
+        "cost": 0,
+        "cost_resource": null,
+        "description": "O Cervo baixa a cabeça e avança com suas galhadas entrelaçadas em raízes, atingindo a criatura adversária e causando 2 de dano."
+      },
       "booster": {
         "enabled": false,
         "collection": "1ª Coleção",
