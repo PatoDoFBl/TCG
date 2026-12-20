@@ -45,7 +45,136 @@ function readField(id){return document.getElementById(id).value.trim();}
 function setField(id,value){document.getElementById(id).value=value??"";}
 function showTab(name) {
   document.querySelectorAll("[data-tab-panel]").forEach(p=>p.classList.toggle("hidden",p.dataset.tabPanel!==name));
-  document.querySelectorAll("[data-tab]").forEach(b=>{const active=b.dataset.tab===name;b.classList.toggle("active",active);b.classList.toggle("secondary",!active);});
+  
+let githubCatalogRoot = null;
+let githubCatalogSha = null;
+let githubLoadedTarget = null;
+function githubStatus(message,error=false) {
+  const node=document.getElementById("githubDbStatus");
+  if(node){node.textContent=message;node.className="status"+(error?" error":" ok");}
+}
+function githubTarget() {
+  const repo=readField("githubRepo"),branch=readField("githubBranch"),path=readField("githubCatalogPath"),token=readField("githubToken");
+  if(!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo))throw new Error("Informe o repositório no formato owner/nome.");
+  if(!branch||!path||path.startsWith("/")||path.split("/").some(p=>p===".."||p==="."))throw new Error("Branch e caminho do catálogo inválidos.");
+  if(!token)throw new Error("Informe um token GitHub com permissão Contents: Read and write.");
+  return {repo,branch,path,token};
+}
+function githubContentsUrl(repo,path,branch) {
+  return "https://api.github.com/repos/"+repo+"/contents/"+path.split("/").map(encodeURIComponent).join("/")+"?ref="+encodeURIComponent(branch);
+}
+async function githubApi(url,token,options={}) {
+  const response=await fetch(url,{...options,headers:{
+    Accept:"application/vnd.github+json",
+    Authorization:"Bearer "+token,
+    "X-GitHub-Api-Version":"2022-11-28",
+    ...(options.headers||{})
+  }});
+  const payload=await response.json().catch(()=>({}));
+  if(!response.ok) {
+    const message=payload.message||("HTTP "+response.status);
+    if(response.status===401)throw new Error("Token recusado pelo GitHub. Confira o token e suas permissões.");
+    if(response.status===403)throw new Error("Acesso negado. O token precisa ter Contents: Read and write neste repositório.");
+    if(response.status===404)throw new Error("Arquivo/repositório não encontrado ou token sem acesso. Confira repositório, branch, caminho e permissões.");
+    throw new Error("GitHub: "+message);
+  }
+  return payload;
+}
+function decodeGithubText(content) {
+  const binary=atob(String(content).replace(/\s/g,""));
+  const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+function encodeBase64Text(text) {
+  const bytes=new TextEncoder().encode(text);let binary="";
+  for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000));
+  return btoa(binary);
+}
+async function loadGithubCatalog() {
+  try {
+    const target=githubTarget();
+    githubStatus("Conectando ao GitHub e lendo "+target.path+"…");
+    const file=await githubApi(githubContentsUrl(target.repo,target.path,target.branch),target.token);
+    const root=JSON.parse(decodeGithubText(file.content));
+    if(!root||!Array.isArray(root.cards))throw new Error("O arquivo remoto não contém a lista cards esperada.");
+    githubCatalogRoot={...root};
+    editorCards.splice(0,editorCards.length,...root.cards.map(normalizeCard));
+    githubCatalogSha=file.sha;
+    githubLoadedTarget={repo:target.repo,branch:target.branch,path:target.path};
+    saveDraft();renderCardEditor();
+    document.getElementById("githubSaveBtn").disabled=false;
+    githubStatus("Catálogo carregado: "+editorCards.length+" cartas. SHA verificado. Agora você pode editar e salvar no repositório.");
+    showTab("cadastro");
+  } catch(error) {
+    githubCatalogSha=null;githubLoadedTarget=null;document.getElementById("githubSaveBtn").disabled=true;
+    githubStatus(error.message,true);
+  }
+}
+function dataUrlParts(dataUrl) {
+  const match=/^data:(image\/[a-zA-Z0-9.+-]+);base64,([A-Za-z0-9+/=\s]+)$/.exec(dataUrl||"");
+  if(!match)throw new Error("A imagem local de uma carta não está em formato válido.");
+  return {mime:match[1],base64:match[2].replace(/\s/g,"")};
+}
+async function uploadCardImage(card,target) {
+  const image=card.image_url||"";
+  if(!image.startsWith("data:image/"))return card;
+  const {mime,base64}=dataUrlParts(image);
+  if(base64.length>14_000_000)throw new Error("A imagem de "+card.name+" é muito grande. Reduza para menos de aproximadamente 10 MB.");
+  const extension=({ "image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif" })[mime];
+  if(!extension)throw new Error("Formato de imagem não suportado para "+card.name+". Use PNG, JPG, WEBP ou GIF.");
+  const safeId=String(card.id).toLowerCase().replace(/[^a-z0-9-]+/g,"-").replace(/^-+|-+$/g,"");
+  const path="CARTAS/ARTES/"+safeId+"."+extension;
+  const url="https://api.github.com/repos/"+target.repo+"/contents/"+path.split("/").map(encodeURIComponent).join("/");
+  let sha;
+  try { const existing=await githubApi(url+"?ref="+encodeURIComponent(target.branch),target.token);sha=existing.sha; }
+  catch(error){if(!String(error.message).includes("não encontrado"))throw error;}
+  const body={message:"Add/update artwork for "+card.name,content:base64,branch:target.branch};
+  if(sha)body.sha=sha;
+  await githubApi(url,target.token,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  const raw="https://raw.githubusercontent.com/"+target.repo+"/"+encodeURIComponent(target.branch)+"/"+path.split("/").map(encodeURIComponent).join("/");
+  const saved={...card,asset:path,image_url:raw};
+  return saved;
+}
+async function saveGithubCatalog() {
+  try {
+    const target=githubTarget();
+    if(!githubCatalogSha||!githubLoadedTarget)throw new Error("Carregue primeiro o catálogo oficial do GitHub.");
+    if(target.repo!==githubLoadedTarget.repo||target.branch!==githubLoadedTarget.branch||target.path!==githubLoadedTarget.path)throw new Error("O destino mudou desde a carga. Carregue novamente o catálogo antes de salvar.");
+    if(!editorCards.length)throw new Error("O catálogo está vazio. Não vou substituir o banco por uma lista vazia.");
+    const ids=new Set();
+    for(const card of editorCards){
+      if(!card.id||!card.name||!card.collector_number)throw new Error("Cada carta precisa de ID, nome e número de colecionador.");
+      if(ids.has(card.id))throw new Error("ID duplicado: "+card.id);ids.add(card.id);
+      if(!rarityOptions.includes(card.rarity))throw new Error("Raridade inválida em "+card.name+".");
+      if(card.booster?.enabled&&(!card.booster.collection||!card.booster.treatments?.length))throw new Error("A carta "+card.name+" está elegível, mas falta coleção ou tratamento permitido.");
+    }
+    githubStatus("Verificando se o catálogo mudou no GitHub…");
+    const current=await githubApi(githubContentsUrl(target.repo,target.path,target.branch),target.token);
+    if(current.sha!==githubCatalogSha)throw new Error("O catálogo foi alterado no GitHub depois da última carga. Recarregue para evitar sobrescrever mudanças recentes.");
+    const cardsToSave=[];
+    for(let i=0;i<editorCards.length;i++){
+      const card=editorCards[i];
+      if((card.image_url||"").startsWith("data:image/"))githubStatus("Enviando imagem "+(i+1)+" de "+editorCards.length+": "+card.name+"…");
+      cardsToSave.push(await uploadCardImage(card,target));
+    }
+    const root={...(githubCatalogRoot||{}),cards:cardsToSave};
+    const content=JSON.stringify(root,null,2)+"\n";
+    githubStatus("Gravando "+target.path+" no branch "+target.branch+"…");
+    const saved=await githubApi("https://api.github.com/repos/"+target.repo+"/contents/"+target.path.split("/").map(encodeURIComponent).join("/"),target.token,{
+      method:"PUT",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({message:"Update TCG card catalog from booster generator",content:encodeBase64Text(content),branch:target.branch,sha:githubCatalogSha})
+    });
+    githubCatalogSha=saved.content?.sha||null;
+    githubCatalogRoot=root;
+    editorCards.splice(0,editorCards.length,...cardsToSave.map(normalizeCard));
+    saveDraft();renderCardEditor();
+    githubStatus("Salvo no GitHub! "+cardsToSave.length+" cartas gravadas em "+target.path+". Commit: "+saved.commit?.sha?.slice(0,7)+".");
+  } catch(error) {
+    githubStatus(error.message,true);
+  }
+}
+
+document.querySelectorAll("[data-tab]").forEach(b=>{const active=b.dataset.tab===name;b.classList.toggle("active",active);b.classList.toggle("secondary",!active);});
 }
 function clearCardForm() {
   editingIndex=null; pendingImageData="";
@@ -192,6 +321,8 @@ async function importJson(file,kind) {
 }
 document.querySelectorAll("[data-tab]").forEach(button=>button.addEventListener("click",()=>showTab(button.dataset.tab)));
 document.getElementById("saveCardBtn").addEventListener("click",saveCardFromForm);
+document.getElementById("githubLoadBtn").addEventListener("click",loadGithubCatalog);
+document.getElementById("githubSaveBtn").addEventListener("click",saveGithubCatalog);
 document.getElementById("clearCardBtn").addEventListener("click",clearCardForm);
 document.getElementById("addCardBtn")?.addEventListener("click",()=>{clearCardForm();showTab("cadastro");document.getElementById("cardId").focus();});
 document.getElementById("cardImageFile").addEventListener("change",async e=>{
