@@ -8,6 +8,7 @@ A seção **Editor visual** permite cadastrar cartas, definir raridade, número 
 
 - Os pesos são relativos: não precisam somar 100; zero desativa uma opção.
 - Raridade e tratamento são sorteados separadamente.
+- Os nomes dos tratamentos são livres e definidos no editor; devem corresponder exatamente aos valores cadastrados em cada carta. A interface não presume uma taxonomia oficial de acabamentos.
 - Nenhuma probabilidade é pré-preenchida.
 - O botão **Usar estes dados no gerador** carrega os registros na sessão atual para gerar ou simular.
 - Os botões de exportação baixam catálogo, configuração e Fagulha em JSON para guardar e reutilizar.
