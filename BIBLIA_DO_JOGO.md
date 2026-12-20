@@ -15,7 +15,7 @@ Itens que o criador informou ter definido, dito ou aprovado por votação:
 
 ### Tipos e poderes
 - O primeiro set deve começar com **quatro tipos de magia**.
-- Cada criatura pode ter até **dois poderes**, relacionados aos seus tipos.
+- Cada criatura deve ter **exatamente um ataque base gratuito**, sem custo de Fagulhas. Além dele, pode ter um segundo poder, que pode ser passivo, ativo ou reativo; se for ativo e tiver custo, esse custo deve estar indicado na carta. Assim, cada criatura possui até dois poderes no total: o ataque base obrigatório e um poder adicional opcional. O ataque base não pode ser substituído por um poder pago.
 - Há intenção de ampliar o conjunto para algo entre seis e dez tipos em uma expansão futura. A quantidade e o plano de expansão ainda precisam de validação de design.
 
 ### Batalha e evolução
