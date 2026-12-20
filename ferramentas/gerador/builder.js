@@ -220,9 +220,10 @@ async function saveGithubCatalog() {
     const current=await githubApi(githubContentsUrl(target.repo,target.path,target.branch),target.token);
     if(current.sha!==githubCatalogSha)throw new Error("O catálogo foi alterado no GitHub depois da última carga. Recarregue para evitar sobrescrever mudanças recentes.");
     const cardsToSave=[];
-    for(let i=0;i<editorCards.length;i++){
-      const card=editorCards[i];
-      if((card.image_url||"").startsWith("data:image/"))githubStatus("Enviando imagem "+(i+1)+" de "+editorCards.length+": "+card.name+"…");
+    const orderedCards=orderedEditorCards();
+    for(let i=0;i<orderedCards.length;i++){
+      const card=orderedCards[i].card;
+      if((card.image_url||"").startsWith("data:image/"))githubStatus("Enviando imagem "+(i+1)+" de "+orderedCards.length+": "+card.name+"…");
       cardsToSave.push(await uploadCardImage(card,target));
     }
     const root={...(githubCatalogRoot||{}),cards:cardsToSave};
@@ -342,10 +343,28 @@ function fillCardForm(card,index) {
   document.getElementById("cardId").focus();
 }
 function cardImage(card){const source=card.image_url||card.asset||card.visual_variants?.find(v=>v.asset)?.asset||"";return source.startsWith("CARTAS/")?"../../"+source:source;}
+function compareCollectorNumbers(a,b){
+  const parse=card=>{
+    const code=String(card.collector_number||"").trim();
+    const match=/^(\d+)\/(\d+)$/.exec(code);
+    if(match)return {valid:true,edition:Number(match[1]),number:Number(match[2]),raw:code};
+    const rawEdition=card.edition_number,rawNumber=card.card_number;
+    const hasParts=rawEdition!==null&&rawEdition!==undefined&&String(rawEdition).trim()!==""&&rawNumber!==null&&rawNumber!==undefined&&String(rawNumber).trim()!=="";
+    const edition=hasParts?Number(rawEdition):NaN,number=hasParts?Number(rawNumber):NaN;
+    if(Number.isSafeInteger(edition)&&Number.isSafeInteger(number)&&edition>=0&&number>=0)return {valid:true,edition,number,raw:code};
+    return {valid:false,edition:Infinity,number:Infinity,raw:code};
+  };
+  const x=parse(a),y=parse(b);
+  if(x.valid!==y.valid)return x.valid?-1:1;
+  return x.edition-y.edition||x.number-y.number||x.raw.localeCompare(y.raw,"pt-BR",{numeric:true});
+}
+function orderedEditorCards(){
+  return editorCards.map((card,index)=>({card,index})).sort((a,b)=>compareCollectorNumbers(a.card,b.card)||a.index-b.index);
+}
 function renderCardEditor() {
   const root=document.getElementById("cardEditorRows");root.replaceChildren();
   if(!editorCards.length){root.append(el("p",{class:"note",text:"Nenhuma carta cadastrada ainda."}));return;}
-  editorCards.forEach((card,index)=>{
+  orderedEditorCards().forEach(({card,index})=>{
     const row=el("div",{class:"card-row"});
     const image=cardImage(card);
     if(image){const img=el("img",{src:image,alt:"Arte de "+(card.name||"carta")});row.append(img);}
@@ -512,7 +531,7 @@ for(const [t,id] of [["full-art","FullArt"],["alternate-art","AlternateArt"],["s
 document.getElementById("sparkId").addEventListener("input",e=>{editorSparkha.id=e.target.value.trim();saveDraft();});
 document.getElementById("sparkName").addEventListener("input",e=>{editorSparkha.name=e.target.value.trim();saveDraft();});
 document.getElementById("exportCatalogBtn").addEventListener("click",()=>{
-  try{if(!editorCards.length)throw new Error("Cadastre ou importe ao menos uma carta.");if(editorCards.some(c=>!c.id||!c.name||!c.collector_number))throw new Error("Todas as cartas precisam de ID, nome e número de colecionador.");const ids=editorCards.map(c=>c.id);if(new Set(ids).size!==ids.length)throw new Error("Há IDs duplicados.");downloadJson({schema_version:1,status:"rascunho_de_catalogo",cards:editorCards},"catalogo-cartas.json");setEditorStatus("Catálogo exportado. Revise antes de substituir ou enviar ao repositório oficial.");}catch(e){setEditorStatus(e.message,true);}
+  try{if(!editorCards.length)throw new Error("Cadastre ou importe ao menos uma carta.");if(editorCards.some(c=>!c.id||!c.name||!c.collector_number))throw new Error("Todas as cartas precisam de ID, nome e número de colecionador.");const ids=editorCards.map(c=>c.id);if(new Set(ids).size!==ids.length)throw new Error("Há IDs duplicados.");downloadJson({schema_version:1,status:"rascunho_de_catalogo",cards:orderedEditorCards().map(item=>item.card)},"catalogo-cartas.json");setEditorStatus("Catálogo exportado. Revise antes de substituir ou enviar ao repositório oficial.");}catch(e){setEditorStatus(e.message,true);}
 });
 document.getElementById("exportConfigBtn").addEventListener("click",()=>{
   try{editorSlots.forEach((s,i)=>{if(!Object.values(s.rarityWeights).some(v=>v>0)||!Object.values(s.treatmentWeights).some(v=>v>0))throw new Error("Configure pesos positivos de raridade e tratamento no slot "+(i+1)+".");});downloadJson({status:"PROPOSTA / configurar e aprovar odds",slots:editorSlots},"configuracao-booster-7-slots.json");}catch(e){setEditorStatus(e.message,true);}
@@ -522,7 +541,7 @@ document.getElementById("useEditorDataBtn").addEventListener("click",()=>{
   try{
     validateEditor();
     document.dispatchEvent(new CustomEvent("booster-editor-data",{detail:{
-      cards:editorCards.map(c=>({...c,id:c.id.trim(),name:c.name.trim(),booster:{...c.booster,treatments:[...c.booster.treatments]}})),
+      cards:orderedEditorCards().map(({card:c})=>({...c,id:c.id.trim(),name:c.name.trim(),booster:{...c.booster,treatments:[...c.booster.treatments]}})),
       config:{status:"PROPOSTA / distribuição padrão de raridade crescente e tratamentos de protótipo",slots:editorSlots.map(s=>({rarityWeights:{...s.rarityWeights},treatmentWeights:{...s.treatmentWeights}}))},
       sparkha:{...editorSparkha}
     }}));
