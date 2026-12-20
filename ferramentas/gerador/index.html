@@ -23,7 +23,9 @@
 
   <section class="panel no-print">
     <h2>1. Editor visual — sem JSON manual</h2>
-    <p class="note">Cadastre cartas, Fagulha e pesos diretamente aqui. Os dados ficam nesta sessão do navegador; exporte os JSONs para guardar uma cópia. Os pesos são definidos por você, sem valores sugeridos.</p>
+    <p class="note">Cadastre ou importe cartas, Fagulha e pesos diretamente aqui. O rascunho é salvo automaticamente neste navegador; exporte os JSONs para manter uma cópia externa. Os pesos são definidos por você, sem valores sugeridos.</p>
+    <div class="grid"><div class="field"><label for="importCatalogEditor">Importar catálogo JSON para editar</label><input id="importCatalogEditor" type="file" accept=".json,application/json"></div><div class="field"><label for="importConfigEditor">Importar configuração JSON para editar</label><input id="importConfigEditor" type="file" accept=".json,application/json"></div><div class="field"><label for="importSparkEditor">Importar Fagulha JSON para editar</label><input id="importSparkEditor" type="file" accept=".json,application/json"></div></div>
+    <div id="editorStatus" class="status">Editor inicializando…</div>
     <h3>Catálogo de cartas</h3>
     <div id="cardEditorRows"></div>
     <div class="actions"><button id="addCardBtn" class="secondary" type="button">Adicionar carta</button><button id="exportCatalogBtn" class="secondary" type="button">Exportar catálogo JSON</button></div>
@@ -53,7 +55,7 @@
   </section>
 
   <section class="panel no-print">
-    <h2>2. Configuração de exemplo</h2>
+    <h2>3. Modelos JSON vazios</h2>
     <p class="note">Os arquivos de configuração são separados do catálogo oficial. Não há odds preenchidas aqui porque as probabilidades ainda precisam ser definidas e aprovadas.</p>
     <div class="actions"><button id="downloadTemplate" class="secondary">Baixar modelo de configuração</button><button id="downloadSpark" class="secondary">Baixar modelo de Fagulha</button></div>
   </section>
