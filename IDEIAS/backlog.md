@@ -19,7 +19,3 @@ Use este espaço para possibilidades ainda não aprovadas.
 5. Qual direção temática parece mais interessante?
 
 Nenhuma ideia foi promovida a decisão oficial na criação desta estrutura.
-
-## Proposta documentada
-
-- [Registro de riscos e prioridades](registro_riscos_prioridades.md) — PROPOSTA de prioridade e mitigação; não aprova ordem ou solução final.
