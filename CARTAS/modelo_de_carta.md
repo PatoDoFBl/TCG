@@ -22,6 +22,7 @@
 - **Efeito:**
 - **Texto de ambientação:**
 - **Descrição visual:**
+- **Prompts de arte (opcionais):** `art_prompts.main`, `art_prompts.alternate` e `art_prompts.secret`; rascunhos editáveis para orientar a criação da arte, sem status de aprovação.
 - **Imagem final aprovada:**
 - **Status:** PROPOSTA / EM TESTE / APROVADO / DESCARTADO
 - **Versão e notas de teste:**
@@ -34,7 +35,7 @@
 - Não inverter os componentes: o primeiro número sempre identifica a edição; o segundo sempre identifica a carta dentro dela.
 - Consultar e usar fielmente `CARTAS/padrao_raridades.svg` em toda carta. Não redesenhar nem modificar o arquivo.
 - O símbolo oficial de raridade deve aparecer na própria face da carta; texto isolado não basta.
-- Raridade e tratamento artístico são independentes. Uma carta Comum pode ser Full Art, Arte Alternativa ou Arte Secreta.
+- O tratamento artístico máximo é limitado pela raridade: Comum/Incomum até Foil; Rara até Full Art; Épica até Arte Alternativa (Alt Art); Lendária até Arte Secreta. Esses limites são imutáveis e só podem ser alterados por ordem direta e explícita do proprietário.
 - Variantes cosméticas mantêm as mesmas características competitivas da carta regular, conforme diretriz aprovada pelo proprietário.
 - Só adicionar a imagem ao banco de dados como definitiva após aprovação explícita do proprietário.
 - Consultar [protocolo_de_cartas.md](protocolo_de_cartas.md) para todas as demais regras obrigatórias.

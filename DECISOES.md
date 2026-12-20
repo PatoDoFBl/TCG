@@ -34,6 +34,15 @@ Somente decisões explicitamente aprovadas pelo proprietário entram aqui.
 - **Impactos/documentos afetados:** CARTAS/cartas.json. A carta está aprovada em nome, conceito, elemento, raridade, atributos e texto de jogo. A arte final e o tratamento visual ainda não foram definidos; por isso, permanece desabilitada para boosters até configuração posterior.
 - **Revisão futura:** Ajustes de balanceamento ou de acabamento visual exigem nova decisão explícita.
 
+### VIS-001 — Limites imutáveis de tratamento artístico por raridade
+- **Status:** APROVADO — REGRA IMUTÁVEL
+- **Data:** 20/12/2026
+- **Decisão:** O teto de tratamento visual permitido é determinado pela raridade da carta: **Comum e Incomum até Foil; Rara até Full Art; Épica até Arte Alternativa (Alt Art); Lendária até Arte Secreta**. Tratamentos inferiores continuam permitidos, respeitando a hierarquia cumulativa.
+- **Imutabilidade:** Esta regra deve ser aplicada a todas as cartas atuais e futuras, no gerador, validadores, boosters e produção visual. Nenhuma ferramenta ou agente pode criar exceções ou alterar esses limites por iniciativa própria. A alteração só é permitida mediante ordem direta e explícita do proprietário.
+- **Motivo:** Preservar a progressão de tratamentos visuais e a identidade de raridade da coleção.
+- **Impactos/documentos afetados:** CARTAS/protocolo_de_cartas.md, CARTAS/modelo_de_carta.md, ferramentas/gerador e validações de catálogo.
+- **Revisão futura:** Somente mediante ordem direta e explícita do proprietário.
+
 ## Modelo
 ### [ID] Título
 - **Status:** APROVADO

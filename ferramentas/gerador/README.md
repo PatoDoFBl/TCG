@@ -4,7 +4,7 @@
 
 ## Editor visual
 
-A aba **Cadastro de cartas** oferece uma ficha completa para cadastrar e editar cada carta: ID, nome, código/número de colecionador, edição, coleção, tipo, elemento, raridade, vida, ataque base, descrição, habilidades em JSON e imagem (URL/caminho ou arquivo local). A arte-base e as artes opcionais Full Art, Arte Alternativa e Arte Secreta podem ser cadastradas separadamente na mesma ficha. Arquivos locais são incorporados ao JSON como data URLs e, ao salvar no GitHub, enviados para `CARTAS/ARTES/` com referências individuais em `visual_variants`. O campo **Tratamento máximo da carta** define o nível mais alto permitido: a carta pode receber o nível escolhido ou qualquer nível inferior, nunca um superior. A hierarquia cumulativa é Sem tratamento → Foil → Full Art → Arte Alternativa → Arte Secreta. Reverse Holo permanece como opção experimental separada. A elegibilidade para booster continua sendo uma escolha independente. A aba **Configuração dos boosters** reúne importação/exportação de JSON, registro separado da Fagulha e pesos dos sete slots.
+A aba **Cadastro de cartas** oferece uma ficha completa para cadastrar e editar cada carta: ID, nome, código/número de colecionador, edição, coleção, tipo, elemento, raridade, vida, ataque base, descrição, descrição visual, frase de ambientação, habilidades em JSON e imagem (URL/caminho ou arquivo local). A arte-base e as artes opcionais Full Art, Arte Alternativa e Arte Secreta podem ser cadastradas separadamente na mesma ficha. Arquivos locais são incorporados ao JSON como data URLs e, ao salvar no GitHub, enviados para `CARTAS/ARTES/` com referências individuais em `visual_variants`. O campo **Tratamento máximo da carta** define o nível mais alto permitido: a carta pode receber o nível escolhido ou qualquer nível inferior, nunca um superior. A hierarquia cumulativa é Sem tratamento → Foil → Full Art → Arte Alternativa → Arte Secreta. Reverse Holo permanece como opção experimental separada. A elegibilidade para booster continua sendo uma escolha independente. A aba **Configuração dos boosters** reúne importação/exportação de JSON, registro separado da Fagulha e pesos dos sete slots.
 
 - Os pesos são relativos: não precisam somar 100; zero desativa uma opção.
 - Raridade e tratamento são sorteados separadamente.
@@ -15,11 +15,19 @@ A aba **Cadastro de cartas** oferece uma ficha completa para cadastrar e editar 
 - O editor salva automaticamente um rascunho no armazenamento local do navegador e tenta recuperá-lo na próxima visita. Esse rascunho não é sincronizado entre dispositivos ou navegadores; exporte os JSONs para manter cópia externa.
 - É possível importar os três JSONs diretamente no editor, ajustar os dados visualmente e exportá-los novamente.
 
+## Assistente de prompts de arte
+
+- O painel fica na ficha de cada carta e oferece um prompt para a arte principal, sempre disponível, além de prompts para Alt Art e Arte Secreta quando permitidos pela raridade.
+- Os prompts são montados com nome e número da carta, tipo, elemento, descrição visual, frase de ambientação, nome/descrição do ataque base e poderes adicionais.
+- Edite os textos livremente, use **Atualizar prompts com os dados da carta** para reconstruí-los a partir dos campos atuais e copie cada prompt para o gerador de imagens de sua preferência.
+- Os textos são salvos em `art_prompts.main`, `art_prompts.alternate` e `art_prompts.secret`, junto com a carta. Eles são rascunhos de produção: não geram imagens, não aprovam artes e não alteram regras ou dados de jogo.
+- A disponibilidade segue obrigatoriamente a regra imutável **VIS-001**: Comum/Incomum até Foil; Rara até Full Art; Épica até Alt Art; Lendária até Arte Secreta. A interface oculta e desabilita os prompts de tratamentos acima do teto. Só uma ordem direta e explícita do proprietário pode alterar esses limites.
+
 ## Regras de integridade dos dados
 
 - Cada carta precisa de ID e nome únicos.
 - Para entrar em boosters, marque a carta como elegível e informe coleção e tratamento máximo. Cartas importadas sem metadados de tratamento permanecem desabilitadas até revisão manual.
-- O catálogo exportado preserva campos adicionais como `visual_variants`, `design_status` e `gameplay_status`; o editor não aprova automaticamente conteúdo de jogo.
+- O catálogo exportado preserva campos adicionais como `visual_variants`, `art_prompts`, `visual_description`, `flavor_text`, `design_status` e `gameplay_status`; o editor não aprova automaticamente conteúdo de jogo.
 - O cadastro mantém um rascunho local, mas também oferece conexão direta com a API do GitHub: carregue `CARTAS/cartas.json`, edite as cartas e use **Salvar catálogo no GitHub** para gravar o catálogo no branch selecionado.
 - A integração envia a arte-base e cada arte especial local para `CARTAS/ARTES/` e grava referências no catálogo. A prévia do booster e a folha de impressão selecionam a arte correspondente ao tratamento sorteado, recorrendo à arte-base quando não houver uma variante cadastrada. Imagens já hospedadas por URL ou caminho são preservadas.
 - Para gravar no GitHub, crie um token fine-grained com acesso restrito ao repositório `PatoDoFBl/TCG` e permissão **Contents: Read and write**. O painel do site mostra o passo a passo completo. O token é usado pelo navegador para chamar a API do GitHub; não o compartilhe e evite usar a ferramenta em computadores públicos.
@@ -81,6 +89,7 @@ Depois abra `http://localhost:8000/ferramentas/gerador/`.
 ## Limites conhecidos
 
 - O editor não cria cartas oficiais nem define odds.
+- A elegibilidade de tratamentos e prompts especiais segue a regra imutável **VIS-001**, registrada em `DECISOES.md` e detalhada em `CARTAS/protocolo_de_cartas.md`: Comum/Incomum até Foil; Rara até Full Art; Épica até Alt Art; Lendária até Arte Secreta. A interface oculta e bloqueia opções acima do teto; nenhuma ferramenta ou agente pode criar exceções. Só uma ordem direta e explícita do proprietário pode alterar a regra.
 - O rascunho do editor fica somente no armazenamento local deste navegador; exporte os JSONs para backup.
 - A folha é um protótipo de imposição. Margens físicas, sangria, marcas de corte, perfil de cor e alinhamento duplex ainda exigem validação.
 - O verso selecionado é repetido nas oito posições. Faça prova em papel comum antes de imprimir cartas finais.

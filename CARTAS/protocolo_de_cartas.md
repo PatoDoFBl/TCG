@@ -11,11 +11,15 @@
 - A raridade deve estar efetivamente visível na face da carta por meio do símbolo oficial. Escrever apenas o nome da raridade não cumpre o requisito.
 - Não afirme que consultou ou usou o arquivo sem tê-lo aberto na tarefa corrente.
 
-## 2. Raridade e tratamento artístico são independentes
-- Raridade é uma classificação própria; tratamento artístico é outra dimensão.
-- Uma carta de qualquer raridade pode receber Full Art, Arte Alternativa ou Arte Secreta, conforme decisões do proprietário.
-- Full Art não é raridade por si só.
-- Arte Alternativa e Arte Secreta são variantes/tratamentos, não níveis automáticos acima de Lendária.
+## 2. Limites de tratamento artístico por raridade — regra imutável
+- Raridade e tratamento artístico são dimensões distintas, mas a raridade determina o teto máximo de tratamento visual permitido para cada carta.
+- **Comum e Incomum:** até Foil.
+- **Rara:** até Full Art.
+- **Épica:** até Arte Alternativa (Alt Art).
+- **Lendária:** até Arte Secreta.
+- A hierarquia cumulativa é: Sem tratamento → Foil → Full Art → Arte Alternativa → Arte Secreta. Uma carta pode receber o tratamento correspondente ao seu teto ou qualquer nível inferior, nunca um superior.
+- Esses limites são **imutáveis** e devem ser aplicados em todas as cartas atuais e futuras, no gerador, nos validadores, na configuração de boosters e na produção de artes. Só podem ser alterados mediante ordem direta e explícita do proprietário.
+- Full Art, Alt Art e Arte Secreta são tratamentos visuais, não raridades adicionais.
 - Uma variante cosmética mantém atributos, habilidades, custos, efeitos e legalidade competitiva idênticos à versão regular, salvo decisão explícita em contrário do proprietário.
 - Não deduza raridade a partir do tratamento artístico.
 
@@ -29,6 +33,7 @@
 - Preserve o código de edição/numeração exatamente como aprovado.
 - Mantenha separados: código, número da edição, número da carta, nome, coleção, edição, raridade, tratamento artístico/variante, elemento/tipo, atributos, habilidades e status de aprovação.
 - Não registre arte provisória como imagem final. Só adicione a imagem definitiva ao banco de dados depois da aprovação explícita do proprietário.
+- O campo opcional `art_prompts` pode guardar prompts editáveis para arte principal, alternativa e secreta. Prompts são instruções de produção, não imagens, não definem elegibilidade por si só e nunca representam aprovação da arte.
 - Não invente caminho de arquivo, status de upload, commit ou link. Verifique que o arquivo existe no repositório antes de marcar como armazenado.
 - Não invente créditos de ilustrador, artista, estúdio ou autoria. Só inclua créditos fornecidos ou aprovados pelo proprietário.
 
