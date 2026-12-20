@@ -45,21 +45,16 @@ Cada slot recebe pesos para raridade e, opcionalmente, pesos independentes para 
 const config = {
   slots: Array.from({ length: 9 }, () => ({
     rarityWeights: {
-      Comum: 70,
-      Incomum: 20,
-      Rara: 8,
-      Épica: 1.8,
-      Lendária: 0.2
+      // Preencher com as raridades e pesos aprovados para este slot.
     },
     treatmentWeights: {
-      none: 99,
-      foil: 1
+      // Opcional; se omitido, somente "none" é usado.
     }
   }))
 };
 ```
 
-**A tabela acima é apenas um exemplo de formato de configuração e não representa probabilidades propostas ou aprovadas para o TCG.** Não use esses valores em boosters reais sem decisão do proprietário. Pesos são relativos e podem ser números inteiros ou decimais; o sistema normaliza pela soma.
+**Não há probabilidades definidas nesta etapa.** Cada slot precisa receber pesos de raridade antes de gerar boosters. Pesos serão relativos e poderão ser números inteiros ou decimais; o sistema normaliza pela soma. Não use percentuais de documentos antigos sem uma aprovação específica.
 
 Se `treatmentWeights` for omitido, o gerador usa apenas `none`. Para sortear tratamentos especiais, configure os pesos explicitamente e cadastre a elegibilidade da carta.
 
