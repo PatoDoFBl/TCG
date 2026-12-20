@@ -25,6 +25,15 @@ Somente decisões explicitamente aprovadas pelo proprietário entram aqui.
 - **Impactos/documentos afetados:** Todas as cartas do tipo Criatura em `CARTAS/cartas.json`, modelo e protocolo de cartas, Bíblia do Jogo, regras de combate e gerador/editor de cartas. Cartas de Tática e Item não são afetadas.
 - **Revisão futura:** O dano, nome, texto e efeitos de cada ataque base são definidos individualmente e podem ser rebalanceados; a exigência de exatamente um ataque base gratuito permanece até nova decisão do criador.
 
+### CARD-014 — Cervo das Raízes (01/014)
+- **Status:** APROVADO
+- **Data:** 20/12/2026
+- **Decisão:** Aprovar a carta **Cervo das Raízes**, código **01/014**, como Criatura do elemento Terra, raridade Comum, com 11 de vida e ataque 2. Seu ataque base gratuito é **Investida Enraizada**, causa 2 de dano e não consome Fagulhas. A carta não possui poder adicional.
+- **Conceito:** Criatura cervídea de floresta ancestral, com galhadas formadas por raízes vivas, musgo e pequenos cristais terrosos; frase de ambientação: “Onde seus cascos tocam a terra, a floresta desperta.”
+- **Motivo:** Preencher a posição 014 da primeira edição com uma criatura alinhada à fantasia arcana natural do projeto.
+- **Impactos/documentos afetados:** CARTAS/cartas.json. A carta está aprovada em nome, conceito, elemento, raridade, atributos e texto de jogo. A arte final e o tratamento visual ainda não foram definidos; por isso, permanece desabilitada para boosters até configuração posterior.
+- **Revisão futura:** Ajustes de balanceamento ou de acabamento visual exigem nova decisão explícita.
+
 ## Modelo
 ### [ID] Título
 - **Status:** APROVADO
