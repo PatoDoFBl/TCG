@@ -8,6 +8,7 @@ const errors = [];
 const ids = new Set();
 const collectorNumbers = new Set();
 const allowedRarities = new Set(["Comum", "Incomum", "Rara", "Épica", "Lendária"]);
+let previousCollectorValue = null;
 
 function requireText(card, field) {
   if (typeof card[field] !== "string" || card[field].trim() === "") {
@@ -43,6 +44,11 @@ if (!Array.isArray(data.cards)) {
       if (!match) {
         errors.push(`${card.collector_number}: formato inválido; esperado EE/CCC`);
       } else {
+        const collectorValue = Number(match[1]) * 1000 + Number(match[2]);
+        if (previousCollectorValue !== null && collectorValue < previousCollectorValue) {
+          errors.push(`${card.collector_number}: catálogo fora de ordem numérica; organize cards por collector_number crescente`);
+        }
+        previousCollectorValue = collectorValue;
         if (card.edition_number !== match[1]) {
           errors.push(`${card.collector_number}: edition_number deve ser ${match[1]}`);
         }
