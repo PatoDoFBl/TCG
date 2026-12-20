@@ -99,6 +99,21 @@
             "type": "string",
             "const": "CARTAS/padrao_raridades.svg"
           },
+          "visual_description": {
+            "type": "string"
+          },
+          "flavor_text": {
+            "type": "string"
+          },
+          "art_prompts": {
+            "type": "object",
+            "properties": {
+              "main": { "type": "string" },
+              "alternate": { "type": "string" },
+              "secret": { "type": "string" }
+            },
+            "additionalProperties": true
+          },
           "stats": {
             "type": "object"
           },
