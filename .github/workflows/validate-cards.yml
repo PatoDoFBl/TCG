@@ -1,0 +1,30 @@
+name: Validate card data
+
+on:
+  pull_request:
+    paths:
+      - "CARTAS/cartas.json"
+      - "CARTAS/padrao_raridades.svg"
+      - "scripts/validate-cards.js"
+  push:
+    branches:
+      - main
+    paths:
+      - "CARTAS/cartas.json"
+      - "CARTAS/padrao_raridades.svg"
+      - "scripts/validate-cards.js"
+
+jobs:
+  validate-cards:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Validate card data
+        run: node scripts/validate-cards.js
