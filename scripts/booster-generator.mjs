@@ -7,8 +7,6 @@ export const COLLECTIBLE_SLOTS = 9;
 export const GUARANTEED_SPARKHA_SLOT = 1;
 export const BOOSTER_SIZE = COLLECTIBLE_SLOTS + GUARANTEED_SPARKHA_SLOT;
 
-const TREATMENT_ORDER = ["none", "foil", "full_art", "alternative_art", "secret_art"];
-
 function assert(condition, message) {
   if (!condition) throw new Error(message);
 }
@@ -30,7 +28,7 @@ function validateWeights(weights, label) {
 function weightedChoice(weights, random, label) {
   const entries = validateWeights(weights, label);
   const total = entries.reduce((sum, [, weight]) => sum + weight, 0);
-  const point = random() * total;
+  const point = validateRandom(random) * total;
   let cursor = 0;
   for (const [key, weight] of entries) {
     cursor += weight;
@@ -190,6 +188,3 @@ export function simulateBoosters(options, amount, { random = Math.random } = {})
   };
 }
 
-export const boosterGeneratorInternals = Object.freeze({
-  treatmentOrder: [...TREATMENT_ORDER]
-});
