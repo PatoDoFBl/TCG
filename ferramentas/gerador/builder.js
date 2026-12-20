@@ -250,7 +250,7 @@ function updateTreatmentControls(){
   for(const [t,id] of [["full-art","FullArt"],["alternate-art","AlternateArt"],["secret-art","SecretArt"]]){
     const unavailable=!canUseTreatment(rarity,t);
     for(const suffix of ["File","Url"]){const input=document.getElementById("card"+id+suffix);input.disabled=unavailable;if(unavailable)input.title="Indisponível para a raridade "+rarity+" (máximo: "+treatmentLabels[ceiling]+").";else input.removeAttribute("title");}
-    const preview=document.getElementById("card"+id+"Preview");if(unavailable){delete pendingVariantImages[t];setField("card"+id+"Url","");document.getElementById("card"+id+"File").value="";preview.removeAttribute("src");preview.classList.add("hidden");}
+    const preview=document.getElementById("card"+id+"Preview");const urlField=document.getElementById("card"+id+"Url");const fileField=document.getElementById("card"+id+"File");urlField.closest("label").classList.toggle("hidden",unavailable);fileField.closest("label").classList.toggle("hidden",unavailable);preview.parentElement.classList.toggle("hidden",unavailable);if(unavailable){delete pendingVariantImages[t];setField("card"+id+"Url","");fileField.value="";preview.removeAttribute("src");preview.classList.add("hidden");}
   }
   const note=document.querySelector("#cardTreatmentMaximum")?.parentElement?.querySelector(".note");if(note)note.textContent="Limite da raridade "+rarity+": "+treatmentLabels[ceiling]+". Você pode escolher qualquer nível inferior, nunca superior.";
 }
