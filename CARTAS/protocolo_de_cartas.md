@@ -29,6 +29,7 @@
 - Preserve o código de edição/numeração exatamente como aprovado.
 - Mantenha separados: código, número da edição, número da carta, nome, coleção, edição, raridade, tratamento artístico/variante, elemento/tipo, atributos, habilidades e status de aprovação.
 - Não registre arte provisória como imagem final. Só adicione a imagem definitiva ao banco de dados depois da aprovação explícita do proprietário.
+- O campo opcional `art_prompts` pode guardar prompts editáveis para arte principal, alternativa e secreta. Prompts são instruções de produção, não imagens, não definem elegibilidade por si só e nunca representam aprovação da arte.
 - Não invente caminho de arquivo, status de upload, commit ou link. Verifique que o arquivo existe no repositório antes de marcar como armazenado.
 - Não invente créditos de ilustrador, artista, estúdio ou autoria. Só inclua créditos fornecidos ou aprovados pelo proprietário.
 
