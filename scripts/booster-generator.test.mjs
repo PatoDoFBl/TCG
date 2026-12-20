@@ -129,7 +129,7 @@ test("tratamento mínimo Full Art permite Full Art, Arte Alternativa e Arte Secr
     id: `PREMIUM-${index + 1}`,
     name: `Premium ${index + 1}`,
     rarity: "Rara",
-    booster: { enabled: true, minimum_treatment: "full-art" }
+    booster: { enabled: true, minimum_treatment: "full-art", treatments: ["full-art", "alternate-art", "secret-art"] }
   }));
   const premiumConfig = {
     slots: Array.from({ length: 7 }, () => ({
