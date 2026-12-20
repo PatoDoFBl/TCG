@@ -1,0 +1,30 @@
+name: Validate card schema
+
+on:
+  pull_request:
+    paths:
+      - "CARTAS/cartas.json"
+      - "CARTAS/schema_cartas.json"
+      - "scripts/validate-card-schema.js"
+  push:
+    branches:
+      - main
+    paths:
+      - "CARTAS/cartas.json"
+      - "CARTAS/schema_cartas.json"
+      - "scripts/validate-card-schema.js"
+
+jobs:
+  validate-schema:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Validate key card JSON structure
+        run: node scripts/validate-card-schema.js
