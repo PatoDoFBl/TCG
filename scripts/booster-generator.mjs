@@ -153,7 +153,28 @@ export function generateBooster({ cards, config, sparkha, collection, random = M
 }
 
 /**
- * Simula vários boosters e retorna contagens agregadas.
+ * Gera vários boosters completos em uma única chamada.
+ * Cada booster é independente: não há duplicatas dentro de um booster,
+ * mas a mesma carta pode aparecer em boosters diferentes do mesmo lote.
+ */
+export function generateBoosters(options, amount, { random = Math.random } = {}) {
+  assert(Number.isInteger(amount) && amount > 0,
+    "amount precisa ser um inteiro positivo.");
+  const boosters = [];
+  for (let index = 0; index < amount; index += 1) {
+    boosters.push(generateBooster({ ...options, random }));
+  }
+  return {
+    boostersGenerated: amount,
+    totalCards: amount * BOOSTER_SIZE,
+    totalCollectibleCards: amount * COLLECTIBLE_SLOTS,
+    totalGuaranteedSparkhas: amount * GUARANTEED_SPARKHA_SLOT,
+    boosters
+  };
+}
+
+/**
+
  * Cada booster é sorteado independentemente, sem duplicatas internas.
  */
 export function simulateBoosters(options, amount, { random = Math.random } = {}) {
