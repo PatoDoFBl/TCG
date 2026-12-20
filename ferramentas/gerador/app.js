@@ -26,7 +26,7 @@ function keyify(value) {
 }
 function imageFor(card, treatment = "none") {
   const variant = card.visual_variants?.find(item => item.treatment === treatment);
-  const source = (variant?.image_url || variant?.asset) || state.images.get(keyify(card.id)) || state.images.get(keyify(card.collector_number)) || state.images.get(keyify(card.name)) || card.image_url || card.asset || null;
+  const source = variant?.image_url || variant?.asset || state.images.get(keyify(card.id)) || state.images.get(keyify(card.collector_number)) || state.images.get(keyify(card.name)) || card.image_url || card.asset || null;
   if (typeof source === "string" && source.startsWith("CARTAS/")) return new URL("../../" + source, import.meta.url).href;
   return source;
 }
@@ -154,7 +154,7 @@ function preparePrint() {
     const pulls = [...booster.pulls, { name: booster.guaranteed.card.name, cardId: null, isSparkha: true }];
     pulls.forEach((pull, i) => {
       const cell = document.createElement("div"); cell.className = "print-card";
-      let src = pull.isSparkha ? state.sparkImage : imageFor(state.cards.find(card => card.id === pull.cardId) || {});
+      let src = pull.isSparkha ? state.sparkImage : imageFor(state.cards.find(card => card.id === pull.cardId) || {}, pull.treatment);
       if (src) { const img = document.createElement("img"); img.src = src; img.alt = pull.name; cell.append(img); }
       else { const placeholder = document.createElement("div"); placeholder.className = "placeholder"; placeholder.textContent = pull.name + (pull.isSparkha ? " · Fagulha" : ""); cell.append(placeholder); }
       const label = document.createElement("span"); label.className = "print-label"; label.textContent = `Booster ${index + 1} · ${i + 1}/8`; cell.append(label);
