@@ -14,3 +14,8 @@ Avaliar originalidade, coerência, variedade visual, potencial de personagens, e
 ## Proposta separada
 
 - [Identidade temática mínima](identidade_tematica_proposta.md) — PROPOSTA visual e narrativa; não aprova mundo, personagens, eventos ou tom final.
+
+
+## Documentação complementar
+
+- [Créditos e procedência de arte](creditos_procedencia_proposta.md) — proposta de registro de autoria e origem; não é política definitiva.
