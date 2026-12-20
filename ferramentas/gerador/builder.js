@@ -57,7 +57,7 @@ function normalizeCard(card) {
   const oldTreatments=Array.isArray(card.booster?.treatments)?[...card.booster.treatments]:[];
   const inferredMinimum=card.booster?.minimum_treatment??card.booster?.maximum_treatment??treatmentLevels.find(level=>oldTreatments.includes(level))??"";
   const reverseHolo=oldTreatments.includes("reverse-holo");
-  c.booster={enabled:card.booster?.enabled===true,collection:card.booster?.collection??card.collection??"",minimum_treatment:inferredMinimum,treatments:treatmentsFromMinimum(inferredMinimum,reverseHolo)};
+  c.booster={enabled:card.booster?.enabled===true,collection:card.booster?.collection??card.collection??"",minimum_treatment:inferredMinimum,treatments:card.booster?.minimum_treatment?treatmentsFromMinimum(inferredMinimum,reverseHolo):[...oldTreatments]};
   return c;
 }
 function readField(id){return document.getElementById(id).value.trim();}
