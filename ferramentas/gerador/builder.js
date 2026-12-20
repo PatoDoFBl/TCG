@@ -256,7 +256,7 @@ function updateTreatmentControls(){
 }
 function clearCardForm() {
   editingIndex=null; pendingImageData=""; Object.keys(pendingVariantImages).forEach(key=>delete pendingVariantImages[key]);
-  ["cardId","cardName","cardNumber","cardEditionNumber","cardSequenceNumber","cardCollection","cardEdition","cardLife","cardAttack","cardDescription","cardAbilities","cardImageUrl","cardBoosterCollection","cardFullArtUrl","cardAlternateArtUrl","cardSecretArtUrl"].forEach(id=>setField(id,""));
+  ["cardId","cardName","cardNumber","cardEditionNumber","cardSequenceNumber","cardCollection","cardEdition","cardLife","cardAttack","cardBaseAttackName","cardBaseAttackDamage","cardBaseAttackDescription","cardDescription","cardAbilities","cardImageUrl","cardBoosterCollection","cardFullArtUrl","cardAlternateArtUrl","cardSecretArtUrl"].forEach(id=>setField(id,""));
   ["cardType","cardElement"].forEach(id=>setField(id,""));
   setField("cardRarity","Comum");
   setField("cardTreatmentMaximum","foil");document.getElementById("cardReverseHolo").checked=false;
@@ -273,7 +273,7 @@ function fillCardForm(card,index) {
   setField("cardEditionNumber",card.edition_number);setField("cardSequenceNumber",card.card_number);
   setField("cardCollection",card.collection);setField("cardEdition",card.edition);
   setField("cardType",card.type);setField("cardElement",card.element);setField("cardRarity",card.rarity||"Comum");
-  setField("cardLife",card.stats?.life);setField("cardAttack",card.stats?.attack);
+  setField("cardLife",card.stats?.life);setField("cardAttack",card.stats?.attack);setField("cardBaseAttackName",card.base_attack?.name||"");setField("cardBaseAttackDamage",card.base_attack?.damage??card.stats?.attack??"");setField("cardBaseAttackDescription",card.base_attack?.description||"");
   setField("cardDescription",card.description||card.notes||"");
   setField("cardAbilities",JSON.stringify(card.abilities||[],null,2));
   setField("cardImageUrl",card.image_url||card.asset||"");
