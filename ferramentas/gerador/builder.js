@@ -259,11 +259,12 @@ function cardPromptContext(){
 }
 function buildArtPrompts(){
   const context=cardPromptContext();
-  const style="Original TCG fantasy illustration in the project's natural arcane fantasy direction: magical energy integrated with living nature, ancient materials, organic shapes, rich atmospheric depth, polished professional collectible-card concept art. No machinery, gears, guns, text, lettering, logos, card frame, border or watermark. Vertical portrait composition, clear focal subject, readable silhouette, refined details.";
+  const style="Create a finished, high-quality original fantasy TCG card illustration in the project's natural arcane fantasy direction. The world combines ancient nature and magic: organic forms, living materials, subtle arcane energy, believable anatomy, intentional color design, rich atmospheric depth and professional collectible-card game key art. Portrait 2:3 composition. The subject must be the unmistakable focal point, with a clear readable silhouette and carefully rendered defining features. Compose the scene as a complete illustration that can be cropped slightly without losing the subject. Image only: no card mockup, frame, border, UI, typography, letters, numbers, logo, signature or watermark. Avoid machinery, gears, firearms and unrelated sci-fi technology.";
+  const finish="Render the actual image described below; do not return an explanation, art direction notes, a storyboard or multiple concepts. Produce one cohesive finished illustration.";
   return {
-    main: context+"\n\n"+style+"\nCreate the definitive main illustration. Show the subject and its defining visual traits clearly, with a composition that communicates its identity and role. Keep all important features inside the image area.",
-    alternate: context+"\n\n"+style+"\nCreate an Alt Art interpretation of the same exact card identity. Preserve recognizable anatomy, signature features, materials and defining motifs, but use a distinctly different pose, camera angle, composition, environment and visual rhythm from the main illustration. It must feel like a fresh artist's interpretation, not a recolor or a different character.",
-    secret: context+"\n\n"+style+"\nCreate a Secret Art showcase for this same exact card identity. Preserve every defining feature so the subject remains unmistakably the same, while presenting its most iconic, wondrous and visually spectacular moment. Use an ambitious cinematic composition, exceptional environmental storytelling, intricate magical effects and premium collector-art detail. Do not change the card's identity, powers or lore."
+    main: context+"\\n\\n"+style+"\\n\\n"+finish+"\\nDepict the definitive base artwork for this exact card. Follow the visual concept faithfully and make the character, creature or object immediately recognizable. Establish a strong, purposeful pose and a fitting environment that supports the subject without competing with it. Preserve all defining anatomy, materials, colors and motifs stated in the card concept. This is the canonical visual identity that future variants must remain consistent with.",
+    alternate: context+"\\n\\n"+style+"\\n\\n"+finish+"\\nCreate a genuinely new Alt Art illustration of the same exact card identity. Preserve its recognizable anatomy, signature features, materials, palette cues and defining motifs, but change the pose, camera angle, composition and scene substantially. It must look like a different premium illustration of the same subject, not a recolor, crop, mirror or redesigned character. Do not introduce changes to the card's identity, powers or lore.",
+    secret: context+"\\n\\n"+style+"\\n\\n"+finish+"\\nCreate a premium Secret Art illustration of this same exact card identity. Preserve every defining feature so the subject remains unmistakably the same. Show its most iconic and visually spectacular moment with an ambitious cinematic composition, exceptional environmental storytelling, layered depth, intricate but controlled magical effects and collector-grade detail. Elevate the presentation without changing the subject's identity, powers, anatomy or lore."
   };
 }
 function setArtPromptFields(saved=null){
@@ -342,7 +343,7 @@ function fillCardForm(card,index) {
   setArtPromptFields(card.art_prompts||null);
   document.getElementById("cardId").focus();
 }
-function cardImage(card){const source=card.image_url||card.asset||card.visual_variants?.find(v=>v.asset)?.asset||"";return source.startsWith("CARTAS/")?"../../"+source:source;}
+function cardImage(card){const source=card.image_url||card.asset||"";return source.startsWith("CARTAS/")?"../../"+source:source;}
 function compareCollectorNumbers(a,b){
   const parse=card=>{
     const code=String(card.collector_number||"").trim();
