@@ -25,7 +25,7 @@ function keyify(value) {
   return String(value ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
 }
 function imageFor(card) {
-  return state.images.get(keyify(card.id)) || state.images.get(keyify(card.collector_number)) || state.images.get(keyify(card.name)) || card.image_url || null;
+  return state.images.get(keyify(card.id)) || state.images.get(keyify(card.collector_number)) || state.images.get(keyify(card.name)) || card.image_url || card.asset || card.visual_variants?.find(variant => variant.asset)?.asset || null;
 }
 function validateConfig(config) {
   if (!config || !Array.isArray(config.slots) || config.slots.length !== 7) {
