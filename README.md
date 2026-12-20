@@ -28,7 +28,7 @@ Toda contribuição deve ser marcada como PROPOSTA, EM TESTE, APROVADO ou DESCAR
 - [Versionamento de regras e protótipos](VERSIONAMENTO_PROPOSTA.md) — PROPOSTA de convenção; não aprova formato final ou compatibilidade.
 
 
-## Planejamento do projeto
+## Ferramentas de protótipo\n\n- [Gerador visual de boosters](ferramentas/gerador/README.md) — interface experimental para geração 7+1 e prévia de folhas A4; requer catálogo elegível e configuração de odds fornecida pelo proprietário.\n\n## Planejamento do projeto
 
 - [Versionamento de regras e protótipos](VERSIONAMENTO_PROPOSTA.md) — proposta de convenção de versões.
 - [Roadmap por gates](ROADMAP_PROPOSTA.md) — proposta de fases e critérios; não define prazos ou compromissos.
