@@ -25,7 +25,7 @@ O gerador consome `CARTAS/cartas.json`, mas não altera o arquivo durante a gera
   "booster": {
     "enabled": true,
     "collection": "colecao-01",
-    "maximum_treatment": "foil",
+    "minimum_treatment": "foil",
     "treatments": ["none", "foil"]
   }
 }
@@ -33,7 +33,7 @@ O gerador consome `CARTAS/cartas.json`, mas não altera o arquivo durante a gera
 
 - `enabled`: inclusão/exclusão explícita do booster.
 - `collection`: identificador usado para filtrar uma coleção específica.
-- `maximum_treatment`: acabamento mais alto que a carta pode receber.
+- `minimum_treatment`: acabamento mais alto que a carta pode receber.
 - `treatments`: lista efetiva de acabamentos permitidos, derivada do máximo. Use `none` para a versão sem tratamento.
 - A Fagulha garantida é fornecida separadamente como registro `sparkha`; não precisa entrar no catálogo de cartas colecionáveis.
 
@@ -73,7 +73,7 @@ A interface permite gerar de 1 a 500 boosters e simular 1.000. A resposta conté
 
 ## Estado atual do catálogo
 
-A branch desta proposta contém **15 registros**: **10 cartas elegíveis para boosters**, 2 registros incompletos/provisórios desabilitados e 3 novas cartas marcadas PROPOSTA e desabilitadas. As dez elegíveis têm atualmente tratamento máximo configurado como “Sem tratamento”, apenas como configuração inicial conservadora. Parte das raridades e numerações também permanece provisória.
+A branch desta proposta contém **15 registros**: **10 cartas elegíveis para boosters**, 2 registros incompletos/provisórios desabilitados e 3 novas cartas marcadas PROPOSTA e desabilitadas. As dez elegíveis têm atualmente tratamento mínimo configurado como “Sem tratamento”, apenas como configuração inicial conservadora. Parte das raridades e numerações também permanece provisória.
 
 Isso é suficiente em quantidade para selecionar sete cartas distintas em um booster simples, mas **não garante que todas as combinações de raridade dos pesos de teste sejam possíveis**: há apenas duas cartas marcadas como Rara e nenhuma Épica ou Lendária elegível. Portanto, a configuração de raridade crescente pode falhar em alguns sorteios. Não reduza nem altere os pesos silenciosamente para contornar isso.
 
