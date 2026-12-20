@@ -170,7 +170,7 @@ function preparePrint() {
   $("printArea").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 function templateConfig() {
-  return { status: "PROPOSTA / preencher antes de gerar", slots: Array.from({ length: 7 }, () => ({ rarityWeights: {}, treatmentWeights: {} })) };
+  return { status: "PROPOSTA / preencher antes de gerar", slots: Array.from({ length: 7 }, () => ({ rarityWeights: {} })) };
 }
 function downloadJson(data, filename) {
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
