@@ -14,7 +14,7 @@
 - **Tratamento artístico:** (tradicional / Full Art / outro aprovado)
 - **Variante especial:** (nenhuma / Arte Alternativa / Arte Secreta)
 - **Custo:**
-- **Ataque base (obrigatório para Criatura):** nome, dano e descrição; custo fixo de 0 Fagulhas.
+- **Ataque base (obrigatório para Criatura):** nome próprio, dano e descrição; custo fixo de 0 Fagulhas. Na face da carta, exibir o nome do ataque acima da descrição.
 - **Segundo poder (opcional para Criatura):** passivo, ativo ou reativo; custo conforme indicado na carta.
 - **Ataque/poder adicional:**
 - **Vida/resistência:**

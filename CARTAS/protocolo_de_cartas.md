@@ -40,7 +40,8 @@
 - Não altere decisões aprovadas sem autorização explícita.
 
 ## 5. Estrutura obrigatória de poderes para criaturas
-- Toda carta do tipo `criatura` deve possuir exatamente um campo `base_attack` com nome, dano e descrição.
+- Toda carta do tipo `criatura` deve possuir exatamente um campo `base_attack` com nome próprio, dano e descrição.
+- Na face da carta, exibir o nome do ataque base em destaque imediatamente acima de sua descrição; os campos devem permanecer separados e editáveis no cadastro.
 - `base_attack.cost` deve ser sempre `0` e `base_attack.cost_resource` deve ser `null`; o ataque base nunca consome Fagulhas.
 - O dano de `base_attack` deve coincidir com `stats.attack` para manter compatibilidade com o catálogo e ferramentas existentes.
 - `abilities` pode conter no máximo um poder adicional para criaturas; ele pode ser passivo, ativo ou reativo. Poderes ativos/reativos podem ter custo explicitado.

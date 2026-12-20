@@ -38,6 +38,19 @@ for (const card of cards.cards || []) {
   if (card.rarity_symbol_source !== "CARTAS/padrao_raridades.svg") {
     errors.push(`${card.id || "Carta"}: rarity_symbol_source inválido`);
   }
+
+  if (card.type === "criatura") {
+    const attack = card.base_attack;
+    if (!attack || typeof attack !== "object") errors.push((card.id || "Carta") + ": criatura sem base_attack");
+    else {
+      if (typeof attack.name !== "string" || !attack.name.trim()) errors.push((card.id || "Carta") + ": nome do ataque base ausente");
+      if (typeof attack.description !== "string" || !attack.description.trim()) errors.push((card.id || "Carta") + ": descrição do ataque base ausente");
+      if (!Number.isInteger(attack.damage) || attack.damage < 0) errors.push((card.id || "Carta") + ": dano do ataque base inválido");
+      if (attack.cost !== 0 || attack.cost_resource !== null) errors.push((card.id || "Carta") + ": ataque base deve ser gratuito");
+      if (card.stats?.attack !== attack.damage) errors.push((card.id || "Carta") + ": stats.attack divergente do dano do ataque base");
+    }
+    if (!Array.isArray(card.abilities) || card.abilities.length > 1) errors.push((card.id || "Carta") + ": criatura deve ter no máximo um poder adicional");
+  }
 }
 
 if (errors.length > 0) {
