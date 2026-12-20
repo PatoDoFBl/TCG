@@ -197,3 +197,19 @@ $("artFiles").addEventListener("change", async () => {
     const data = await fileAsDataUrl(file); state.images.set(keyify(file.name.replace(/\.[^.]+$/, "")), data);
   }
 });
+
+document.addEventListener("booster-editor-data", event => {
+  try {
+    state.cards = event.detail.cards;
+    state.config = event.detail.config;
+    state.sparkha = event.detail.sparkha;
+    validateConfig(state.config);
+    $("generateBtn").disabled = false;
+    $("simulateBtn").disabled = false;
+    setStatus(`Editor carregado: ${state.cards.length} cartas cadastradas. Fagulha: ${state.sparkha.name}. Confira a elegibilidade e a disponibilidade de cartas distintas antes de gerar.`, "ok");
+  } catch (error) {
+    $("generateBtn").disabled = true;
+    $("simulateBtn").disabled = true;
+    setStatus(error.message, "error");
+  }
+});
