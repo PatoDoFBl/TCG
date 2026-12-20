@@ -28,6 +28,7 @@
 
 ## Regras
 - O código segue o formato **EE/CCC**: dois dígitos para a edição e três dígitos para a posição sequencial da carta dentro daquela edição.
+- **Ordem obrigatória do catálogo JSON:** o array `cards` em `CARTAS/cartas.json` deve permanecer em ordem crescente numérica pelo `collector_number` (primeiro edição EE, depois número sequencial CCC). Ex.: `01/001`, `01/002`, `01/003` ... `02/001`. Nunca ordenar alfabeticamente pelo nome nem pelo ID. Cartas sem código válido ficam depois das numeradas, preservando entre si a ordem original até receberem numeração válida.
 - Exemplo: **01/003** = carta **003** da edição **01**.
 - Os campos EE e CCC devem ser armazenados separadamente como número da edição e número da carta; o código combinado é a identificação de colecionador.
 - Não inverter os componentes: o primeiro número sempre identifica a edição; o segundo sempre identifica a carta dentro dela.
