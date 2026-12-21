@@ -327,7 +327,7 @@ function clearCardForm() {
   ["cardType","cardElement"].forEach(id=>setField(id,""));
   setField("cardRarity","Comum");
   setField("cardTreatmentMaximum","foil");document.getElementById("cardReverseHolo").checked=false;
-  document.getElementById("cardBoosterEnabled").checked=false;
+  document.getElementById("cardBoosterEnabled").checked=false;document.getElementById("cardPromoNumbered").checked=false;
   document.getElementById("cardImageFile").value="";
   ["FullArt","AlternateArt","SecretArt"].forEach(id=>{document.getElementById("card"+id+"File").value="";const p=document.getElementById("card"+id+"Preview");p.src="";p.classList.add("hidden");});
   document.getElementById("cardImagePreview").src="";
@@ -349,7 +349,7 @@ function fillCardForm(card,index) {
   for(const [t,id] of [["full-art","FullArt"],["alternate-art","AlternateArt"],["secret-art","SecretArt"]]){const v=variants.find(item=>item.treatment===t)||{};setField("card"+id+"Url",v.image_url||v.asset||"");const preview=document.getElementById("card"+id+"Preview");const src=v.image_url||v.asset||"";if(src){preview.src=src.startsWith("CARTAS/")?"../../"+src:src;preview.classList.remove("hidden");}else{preview.src="";preview.classList.add("hidden");}document.getElementById("card"+id+"File").value="";}
   setField("cardTreatmentMaximum",clampMaximumForRarity(card.rarity,card.booster?.maximum_treatment||""));document.getElementById("cardReverseHolo").checked=(card.booster?.treatments||[]).includes("reverse-holo");updateTreatmentControls();
   setField("cardBoosterCollection",card.booster?.collection||card.collection||"");
-  document.getElementById("cardBoosterEnabled").checked=card.booster?.enabled===true;
+  document.getElementById("cardBoosterEnabled").checked=card.booster?.enabled===true;document.getElementById("cardPromoNumbered").checked=card.promo_numbered===true;
   const preview=document.getElementById("cardImagePreview");
   if(cardImage(card)){preview.src=cardImage(card);preview.classList.remove("hidden");}else{preview.src="";preview.classList.add("hidden");}
   document.getElementById("cardImageFile").value="";
@@ -444,7 +444,8 @@ function saveCardFromForm() {
       art_prompts:artPrompts,
       ...(imageUrl?{image_url:imageUrl}:{}),
       ...(visualVariants.length?{visual_variants:visualVariants}:{}),
-      booster:{enabled:document.getElementById("cardBoosterEnabled").checked,collection:readField("cardBoosterCollection"),maximum_treatment:maximumTreatment,treatments}
+      booster:{enabled:document.getElementById("cardBoosterEnabled").checked,collection:readField("cardBoosterCollection"),maximum_treatment:maximumTreatment,treatments},
+       promo_numbered:document.getElementById("cardPromoNumbered").checked
     };
     if(type!=="criatura")delete card.base_attack;
     if(!card.edition_number&&number.includes("/"))card.edition_number=number.split("/")[0];
