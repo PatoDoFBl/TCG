@@ -175,34 +175,44 @@ function dataUrlParts(dataUrl) {
   if(!match)throw new Error("A imagem local de uma carta não está em formato válido.");
   return {mime:match[1],base64:match[2].replace(/\s/g,"")};
 }
-async function uploadOneArtwork(image,card,target,suffix="") {
+function artworkTreatmentSuffix(treatment) {
+  const suffixes = {
+    "full-art": "_full-art",
+    "alternate-art": "_alternate-art",
+    "secret-art": "_secret-art"
+  };
+  const suffix = suffixes[String(treatment || "").trim()];
+  if (!suffix) throw new Error("Tratamento de arte inválido ou sem nome de arquivo padronizado: "+String(treatment||"(vazio)")+". Use full-art, alternate-art ou secret-art.");
+  return suffix;
+}
+async function uploadOneArtwork(image,card,target,treatment="base") {
   if(!String(image||"").startsWith("data:image/"))return null;
   const {mime,base64}=dataUrlParts(image);
   if(base64.length>14_000_000)throw new Error("A imagem de "+card.name+" é muito grande. Reduza para menos de aproximadamente 10 MB.");
   const extension=({ "image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif" })[mime];
   if(!extension)throw new Error("Formato de imagem não suportado para "+card.name+". Use PNG, JPG, WEBP ou GIF.");
   const cardCode=String(card.collector_number||"").trim();
-  if(!cardCode)throw new Error("A carta "+card.name+" precisa ter código de colecionador antes de salvar a arte.");
-  const safeCode=cardCode.toLowerCase().replace(/[^a-z0-9-]+/g,"-").replace(/^-+|-+$/g,"");
-  if(!safeCode)throw new Error("Não foi possível transformar o código da carta "+cardCode+" em um nome de arquivo válido.");
-  // O nome do arquivo e os campos asset/image_url são gravados na própria carta correspondente.
+  if(!/^\\d{2}\\/\\d{3}$/.test(cardCode))throw new Error("A carta "+card.name+" precisa ter código de colecionador válido no formato EE/CCC antes de salvar a arte.");
+  // A barra de EE/CCC vira hífen no nome físico; o código original permanece no catálogo.
+  const safeCode=cardCode.replace("/","-");
+  const suffix=treatment==="base"?"":artworkTreatmentSuffix(treatment);
   const path="CARTAS/ARTES/"+safeCode+suffix+"."+extension;
   const url="https://api.github.com/repos/"+target.repo+"/contents/"+path.split("/").map(encodeURIComponent).join("/");
   let sha;
   try { const existing=await githubApi(url+"?ref="+encodeURIComponent(target.branch),target.token);sha=existing.sha; }
   catch(error){if(!String(error.message).includes("não encontrado"))throw error;}
-  const body={message:"Add/update artwork for "+card.name,content:base64,branch:target.branch};
+  const body={message:"Add/update "+(treatment==="base"?"base artwork":treatment+" artwork")+" for "+card.name,content:base64,branch:target.branch};
   if(sha)body.sha=sha;
   await githubApi(url,target.token,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
   return {asset:path,image_url:"https://raw.githubusercontent.com/"+target.repo+"/"+encodeURIComponent(target.branch)+"/"+path.split("/").map(encodeURIComponent).join("/")};
 }
 async function uploadCardImage(card,target) {
   let saved={...card};
-  const base=await uploadOneArtwork(card.image_url,saved,target);
+  const base=await uploadOneArtwork(card.image_url,saved,target,"base");
   if(base)saved={...saved,...base};
   const variants=[];
   for(const variant of Array.isArray(card.visual_variants)?card.visual_variants:[]){
-    const uploaded=await uploadOneArtwork(variant.image_url,saved,target,"-"+variant.treatment);
+    const uploaded=await uploadOneArtwork(variant.image_url,saved,target,variant.treatment);
     variants.push({...variant,...(uploaded||{})});
   }
   if(variants.length)saved.visual_variants=variants;
