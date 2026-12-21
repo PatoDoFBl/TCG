@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "status": "prototipos_em_desenvolvimento",
-  "notes": "As cartas devem ser referenciadas nas conversas pelo código collector_number, no formato EE/CCC: número da edição com dois dígitos, seguido do número sequencial da carta na edição com três dígitos (ex.: 01/003 = carta 003 da edição 01). edition_number e card_number armazenam separadamente esses componentes. Dados de jogo e nomes ainda são provisórios; nenhuma habilidade ou atributo desta carta foi aprovado para balanceamento. O arquivo de padrão de raridades é a única referência visual autorizada e não deve ser alterado nem reinterpretado. Registros adicionados em branch de proposta em 20/12/2026. Numerações 01/005 em diante são sugestões de catalogação, exceto cartas com aprovação explicitamente registrada. A carta 01/014 Cervo das Raízes foi criada como PROPOSTA para preencher a lacuna; seus dados, elemento, raridade, atributos e texto ainda dependem de aprovação. Cartas novas e incompletas permanecem desabilitadas para boosters. Booster habilitado nas cartas recuperadas com tratamento máximo inicial 'Sem tratamento' apenas como configuração conservadora e editável; não representa decisão final de acabamento.",
+  "notes": "As cartas devem ser referenciadas nas conversas pelo código collector_number, no formato EE/CCC: número da edição com dois dígitos, seguido do número sequencial da carta na edição com três dígitos (ex.: 01/003 = carta 003 da edição 01). edition_number e card_number armazenam separadamente esses componentes. Dados de jogo e nomes ainda são provisórios; nenhuma habilidade ou atributo desta carta foi aprovado para balanceamento. O arquivo de padrão de raridades é a única referência visual autorizada e não deve ser alterado nem reinterpretado. Registros adicionados em branch de proposta em 20/12/2026. Numerações 01/005 em diante são sugestões de catalogação, exceto cartas com aprovação explicitamente registrada. A carta 01/014 Cervo das Raízes foi criada como PROPOSTA para preencher a lacuna; seus dados, elemento, raridade, atributos e texto ainda dependem de aprovação. Cartas novas e incompletas permanecem desabilitadas para boosters. Booster habilitado nas cartas recuperadas com tratamento máximo inicial 'Sem tratamento' apenas como configuração conservadora e editável; não representa decisão final de acabamento. A ficha de A Colecionadora (01/001) foi consolidada em branch de trabalho: seus dados de gameplay estão em teste e a carta continua fora dos boosters por ser promocional.",
   "rarity_system": {
     "visual_standard": "CARTAS/padrao_raridades.svg",
     "usage_rule": "Usar o símbolo exatamente como aparece no arquivo de referência. Não redesenhar, reinterpretar ou modificar. Consultar o arquivo para cada raridade e variante."
@@ -15,36 +15,46 @@
       "name": "A Colecionadora",
       "collection": "1ª Coleção",
       "edition": "1ª Edição",
-      "type": "a definir",
-      "element": null,
+      "type": "criatura",
+      "element": "Arcano",
       "rarity": "Lendária",
       "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
-      "stats": {},
-      "stats_status": "incompleto",
+      "stats": {
+        "life": 8,
+        "attack": 2
+      },
+      "stats_status": "em_teste",
       "abilities": [
         {
-          "name": "Acervo Oculto",
-          "kind": "a definir",
-          "description": "Nome de habilidade recuperado de conversa anterior; efeito e custo ainda não definidos."
-        },
-        {
-          "name": "Lacre de Contenção",
-          "kind": "a definir",
-          "description": "Nome de habilidade recuperado de conversa anterior; efeito e custo ainda não definidos."
+          "name": "Acervo Oculto / Lacre de Contenção",
+          "kind": "misto",
+          "cost": 0,
+          "cost_resource": null,
+          "description": "Acervo Oculto (passiva): você pode baixar cartas de Item com a face voltada para baixo no campo. Enquanto estiverem ocultas, seu nome e efeito permanecem em segredo para o oponente. Quando a condição de ativação de um Item oculto for cumprida, revele-o e resolva seu efeito. Lacre de Contenção (reativa): quando uma criatura oponente declarar um ataque, você pode usar Estilhaço de Lacre contra a criatura atacante. O uso como reação e o uso como ataque no seu turno compartilham o mesmo limite; não são usos separados."
         }
       ],
       "rarity_status": "provisorio",
-      "collector_number_status": "proposta_de_catalogacao",
+      "collector_number_status": "aprovado",
       "art_treatments": [],
       "visual_variants": [],
-      "design_status": "sem_arte_final",
-      "gameplay_status": "incompleto_aguardando_tipo_atributos_e_efeitos",
+      "design_status": "arte_no_canva_arte_final_nao_validada",
+      "gameplay_status": "ficha_em_teste",
       "booster": {
         "enabled": false,
-        "collection": "1ª Coleção",
+        "collection": "Founders Edition",
         "maximum_treatment": "",
         "treatments": []
-      }
+      },
+      "base_attack": {
+        "name": "Estilhaço de Lacre",
+        "damage": 2,
+        "cost": 0,
+        "cost_resource": null,
+        "description": "A Colecionadora libera um fragmento de energia selada contra a criatura adversária, causando 2 de dano. Este ataque também pode ser usado como reação por meio de Lacre de Contenção; os dois usos compartilham o mesmo limite."
+      },
+      "description": "A Colecionadora é uma criatura do elemento Arcano que mantém um acervo de Itens ocultos e pode liberar a energia selada de seu lacre em combate.",
+      "flavor_text": "",
+      "approval_status": "ficha_consolidada_em_teste"
     },
     {
       "id": "SERPENTE-LUNAR-01-003",
