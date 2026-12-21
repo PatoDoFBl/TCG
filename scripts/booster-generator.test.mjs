@@ -147,3 +147,26 @@ test("carta Rara não pode receber Arte Alternativa ou Arte Secreta", () => {
     assert.throws(()=>generateBooster({cards:rareCards,config:treatmentConfig,sparkha,random:constantRandom(0.1)}),/Não há cartas elegíveis/);
   }
 });
+
+test("rejeita tratamentos desconhecidos declarados no catálogo", () => {
+  const invalidCards = cards.map((card, index) => index === 0
+    ? { ...card, booster: { ...card.booster, treatments: [...card.booster.treatments, "holo-plus"] } }
+    : card);
+  assert.throws(
+    () => generateBooster({ cards: invalidCards, config, sparkha, random: constantRandom(0.2) }),
+    /tratamento desconhecido: "holo-plus"/
+  );
+});
+
+test("rejeita tratamentos desconhecidos na configuração do slot", () => {
+  const invalidConfig = {
+    slots: Array.from({ length: 7 }, () => ({
+      rarityWeights: { Comum: 1 },
+      treatmentWeights: { "holo-plus": 1 }
+    }))
+  };
+  assert.throws(
+    () => generateBooster({ cards, config: invalidConfig, sparkha, random: constantRandom(0.2) }),
+    /tratamento desconhecido "holo-plus"/
+  );
+});

@@ -1,6 +1,7 @@
 // Editor visual de cartas e configurações de booster. Rascunho local neste navegador.
 const rarityOptions = ["Comum", "Incomum", "Rara", "Épica", "Lendária"];
 const treatmentLevels = ["none", "foil", "full-art", "alternate-art", "secret-art"];
+const supportedTreatments = new Set([...treatmentLevels, "reverse-holo"]);
 const rarityTreatmentCeilings = {"Comum":"foil","Incomum":"foil","Rara":"full-art","Épica":"alternate-art","Lendária":"secret-art"};
 function ceilingForRarity(rarity){return rarityTreatmentCeilings[rarity]||"none";}
 function canUseTreatment(rarity,treatment){return treatmentLevels.indexOf(treatment)>=0&&treatmentLevels.indexOf(treatment)<=treatmentLevels.indexOf(ceilingForRarity(rarity));}
@@ -474,7 +475,7 @@ function validateEditor() {
   const ids=editorCards.map(c=>String(c.id).trim());if(new Set(ids).size!==ids.length)throw new Error("Há IDs duplicados.");
   if(editorCards.some(c=>!rarityOptions.includes(c.rarity)||c.booster.enabled&&(!c.booster.maximum_treatment||!c.booster.treatments.length||!c.booster.collection)))throw new Error("Cada carta elegível precisa de raridade, coleção e tratamento máximo definido.");
   if(!editorSparkha.id.trim()||!editorSparkha.name.trim())throw new Error("Preencha ID e nome da Fagulha.");
-  editorSlots.forEach((slot,i)=>{for(const [label,weights] of [["raridade",slot.rarityWeights],["tratamento",slot.treatmentWeights]]){const values=Object.values(weights||{});if(!values.some(v=>Number.isFinite(v)&&v>0))throw new Error("Configure ao menos um peso positivo de "+label+" no slot "+(i+1)+".");if(values.some(v=>!Number.isFinite(v)||v<0))throw new Error("Peso inválido no slot "+(i+1)+".");}});
+  editorSlots.forEach((slot,i)=>{for(const [label,weights] of [["raridade",slot.rarityWeights],["tratamento",slot.treatmentWeights]]){const values=Object.values(weights||{});if(!values.some(v=>Number.isFinite(v)&&v>0))throw new Error("Configure ao menos um peso positivo de "+label+" no slot "+(i+1)+".");if(values.some(v=>!Number.isFinite(v)||v<0))throw new Error("Peso inválido no slot "+(i+1)+".");if(label==="tratamento"&&Object.keys(weights||{}).some(key=>!supportedTreatments.has(key)))throw new Error("Tratamento desconhecido na configuração do slot "+(i+1)+".");}});
 }
 async function importJson(file,kind) {
   if(!file)return;

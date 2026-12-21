@@ -50,6 +50,7 @@ function pickOne(items, random) {
 }
 
 const TREATMENT_LEVELS = ["none", "foil", "full-art", "alternate-art", "secret-art"];
+const SUPPORTED_TREATMENTS = new Set([...TREATMENT_LEVELS, "reverse-holo"]);
 const RARITY_TREATMENT_CEILINGS = {"Comum":"foil","Incomum":"foil","Rara":"full-art","Épica":"alternate-art","Lendária":"secret-art"};
 
 function normalizeCard(card) {
@@ -63,9 +64,17 @@ function normalizeCard(card) {
   const booster = card.booster ?? {};
   const ceiling = RARITY_TREATMENT_CEILINGS[card.rarity] ?? "none";
   const ceilingIndex = TREATMENT_LEVELS.indexOf(ceiling);
-  const maximum = booster.maximum_treatment ?? [...TREATMENT_LEVELS].reverse().find(level => (booster.treatments ?? []).includes(level)) ?? "none";
+  const declaredTreatments = booster.treatments ?? ["none"];
+  assert(Array.isArray(declaredTreatments), `Carta "${card.id}" precisa informar treatments como array.`);
+  for (const treatment of declaredTreatments) {
+    assert(SUPPORTED_TREATMENTS.has(treatment),
+      `Carta "${card.id}" declara tratamento desconhecido: "${treatment}".`);
+  }
+  const maximum = booster.maximum_treatment ?? [...TREATMENT_LEVELS].reverse().find(level => declaredTreatments.includes(level)) ?? "none";
+  assert(TREATMENT_LEVELS.includes(maximum),
+    `Carta "${card.id}" declara maximum_treatment inválido: "${maximum}".`);
   const effectiveMaximum = TREATMENT_LEVELS.indexOf(maximum) > ceilingIndex ? ceiling : maximum;
-  const allowedTreatments = (Array.isArray(booster.treatments) ? booster.treatments : ["none"])
+  const allowedTreatments = declaredTreatments
     .filter(treatment => treatment === "reverse-holo" || TREATMENT_LEVELS.indexOf(treatment) <= TREATMENT_LEVELS.indexOf(effectiveMaximum));
   return {
     ...card,
@@ -114,8 +123,13 @@ export function generateBooster({ cards, config, sparkha, collection, random = M
 
     const rarity = weightedChoice(slotConfig.rarityWeights, random,
       `Slot ${slotNumber} / raridades`);
+    const treatmentWeights = slotConfig.treatmentWeights ?? { none: 1 };
+    for (const treatmentName of Object.keys(treatmentWeights)) {
+      assert(SUPPORTED_TREATMENTS.has(treatmentName),
+        `Slot ${slotNumber}: tratamento desconhecido "${treatmentName}".`);
+    }
     const treatment = weightedChoice(
-      slotConfig.treatmentWeights ?? { none: 1 },
+      treatmentWeights,
       random,
       `Slot ${slotNumber} / tratamentos`
     );
