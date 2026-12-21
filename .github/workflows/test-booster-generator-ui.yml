@@ -23,6 +23,6 @@ jobs:
       - name: Check visual editor module syntax
         run: node --check --input-type=module < ferramentas/gerador/builder.js
       - name: Check promotional print module syntax
-        run: node --check ferramentas/gerador/tiragem.js
+        run: node --check --input-type=module < ferramentas/gerador/tiragem.js
       - name: Test promotional run validation
         run: node --test scripts/promo-run-validation.test.mjs
