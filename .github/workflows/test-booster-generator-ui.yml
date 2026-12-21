@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - "ferramentas/gerador/**"
+      - "scripts/promo-run-validation.mjs"
+      - "scripts/promo-run-validation.test.mjs"
       - ".github/workflows/test-booster-generator-ui.yml"
 
 jobs:
@@ -20,3 +22,7 @@ jobs:
         run: node --check --input-type=module < ferramentas/gerador/app.js
       - name: Check visual editor module syntax
         run: node --check --input-type=module < ferramentas/gerador/builder.js
+      - name: Check promotional print module syntax
+        run: node --check ferramentas/gerador/tiragem.js
+      - name: Test promotional run validation
+        run: node --test scripts/promo-run-validation.test.mjs
