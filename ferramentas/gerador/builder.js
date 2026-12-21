@@ -181,8 +181,12 @@ async function uploadOneArtwork(image,card,target,suffix="") {
   if(base64.length>14_000_000)throw new Error("A imagem de "+card.name+" é muito grande. Reduza para menos de aproximadamente 10 MB.");
   const extension=({ "image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif" })[mime];
   if(!extension)throw new Error("Formato de imagem não suportado para "+card.name+". Use PNG, JPG, WEBP ou GIF.");
-  const safeId=String(card.id).toLowerCase().replace(/[^a-z0-9-]+/g,"-").replace(/^-+|-+$/g,"");
-  const path="CARTAS/ARTES/"+safeId+suffix+"."+extension;
+  const cardCode=String(card.collector_number||"").trim();
+  if(!cardCode)throw new Error("A carta "+card.name+" precisa ter código de colecionador antes de salvar a arte.");
+  const safeCode=cardCode.toLowerCase().replace(/[^a-z0-9-]+/g,"-").replace(/^-+|-+$/g,"");
+  if(!safeCode)throw new Error("Não foi possível transformar o código da carta "+cardCode+" em um nome de arquivo válido.");
+  // O nome do arquivo e os campos asset/image_url são gravados na própria carta correspondente.
+  const path="CARTAS/ARTES/"+safeCode+suffix+"."+extension;
   const url="https://api.github.com/repos/"+target.repo+"/contents/"+path.split("/").map(encodeURIComponent).join("/");
   let sha;
   try { const existing=await githubApi(url+"?ref="+encodeURIComponent(target.branch),target.token);sha=existing.sha; }
