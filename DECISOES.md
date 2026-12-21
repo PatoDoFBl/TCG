@@ -25,6 +25,16 @@ Somente decisões explicitamente aprovadas pelo proprietário entram aqui.
 - **Impactos/documentos afetados:** Todas as cartas do tipo Criatura em `CARTAS/cartas.json`, modelo e protocolo de cartas, Bíblia do Jogo, regras de combate e gerador/editor de cartas. Cartas de Tática e Item não são afetadas.
 - **Revisão futura:** O dano, nome, texto e efeitos de cada ataque base são definidos individualmente e podem ser rebalanceados; a exigência de exatamente um ataque base gratuito permanece até nova decisão do criador.
 
+### CARD-001 — A Colecionadora (01/001)
+- **Status:** FICHA CONSOLIDADA EM TESTE
+- **Data:** 21/12/2026
+- **Decisão:** Consolidar a ficha de A Colecionadora como Criatura do elemento Arcano, raridade Lendária (ainda provisória), com 8 de vida e ataque 2. Seu ataque base é **Estilhaço de Lacre**, gratuito, causando 2 de dano.
+- **Poder no espaço da carta:** Para respeitar o limite físico de dois espaços de poder, **Acervo Oculto** (passiva) e **Lacre de Contenção** (reativa) são apresentados como componentes de uma única habilidade mista. O ataque base Estilhaço de Lacre é a ação ofensiva que pode ser usada no turno próprio ou como reação quando uma criatura oponente declarar um ataque.
+- **Limite de uso:** O uso de Estilhaço de Lacre como ataque e como reação compartilha o mesmo limite; a modalidade reativa não concede um segundo uso independente.
+- **Motivo:** Preservar os dois efeitos recuperados para a carta sem criar um terceiro espaço de poder nem abrir exceção à estrutura geral de COM-001.
+- **Impactos/documentos afetados:** CARTAS/cartas.json. A habilidade combinada ocupa um único item em `abilities`; o ataque base permanece em `base_attack` para identificação e processamento. Os valores e efeitos ficam em teste, não constituindo aprovação de balanceamento.
+- **Pendências:** Confirmar a descrição visual diretamente na arte do Canva; confirmar raridade, atributos e texto final; revisar regras de timing e limite de uso em playtest.
+
 ### CARD-014 — Cervo das Raízes (01/014)
 - **Status:** APROVADO
 - **Data:** 20/12/2026
