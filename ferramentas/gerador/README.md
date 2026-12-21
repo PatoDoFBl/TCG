@@ -18,9 +18,10 @@ A aba **Cadastro de cartas** exibe a lista de cartas em ordem crescente do códi
 ## Assistente de prompts de arte
 
 - O painel fica na ficha de cada carta e oferece um prompt para a arte principal, sempre disponível, além de prompts para Alt Art e Arte Secreta quando permitidos pela raridade.
-- Os prompts são montados com nome e número da carta, tipo, elemento, descrição visual, frase de ambientação, nome/descrição do ataque base e poderes adicionais.
+- Os prompts são instruções completas e prontas para colar em um gerador de imagens: pedem a criação de uma ilustração final (não apenas uma descrição/conceito), com composição vertical 2:3, direção de arte do TCG e restrições explícitas contra moldura, texto, logotipo e mockup de carta. São montados com nome e número da carta, tipo, elemento, descrição visual, frase de ambientação, nome/descrição do ataque base e poderes adicionais.
 - Edite os textos livremente, use **Atualizar prompts com os dados da carta** para reconstruí-los a partir dos campos atuais e copie cada prompt para o gerador de imagens de sua preferência.
-- Os textos são salvos em `art_prompts.main`, `art_prompts.alternate` e `art_prompts.secret`, junto com a carta. Eles são rascunhos de produção: não geram imagens, não aprovam artes e não alteram regras ou dados de jogo.
+- Os textos são salvos em `art_prompts.main`, `art_prompts.alternate` e `art_prompts.secret`, junto com a carta. Para gerar Alt Art ou Arte Secreta, é obrigatório anexar a arte-base como imagem de referência no gerador de imagens: ambas são variações dessa mesma arte, preservando a identidade e os traços visuais do original, e não novos designs independentes. Sem a referência anexada, o gerador deve solicitá-la em vez de inventar a aparência. Os prompts são rascunhos de produção: não geram imagens, não aprovam artes e não alteram regras ou dados de jogo.
+- A miniatura de cada carta na lista do editor e a prévia da arte na ficha sempre usam exclusivamente a arte-base (`image_url`/`asset`). Artes Full Art, Alt Art e Arte Secreta nunca substituem a miniatura principal. Se a carta ainda não tiver arte-base, a miniatura fica vazia em vez de mostrar uma variante.
 - A disponibilidade segue obrigatoriamente a regra imutável **VIS-001**: Comum/Incomum até Foil; Rara até Full Art; Épica até Alt Art; Lendária até Arte Secreta. A interface oculta e desabilita os prompts de tratamentos acima do teto. Só uma ordem direta e explícita do proprietário pode alterar esses limites.
 
 ## Regras de integridade dos dados
