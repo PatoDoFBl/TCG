@@ -192,7 +192,7 @@ async function uploadOneArtwork(image,card,target,treatment="base") {
   const extension=({ "image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif" })[mime];
   if(!extension)throw new Error("Formato de imagem não suportado para "+card.name+". Use PNG, JPG, WEBP ou GIF.");
   const cardCode=String(card.collector_number||"").trim();
-  if(!/^\\d{2}\\/\\d{3}$/.test(cardCode))throw new Error("A carta "+card.name+" precisa ter código de colecionador válido no formato EE/CCC antes de salvar a arte.");
+  if(!new RegExp("^[0-9]{2}/[0-9]{3}$").test(cardCode))throw new Error("A carta "+card.name+" precisa ter código de colecionador válido no formato EE/CCC antes de salvar a arte.");
   // A barra de EE/CCC vira hífen no nome físico; o código original permanece no catálogo.
   const safeCode=cardCode.replace("/","-");
   const suffix=treatment==="base"?"":artworkTreatmentSuffix(treatment);
