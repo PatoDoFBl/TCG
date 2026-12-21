@@ -6,9 +6,9 @@ const byId = (id) => document.getElementById(id);
 const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 
 function imageSource(card) {
-  const variants = Array.isArray(card.visual_variants) ? card.visual_variants : [];
-  const preferred = [...variants].reverse().find(item => item && (item.image_url || item.asset));
-  const source = card.image_url || card.asset || preferred?.image_url || preferred?.asset || "";
+  // A tiragem promocional imprime a arte-base aprovada da carta.
+  // Variantes (Full Art/Arte Alternativa/Arte Secreta) não substituem a arte-base.
+  const source = card.image_url || card.asset || "";
   if (!source) return "";
   if (/^(https?:|data:|blob:)/i.test(source)) return source;
   return source.startsWith("/") ? source : "../../" + source.replace(/^\.\//, "");
