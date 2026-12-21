@@ -177,8 +177,8 @@ function initPromoPrintRuns() {
           reader.readAsDataURL(file);
         });
         artworks[fileNumber] = dataUrl;
-      if (!src && numbers.some(number => !artworks[String(number)])) return setStatus("Sem arte-base: envie uma imagem para cada numeração informada.", true);
       }
+      if (!src && numbers.some(number => !artworks[String(number)])) return setStatus("Sem arte-base: envie uma imagem para cada numeração informada.", true);
     } catch (error) { return setStatus(error.message, true); }
     runs.push({
       card_id: card.id,
