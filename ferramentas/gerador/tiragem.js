@@ -175,7 +175,7 @@ function initPromoPrintRuns() {
           reader.onerror = () => reject(new Error("Não foi possível ler " + file.name + "."));
           reader.readAsDataURL(file);
         });
-        artworks[match[1]] = dataUrl;
+        artworks[fileNumber] = dataUrl;
       }
     } catch (error) { return setStatus(error.message, true); }
     runs.push({
