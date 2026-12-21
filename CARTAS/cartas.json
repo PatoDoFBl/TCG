@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "status": "prototipos_em_desenvolvimento",
-  "notes": "As cartas devem ser referenciadas nas conversas pelo código collector_number, no formato EE/CCC: número da edição com dois dígitos, seguido do número sequencial da carta na edição com três dígitos (ex.: 01/003 = carta 003 da edição 01). edition_number e card_number armazenam separadamente esses componentes. Dados de jogo e nomes ainda são provisórios; nenhuma habilidade ou atributo desta carta foi aprovado para balanceamento. O arquivo de padrão de raridades é a única referência visual autorizada e não deve ser alterado nem reinterpretado. Registros adicionados em branch de proposta em 20/12/2026. Numerações 01/005 em diante são sugestões de catalogação, exceto cartas com aprovação explicitamente registrada. A carta 01/014 Cervo das Raízes foi criada como PROPOSTA para preencher a lacuna; seus dados, elemento, raridade, atributos e texto ainda dependem de aprovação. Cartas novas e incompletas permanecem desabilitadas para boosters. Booster habilitado nas cartas recuperadas com tratamento máximo inicial 'Sem tratamento' apenas como configuração conservadora e editável; não representa decisão final de acabamento. A ficha de A Colecionadora (01/001) foi consolidada em branch de trabalho: seus dados de gameplay estão em teste e a carta continua fora dos boosters por ser promocional.",
+  "notes": "As cartas devem ser referenciadas nas conversas pelo código collector_number, no formato EE/CCC: número da edição com dois dígitos, seguido do número sequencial da carta na edição com três dígitos (ex.: 01/003 = carta 003 da edição 01). edition_number e card_number armazenam separadamente esses componentes. Dados de jogo e nomes ainda são provisórios; nenhuma habilidade ou atributo desta carta foi aprovado para balanceamento. O arquivo de padrão de raridades é a única referência visual autorizada e não deve ser alterado nem reinterpretado. Registros adicionados em branch de proposta em 20/12/2026. Numerações 01/005 em diante são sugestões de catalogação, exceto cartas com aprovação explicitamente registrada. A carta 01/014 Cervo das Raízes foi criada como PROPOSTA para preencher a lacuna; seus dados, elemento, raridade, atributos e texto ainda dependem de aprovação. Cartas novas e incompletas permanecem desabilitadas para boosters. Booster habilitado nas cartas recuperadas com tratamento máximo inicial 'Sem tratamento' apenas como configuração conservadora e editável; não representa decisão final de acabamento. A ficha de A Colecionadora (01/001) foi consolidada em branch de trabalho: seus dados de gameplay estão em teste e a carta continua fora dos boosters por ser promocional. A carta 01/002 (Tix, Errante das Nebulosas) foi adicionada como proposta de ficha e conceito em homenagem ao Tixinhadois. Seus atributos, raridade, ataque e habilidade são provisórios e aguardam revisão explícita do criador. O emblema do peito será fornecido pelo criador como referência na etapa de arte; não deve ser inventado ou reinterpretado. A carta permanece fora dos boosters conforme PROMO-001.",
   "rarity_system": {
     "visual_standard": "CARTAS/padrao_raridades.svg",
     "usage_rule": "Usar o símbolo exatamente como aparece no arquivo de referência. Não redesenhar, reinterpretar ou modificar. Consultar o arquivo para cada raridade e variante."
@@ -740,6 +740,57 @@
         "cost_resource": null,
         "description": "A Concha libera uma onda de água acumulada em seu interior, atingindo a criatura adversária e causando 1 de dano."
       }
+    },
+    {
+      "id": "TIX-ERRANTE-DAS-NEBULOSAS-01-002",
+      "collector_number": "01/002",
+      "edition_number": "01",
+      "card_number": "002",
+      "name": "Tix, Errante das Nebulosas",
+      "collection": "First Edition",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Arcano",
+      "rarity": "Épica",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 9,
+        "attack": 2
+      },
+      "stats_status": "proposta",
+      "abilities": [
+        {
+          "name": "Salto de Dobra",
+          "kind": "reativa",
+          "cost": 1,
+          "cost_resource": "Fagulhas",
+          "description": "Quando esta criatura for alvo de um ataque, você pode pagar 1 Fagulha para reduzir em 2 o dano causado a ela. Uma vez por turno.",
+          "status": "PROPOSTA"
+        }
+      ],
+      "rarity_status": "proposta",
+      "collector_number_status": "aprovado",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "conceito_em_proposta_arte_pendente",
+      "gameplay_status": "proposta",
+      "booster": {
+        "enabled": false,
+        "collection": "First Edition",
+        "maximum_treatment": "",
+        "treatments": []
+      },
+      "base_attack": {
+        "name": "Faísca de Quasar",
+        "damage": 2,
+        "cost": 0,
+        "cost_resource": null,
+        "description": "Tix concentra energia cósmica na ponta da cauda e dispara uma pequena estrela cadente contra a criatura adversária, causando 2 de dano."
+      },
+      "description": "Tix é uma lagartixa antropomorfizada que viaja entre nebulosas. Apesar do jeito carismático e travesso, carrega uma presença mística e poderosa, capaz de dobrar o espaço ao seu redor.",
+      "flavor_text": "Pequeno no tamanho. Infinito no universo que carrega.",
+      "visual_description": "Lagartixa antropomorfizada, bípede, com dois braços e duas pernas, silhueta ágil e expressiva. Cabeça claramente reconhecível como lagartixa, olhos grandes e carismáticos, expressão confiante e levemente travessa. Escamas em azul profundo e violeta com brilhos e padrões cósmicos sutis que lembram nebulosas e constelações. Cauda longa e expressiva, envolta por um rastro delicado de partículas estelares. Misturar o carisma caricato de um mascote com a presença mística e poderosa de uma entidade viajante entre galáxias; não infantilizar e não tornar excessivamente sério. Um emblema deve ficar centralizado e claramente visível no peito: sua imagem será fornecida pelo criador junto ao prompt de arte e deverá ser reproduzida fielmente, sem redesenho, alteração, estilização ou interpretação. Não inventar nem substituir o emblema. Paleta sugerida: azul profundo, roxo cósmico e detalhes dourados. O tratamento de First Edition (medalhão dourado, moldura dupla, brilho, numeração e faixa) é aplicado separadamente à composição da carta, sem alterar a ilustração-base.",
+      "approval_status": "PROPOSTA — AGUARDANDO REVISÃO DO CRIADOR"
     }
   ]
 }
