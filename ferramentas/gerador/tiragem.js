@@ -34,12 +34,12 @@ function initPromoPrintRuns() {
   host.innerHTML = `
     <div class="panel no-print">
       <h2>Tiragens promocionais numeradas</h2>
-      <p class="note">Ferramenta independente dos boosters. Somente as duas cartas promocionais aprovadas em PROMO-001 podem ser preparadas aqui. A numeração e a edição são fixas e não alteram a arte original nem o catálogo.</p>
+      <p class="note">Marque “Promoção numerada” na ficha da carta para habilitá-la aqui. Defina a quantidade pela lista de números e, se quiser, envie uma arte própria para cada numeração. Os arquivos devem ter o número no nome (ex.: 0.png, 1.png, 10.png); quando não houver arte individual, será usada a arte-base.</p>
       <div class="promo-form">
         <label class="field"><span>Carta promocional</span><select id="promoCard"><option value="">Carregando promos…</option></select></label>
       </div>
-      <p id="promoRunPreset" class="note">Aguardando o catálogo…</p>
-      <div class="actions"><button type="button" id="addPromoRun">Adicionar tiragem aprovada</button><button type="button" class="secondary" id="clearPromoRuns">Limpar tiragens preparadas</button></div>
+      <div class="grid" style="margin-top:12px"><label class="field"><span>Numerações dos exemplares (separadas por vírgula)</span><textarea id="promoNumbers" rows="3" placeholder="0, 1, 2, 3"></textarea></label><label class="field"><span>Artes individuais (nomeie os arquivos com o número)</span><input id="promoArtworkFiles" type="file" accept="image/*" multiple><span class="note">Ex.: 0.png corresponde ao exemplar #0.</span></label></div><p id="promoArtworkStatus" class="note">Nenhuma arte individual selecionada.</p>
+      <div class="actions"><button type="button" id="addPromoRun">Adicionar tiragem configurada</button><button type="button" class="secondary" id="clearPromoRuns">Limpar tiragens preparadas</button></div>
       <div id="promoRunStatus" class="status">Carregando cartas…</div>
       <h3 style="margin-top:18px">Exemplares preparados</h3>
       <div id="promoRunList"></div>
@@ -49,7 +49,9 @@ function initPromoPrintRuns() {
 
 
   const cardSelect = byId("promoCard");
-  const preset = byId("promoRunPreset");
+  const numbersInput = byId("promoNumbers");
+  const artworkInput = byId("promoArtworkFiles");
+  const artworkStatus = byId("promoArtworkStatus");
   const status = byId("promoRunStatus");
 
   function setStatus(message, error = false) {
@@ -95,7 +97,7 @@ function initPromoPrintRuns() {
   }
 
   function flattenedCopies() {
-    return runs.flatMap(run => run.numbers.map(number => ({...run, number})));
+    return runs.flatMap(run => run.numbers.map(number => ({...run, number, image_url:run.artworks?.[String(number)] || run.image_url})));
   }
 
   function printHtml(copies) {
@@ -135,38 +137,66 @@ function initPromoPrintRuns() {
       <\/script></body></html>`;
   }
 
-  const promoDefinitions = {
-    "01/001": {edition:"Founders Edition",edition_label:"FOUNDERS EDITION",numbers:[0,1,2,3]},
-    "01/002": {edition:"First Edition",edition_label:"FIRST EDITION",numbers:[0,0,1,2,3,4,5,6,7,8,9,10]}
-  };
-
   cardSelect.addEventListener("change", () => {
     const card = cards.find(item => item.id === cardSelect.value);
-    const promo = card && promoDefinitions[card.collector_number];
-    if (!promo) { preset.textContent = "Selecione uma das cartas promocionais aprovadas."; return; }
-    preset.textContent = promo.edition + " · " + promo.numbers.map(n => "#" + n).join(", ") + " · " + promo.numbers.length + " exemplares (numeração fixa de PROMO-001).";
+    if (!card) return;
+    numbersInput.value = card.promo_numbered_config?.numbers?.join(", ") || "";
+    artworkInput.value = "";
+    artworkStatus.textContent = "Artes individuais são escolhidas para esta tiragem.";
   });
 
-  byId("addPromoRun").addEventListener("click", () => {
+  artworkInput.addEventListener("change", () => {
+    const files = [...artworkInput.files];
+    artworkStatus.textContent = files.length
+      ? files.map(file => file.name).join(" · ")
+      : "Nenhuma arte individual selecionada.";
+  });
+
+  byId("addPromoRun").addEventListener("click", async () => {
     const card = cards.find(item => item.id === cardSelect.value);
-    if (!card) return setStatus("Selecione uma carta promocional cadastrada.", true);
-    const promo = promoDefinitions[card.collector_number];
-    if (!promo) return setStatus("Somente 01/001 e 01/002 podem receber tiragem promocional.", true);
-    if (runs.some(run => run.collector_number === card.collector_number)) return setStatus("A tiragem desta carta já foi adicionada. Remova-a antes de preparar novamente.", true);
+    if (!card) return setStatus("Selecione uma carta promocional.", true);
+    if (!card.promo_numbered && !["01/001","01/002"].includes(card.collector_number)) {
+      return setStatus("Marque Promoção numerada na ficha desta carta e salve o catálogo antes de preparar a tiragem.", true);
+    }
+    if (runs.some(run => run.card_id === card.id)) return setStatus("A tiragem desta carta já foi adicionada. Remova-a antes de preparar novamente.", true);
+    const numbers = numbersInput.value.split(/[,; ]+/).map(value => value.trim()).filter(Boolean);
+    if (!numbers.length) return setStatus("Informe ao menos uma numeração. A quantidade de cópias será o total de números informados.", true);
+    if (numbers.some(value => !/^[0-9]{1,4}$/.test(value))) return setStatus("Use apenas números inteiros não negativos, separados por vírgula.", true);
     const src = imageSource(card);
-    if (!src) return setStatus("Esta carta ainda não possui arte cadastrada. Adicione a arte aprovada antes de imprimir.", true);
+    if (!src) return setStatus("Esta carta ainda não possui arte-base. Adicione uma arte antes de imprimir.", true);
+    const artworks = {};
+    try {
+      for (const file of [...artworkInput.files]) {
+        const parts = file.name.split(".");
+        const fileNumber = parts.shift();
+        const extension = parts.pop()?.toLowerCase();
+        if (parts.length || !/^[0-9]{1,4}$/.test(fileNumber) || !["png","jpg","jpeg","webp","gif"].includes(extension)) throw new Error("Nome de arquivo inválido: " + file.name + ". Use o número como nome, por exemplo 0.png.");
+        const dataUrl = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result));
+          reader.onerror = () => reject(new Error("Não foi possível ler " + file.name + "."));
+          reader.readAsDataURL(file);
+        });
+        artworks[fileNumber] = dataUrl;
+      }
+    } catch (error) { return setStatus(error.message, true); }
     runs.push({
       card_id: card.id,
       collector_number: card.collector_number,
       name: card.name,
-      edition: promo.edition,
-      edition_label: promo.edition_label,
+      edition: card.edition || "Edição promocional",
+      edition_label: card.edition || "EDIÇÃO PROMOCIONAL",
       image_url: src,
-      numbers: [...promo.numbers]
+      artworks,
+      numbers: numbers.map(Number)
     });
-    saveRuns(runs);
+    try { saveRuns(runs); }
+    catch {
+      runs.pop();
+      return setStatus("As artes selecionadas excederam o armazenamento local. Reduza o tamanho das imagens.", true);
+    }
     renderRuns();
-    setStatus(promo.numbers.length + " exemplares adicionados conforme PROMO-001. A tiragem permanece separada dos boosters.");
+    setStatus(numbers.length + " exemplar(es) configurado(s). Cada numeração usará sua arte individual quando houver uma.");
   });
 
   byId("clearPromoRuns").addEventListener("click", () => {
@@ -202,18 +232,18 @@ function initPromoPrintRuns() {
       cards = Array.isArray(data) ? data : data.cards;
       if (!Array.isArray(cards)) throw new Error("O catálogo não contém uma lista de cartas válida.");
       cardSelect.replaceChildren(new Option("Selecione uma carta", ""));
-      const promoCards = cards.filter(card => ["01/001","01/002"].includes(card.collector_number));
+      const promoCards = cards.filter(card => card.promo_numbered === true || ["01/001","01/002"].includes(card.collector_number));
       cardSelect.replaceChildren(new Option("Selecione uma carta promocional", ""));
       promoCards.forEach(card => {
-        const option = new Option(card.collector_number + " · " + (card.name || card.id), card.id);
+        const option = new Option(card.collector_number + " · " + (card.name || card.id) + (card.promo_numbered ? " · Promo numerada" : " · PROMO-001"), card.id);
         cardSelect.add(option);
       });
-      if (!promoCards.some(card => card.collector_number === "01/002")) {
-        const pending = new Option("01/002 · First Edition (aguardando cadastro/arte)", "");
+      if (!promoCards.length) {
+        const pending = new Option("Nenhuma carta marcada como promocional numerada", "");
         pending.disabled = true;
         cardSelect.add(pending);
       }
-      setStatus(promoCards.length + " carta(s) promocional(is) cadastrada(s). Apenas 01/001 e 01/002 são aceitas.");
+      setStatus(promoCards.length + " carta(s) promocional(is) numerada(s) disponível(is).");
     })
     .catch(error => setStatus(error.message, true));
 
