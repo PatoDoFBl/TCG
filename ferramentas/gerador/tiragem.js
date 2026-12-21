@@ -159,11 +159,10 @@ function initPromoPrintRuns() {
       return setStatus("Marque Promoção numerada na ficha desta carta e salve o catálogo antes de preparar a tiragem.", true);
     }
     if (runs.some(run => run.card_id === card.id)) return setStatus("A tiragem desta carta já foi adicionada. Remova-a antes de preparar novamente.", true);
-    const numbers = numbersInput.value.split(/[,; ]+/).map(value => value.trim()).filter(Boolean);
+    const numbers = numbersInput.value.split(/[,\s;]+/).map(value => value.trim()).filter(Boolean);
     if (!numbers.length) return setStatus("Informe ao menos uma numeração. A quantidade de cópias será o total de números informados.", true);
     if (numbers.some(value => !/^[0-9]{1,4}$/.test(value))) return setStatus("Use apenas números inteiros não negativos, separados por vírgula.", true);
     const src = imageSource(card);
-    if (!src) return setStatus("Esta carta ainda não possui arte-base. Adicione uma arte antes de imprimir.", true);
     const artworks = {};
     try {
       for (const file of [...artworkInput.files]) {
@@ -178,6 +177,7 @@ function initPromoPrintRuns() {
           reader.readAsDataURL(file);
         });
         artworks[fileNumber] = dataUrl;
+      if (!src && numbers.some(number => !artworks[String(number)])) return setStatus("Sem arte-base: envie uma imagem para cada numeração informada.", true);
       }
     } catch (error) { return setStatus(error.message, true); }
     runs.push({
