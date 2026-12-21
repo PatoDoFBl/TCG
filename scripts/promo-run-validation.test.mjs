@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { parsePromoNumbers, parsePromoArtworkFilename, hasCompletePromoArtwork } from "./promo-run-validation.mjs";
 
 test("lê numerações separadas por vírgula, espaço, ponto e vírgula ou quebra de linha", () => {
-  assert.deepEqual(parsePromoNumbers("0, 1; 2\\n10"), [0, 1, 2, 10]);
+  assert.deepEqual(parsePromoNumbers("0, 1; 2\n10"), [0, 1, 2, 10]);
 });
 
 test("preserva numerações repetidas permitidas em tiragens promocionais", () => {
@@ -11,7 +11,7 @@ test("preserva numerações repetidas permitidas em tiragens promocionais", () =
 });
 
 test("rejeita lista vazia e valores que não sejam inteiros não negativos", () => {
-  assert.throws(() => parsePromoNumbers(" , ; \\n "), /Informe ao menos uma numeração/);
+  assert.throws(() => parsePromoNumbers(" , ; \n "), /Informe ao menos uma numeração/);
   assert.throws(() => parsePromoNumbers("0, -1"), /Use apenas números inteiros/);
   assert.throws(() => parsePromoNumbers("1.5"), /Use apenas números inteiros/);
   assert.throws(() => parsePromoNumbers("10000"), /Use apenas números inteiros/);
