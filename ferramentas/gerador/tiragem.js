@@ -159,16 +159,18 @@ function initPromoPrintRuns() {
       return setStatus("Marque Promoção numerada na ficha desta carta e salve o catálogo antes de preparar a tiragem.", true);
     }
     if (runs.some(run => run.card_id === card.id)) return setStatus("A tiragem desta carta já foi adicionada. Remova-a antes de preparar novamente.", true);
-    const numbers = numbersInput.value.split(/[,,;\\s]+/).map(value => value.trim()).filter(Boolean);
+    const numbers = numbersInput.value.split(/[,; ]+/).map(value => value.trim()).filter(Boolean);
     if (!numbers.length) return setStatus("Informe ao menos uma numeração. A quantidade de cópias será o total de números informados.", true);
-    if (numbers.some(value => !/^\\d{1,4}$/.test(value))) return setStatus("Use apenas números inteiros não negativos, separados por vírgula.", true);
+    if (numbers.some(value => !/^[0-9]{1,4}$/.test(value))) return setStatus("Use apenas números inteiros não negativos, separados por vírgula.", true);
     const src = imageSource(card);
     if (!src) return setStatus("Esta carta ainda não possui arte-base. Adicione uma arte antes de imprimir.", true);
     const artworks = {};
     try {
       for (const file of [...artworkInput.files]) {
-        const match = /^(\\d{1,4})\\.(png|jpe?g|webp|gif)$/i.exec(file.name);
-        if (!match) throw new Error("Nome de arquivo inválido: " + file.name + ". Use o número como nome, por exemplo 0.png.");
+        const parts = file.name.split(".");
+        const fileNumber = parts.shift();
+        const extension = parts.pop()?.toLowerCase();
+        if (parts.length || !/^[0-9]{1,4}$/.test(fileNumber) || !["png","jpg","jpeg","webp","gif"].includes(extension)) throw new Error("Nome de arquivo inválido: " + file.name + ". Use o número como nome, por exemplo 0.png.");
         const dataUrl = await new Promise((resolve, reject) => {
           const reader = new FileReader();
           reader.onload = () => resolve(String(reader.result));
