@@ -2,7 +2,7 @@
 // Mantém a validação pura para permitir testes sem navegador.
 
 export function parsePromoNumbers(value) {
-  const tokens = String(value ?? "").split(/[,;\\s]+/).map(token => token.trim()).filter(Boolean);
+  const tokens = String(value ?? "").split(/[,;\s]+/).map(token => token.trim()).filter(Boolean);
   if (!tokens.length) throw new Error("Informe ao menos uma numeração. A quantidade de cópias será o total de números informados.");
   if (tokens.some(token => !/^[0-9]{1,4}$/.test(token))) {
     throw new Error("Use apenas números inteiros não negativos, separados por vírgula.");
@@ -12,7 +12,7 @@ export function parsePromoNumbers(value) {
 }
 
 export function parsePromoArtworkFilename(fileName) {
-  const match = /^(\\d{1,4})\\.(png|jpe?g|webp|gif)$/i.exec(String(fileName ?? ""));
+  const match = /^(\d{1,4})\.(png|jpe?g|webp|gif)$/i.exec(String(fileName ?? ""));
   if (!match) throw new Error("Nome de arquivo inválido: " + String(fileName ?? "") + ". Use o número como nome, por exemplo 0.png.");
   return match[1];
 }
