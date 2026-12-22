@@ -1,146 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--
-  CARTAS/padrao_raridades.svg
-  STATUS: PROPOSTA. Não aprovado pelo criador. Não é padrão oficial até ser registrado em DECISOES.md.
-  Escala de raridades desejada pelo criador: comum, incomum, rara, épica, lendária, mais arte alternativa e arte secreta.
-  Símbolos (fissuras) e variantes (aro duplo, fechadura): proposta do Claude.
-  Regra de leitura: quanto mais fissuras no círculo, mais rara a carta.
--->
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="660" viewBox="0 0 760 660" role="img" xmlns:c2pa="http://c2pa.org/manifest">
-  <title>Padrão de raridades e identificadores de edição especial (proposta)</title>
-  <desc>Cinco símbolos de raridade, teste em tamanho pequeno, variantes de arte alternativa e arte secreta, além dos selos Founder Edition e First Edition. Os selos de edição especial não são níveis de raridade.</desc>
-
-  <rect width="760" height="480" fill="#ffffff"/>
-
-  <text x="380" y="36" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="bold" fill="#111111">Padrão de raridades: fissuras</text>
-  <text x="380" y="58" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#555555">PROPOSTA, não aprovada. Quanto mais fissuras, mais rara a carta.</text>
-
-  <!-- Linha 1: símbolos em tamanho grande -->
-  <g transform="translate(80,130) scale(1.667)" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <circle r="24"/>
-    <path d="M0,-24L3,-17L-3,-11L1,-5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img">
+  <title>Referência visual geral dos símbolos de raridade e tratamentos especiais</title>
+  <desc>Sete símbolos geométricos minimalistas em preto e branco: Comum, Incomum, Rara, Épica, Lendária, Alt Art e Secreta.</desc>
+  <rect width="1200" height="760" fill="#000"/>
+  <g fill="#fff" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M180 85 Q195 175 285 190 Q195 205 180 295 Q165 205 75 190 Q165 175 180 85Z" stroke="none"/>
+    <path d="M600 85 Q615 175 705 190 Q615 205 600 295 Q585 205 495 190 Q585 175 600 85Z" stroke="none"/>
+    <path d="M520 110L548 138L535 150Z M680 110L665 150L652 138Z M520 270L548 242L535 230Z M680 270L652 230L665 242Z" stroke="none"/>
+    <path d="M1020 75L1120 190L1020 305L920 190Z M1020 125L1075 190L1020 255L965 190Z" fill="none" stroke-width="7"/>
+    <path d="M180 395L275 500L180 605L85 500Z M180 440L235 500L180 560L125 500Z" fill="none" stroke-width="7"/>
+    <path d="M180 365L194 390L180 405L166 390Z M180 595L194 610L180 635L166 610Z M45 500L70 486L85 500L70 514Z M275 500L290 486L315 500L290 514Z" stroke="none"/>
+    <circle cx="600" cy="500" r="105" fill="none" stroke-width="7" stroke-dasharray="145 24"/>
+    <path d="M600 410L680 500L600 590L520 500Z M600 445L655 500L600 555L545 500Z" fill="none" stroke-width="7"/>
+    <path d="M600 375L615 400L600 425L585 400Z M600 575L615 600L600 625L585 600Z" stroke="none"/>
+    <path d="M890 405L980 500L890 595L800 500Z M890 445L945 500L890 555L835 500Z" fill="none" stroke-width="7"/>
+    <ellipse cx="890" cy="500" rx="155" ry="42" transform="rotate(-28 890 500)" fill="none" stroke-width="9"/>
+    <path d="M1020 380L1035 470L1110 500L1035 530L1020 620L1005 530L930 500L1005 470Z" stroke="none"/>
+    <path d="M1020 430L1030 480L1075 500L1030 520L1020 570L1010 520L965 500L1010 480Z" fill="#000" stroke="none"/>
   </g>
-  <g transform="translate(230,130) scale(1.667)" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <circle r="24"/>
-    <path d="M0,-24L3,-17L-3,-11L1,-5"/>
-    <path transform="rotate(180)" d="M0,-24L3,-17L-3,-11L1,-5"/>
+  <g fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="28" letter-spacing="5" text-anchor="middle">
+    <text x="180" y="345">COMUM</text><text x="600" y="345">INCOMUM</text><text x="1020" y="345">RARA</text>
+    <text x="180" y="690">ÉPICA</text><text x="600" y="690">LENDÁRIA</text><text x="890" y="690">ALT ART</text><text x="1020" y="690">SECRETA</text>
   </g>
-  <g transform="translate(380,130) scale(1.667)" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <circle r="24"/>
-    <path d="M0,-24L3,-17L-3,-11L1,-5"/>
-    <path transform="rotate(120)" d="M0,-24L3,-17L-3,-11L1,-5"/>
-    <path transform="rotate(240)" d="M0,-24L3,-17L-3,-11L1,-5"/>
-  </g>
-  <g transform="translate(530,130) scale(1.667)" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <circle r="24"/>
-    <path d="M0,-24L3,-17L-3,-11L1,-5"/>
-    <path transform="rotate(90)" d="M0,-24L3,-17L-3,-11L1,-5"/>
-    <path transform="rotate(180)" d="M0,-24L3,-17L-3,-11L1,-5"/>
-    <path transform="rotate(270)" d="M0,-24L3,-17L-3,-11L1,-5"/>
-  </g>
-  <g transform="translate(680,130) scale(1.667)" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <circle r="24"/>
-    <path d="M0,-24L3,-17L-3,-11L1,-5"/>
-    <path transform="rotate(72)" d="M0,-24L3,-17L-3,-11L1,-5"/>
-    <path transform="rotate(144)" d="M0,-24L3,-17L-3,-11L1,-5"/>
-    <path transform="rotate(216)" d="M0,-24L3,-17L-3,-11L1,-5"/>
-    <path transform="rotate(288)" d="M0,-24L3,-17L-3,-11L1,-5"/>
-  </g>
-
-  <g font-family="sans-serif" text-anchor="middle" fill="#111111">
-    <text x="80" y="200" font-size="15" font-weight="bold">Comum</text>
-    <text x="230" y="200" font-size="15" font-weight="bold">Incomum</text>
-    <text x="380" y="200" font-size="15" font-weight="bold">Rara</text>
-    <text x="530" y="200" font-size="15" font-weight="bold">Épica</text>
-    <text x="680" y="200" font-size="15" font-weight="bold">Lendária</text>
-  </g>
-  <g font-family="sans-serif" text-anchor="middle" fill="#555555" font-size="12">
-    <text x="80" y="218">1 fissura</text>
-    <text x="230" y="218">2 fissuras</text>
-    <text x="380" y="218">3 fissuras</text>
-    <text x="530" y="218">4 fissuras</text>
-    <text x="680" y="218">5 fissuras</text>
-  </g>
-
-  <!-- Linha 2: teste de legibilidade em tamanho pequeno -->
-  <g transform="translate(80,262) scale(0.4)" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-    <circle r="24"/>
-    <path d="M0,-24L3,-17L-3,-11L1,-5"/>
-  </g>
-  <g transform="translate(230,262) scale(0.4)" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-    <circle r="24"/>
-    <path d="M0,-24L3,-17L-3,-11L1,-5"/>
-    <path transform="rotate(180)" d="M0,-24L3,-17L-3,-11L1,-5"/>
-  </g>
-  <g transform="translate(380,262) scale(0.4)" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-    <circle r="24"/>
-    <path d="M0,-24L3,-17L-3,-11L1,-5"/>
-    <path transform="rotate(120)" d="M0,-24L3,-17L-3,-11L1,-5"/>
-    <path transform="rotate(240)" d="M0,-24L3,-17L-3,-11L1,-5"/>
-  </g>
-  <g transform="translate(530,262) scale(0.4)" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-    <circle r="24"/>
-    <path d="M0,-24L3,-17L-3,-11L1,-5"/>
-    <path transform="rotate(90)" d="M0,-24L3,-17L-3,-11L1,-5"/>
-    <path transform="rotate(180)" d="M0,-24L3,-17L-3,-11L1,-5"/>
-    <path transform="rotate(270)" d="M0,-24L3,-17L-3,-11L1,-5"/>
-  </g>
-  <g transform="translate(680,262) scale(0.4)" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-    <circle r="24"/>
-    <path d="M0,-24L3,-17L-3,-11L1,-5"/>
-    <path transform="rotate(72)" d="M0,-24L3,-17L-3,-11L1,-5"/>
-    <path transform="rotate(144)" d="M0,-24L3,-17L-3,-11L1,-5"/>
-    <path transform="rotate(216)" d="M0,-24L3,-17L-3,-11L1,-5"/>
-    <path transform="rotate(288)" d="M0,-24L3,-17L-3,-11L1,-5"/>
-  </g>
-  <text x="380" y="298" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#555555">Teste de legibilidade em tamanho pequeno</text>
-
-  <!-- Linha 3: variantes de arte -->
-  <g transform="translate(230,372) scale(1.667)" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <circle r="24"/>
-    <circle r="30"/>
-    <path d="M0,-24L3,-17L-3,-11L1,-5"/>
-    <path transform="rotate(120)" d="M0,-24L3,-17L-3,-11L1,-5"/>
-    <path transform="rotate(240)" d="M0,-24L3,-17L-3,-11L1,-5"/>
-  </g>
-  <g transform="translate(530,372) scale(1.667)" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <circle r="24"/>
-    <circle cx="0" cy="-5" r="5"/>
-    <path d="M-3,-1L-5,11L5,11L3,-1"/>
-  </g>
-  <g font-family="sans-serif" text-anchor="middle" fill="#111111">
-    <text x="230" y="450" font-size="15" font-weight="bold">Arte alternativa</text>
-    <text x="530" y="450" font-size="15" font-weight="bold">Arte secreta</text>
-  </g>
-  <g font-family="sans-serif" text-anchor="middle" fill="#555555" font-size="12">
-    <text x="230" y="468">símbolo da carta + aro duplo (exemplo: 3 fissuras)</text>
-    <text x="530" y="468">fechadura no lugar das fissuras</text>
-  </g>
-
-  <!-- Identificadores de edição especial: não são níveis de raridade -->
-  <line x1="39" y1="500" x2="721" y2="500" stroke="#cbd6e1" stroke-width="1.5"/>
-  <text x="380" y="526" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#111111">IDENTIFICADORES DE EDIÇÃO ESPECIAL</text>
-  <text x="380" y="546" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#555555">Selos colecionáveis independentes da raridade da carta</text>
-
-  <!-- Founder Edition: medalhão com coroa -->
-  <g transform="translate(245,590)" fill="none" stroke="#9a6b18" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-    <circle r="31"/>
-    <circle r="25" stroke-width="1.5"/>
-    <path d="M-15,-7 L-12,-19 L0,-10 L12,-19 L15,-7 L12,2 L-12,2 Z"/>
-    <path d="M-12,8 H12"/>
-    <path d="M-5,15 H5"/>
-    <circle cx="-12" cy="-19" r="2" fill="#9a6b18" stroke="none"/>
-    <circle cy="-10" r="2" fill="#9a6b18" stroke="none"/>
-    <circle cx="12" cy="-19" r="2" fill="#9a6b18" stroke="none"/>
-  </g>
-  <text x="245" y="642" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">Founder Edition</text>
-
-  <!-- First Edition: selo numerado com numeral romano I -->
-  <g transform="translate(515,590)" fill="none" stroke="#365e85" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M0,-33 L27,-18 L27,18 L0,33 L-27,18 L-27,-18 Z"/>
-    <path d="M0,-26 L21,-14 L21,14 L0,26 L-21,14 L-21,-14 Z" stroke-width="1.5"/>
-    <path d="M-7,-11 H7 M0,-11 V13 M-7,13 H7"/>
-  </g>
-  <text x="515" y="642" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111111">First Edition</text>
-  <text x="380" y="654" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#555555">Uma carta pode ter qualquer raridade e receber um destes selos.</text>
 </svg>
