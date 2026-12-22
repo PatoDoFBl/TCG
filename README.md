@@ -2,6 +2,10 @@
 
 Este repositório é a fonte oficial do TCG autoral em desenvolvimento.
 
+## Acesso rápido
+
+**[Abrir o Gerador de Boosters](https://patodofbl.github.io/TCG/ferramentas/gerador/)** — cadastre cartas, configure tiragens, gere boosters e prepare folhas para impressão experimental.
+
 ## Estado do projeto
 
 O projeto está em desenvolvimento, com decisões oficiais já registradas e outras mecânicas ainda em proposta ou teste. A presença de uma ideia em documentos de trabalho não a torna regra oficial.
