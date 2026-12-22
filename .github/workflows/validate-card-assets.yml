@@ -6,6 +6,7 @@ on:
       - "CARTAS/**"
       - "scripts/validate-card-assets.js"
       - "scripts/audit-booster-readiness.js"
+      - ".github/workflows/validate-card-assets.yml"
   push:
     branches:
       - main
