@@ -22,6 +22,11 @@ const defaultTreatmentWeights = [
   {foil:50,"reverse-holo":50}
 ];
 const STORAGE_KEY = "tcg-booster-editor-draft-v3";
+const LEGACY_STORAGE_KEYS = [STORAGE_KEY, "tcg-booster-editor-draft-v2"];
+const DRAFT_DB_NAME = "tcg-booster-editor";
+const DRAFT_DB_VERSION = 1;
+const DRAFT_STORE = "drafts";
+let draftSaveQueue = Promise.resolve();
 const editorCards = [];
 const editorSlots = defaultRarityWeights.map((rarityWeights,i)=>({rarityWeights:{...rarityWeights},treatmentWeights:{...defaultTreatmentWeights[i]}}));
 let editorSparkha = {id:"", name:""};
@@ -29,6 +34,41 @@ let editingIndex = null;
 let pendingImageData = "";
 const pendingVariantImages = {};
 
+function openDraftDatabase() {
+  return new Promise((resolve,reject) => {
+    if (!("indexedDB" in window)) return reject(new Error("IndexedDB não está disponível neste navegador."));
+    const request = indexedDB.open(DRAFT_DB_NAME,DRAFT_DB_VERSION);
+    request.onupgradeneeded = () => {
+      const db=request.result;
+      if(!db.objectStoreNames.contains(DRAFT_STORE)) db.createObjectStore(DRAFT_STORE);
+    };
+    request.onsuccess=()=>resolve(request.result);
+    request.onerror=()=>reject(request.error||new Error("Falha ao abrir o armazenamento local."));
+    request.onblocked=()=>reject(new Error("O armazenamento está bloqueado por outra aba do gerador."));
+  });
+}
+async function readStoredDraft() {
+  const db=await openDraftDatabase();
+  try {
+    return await new Promise((resolve,reject)=>{
+      const request=db.transaction(DRAFT_STORE,"readonly").objectStore(DRAFT_STORE).get("current");
+      request.onsuccess=()=>resolve(request.result||null);
+      request.onerror=()=>reject(request.error);
+    });
+  } finally { db.close(); }
+}
+async function writeStoredDraft(draft) {
+  const db=await openDraftDatabase();
+  try {
+    await new Promise((resolve,reject)=>{
+      const tx=db.transaction(DRAFT_STORE,"readwrite");
+      tx.objectStore(DRAFT_STORE).put(draft,"current");
+      tx.oncomplete=resolve;
+      tx.onerror=()=>reject(tx.error||new Error("Falha ao gravar o rascunho."));
+      tx.onabort=()=>reject(tx.error||new Error("Gravação do rascunho cancelada."));
+    });
+  } finally { db.close(); }
+}
 function el(tag, attrs={}, children=[]) {
   const node=document.createElement(tag);
   for (const [key,value] of Object.entries(attrs)) {
@@ -44,17 +84,35 @@ function setEditorStatus(message,error=false) {
   if(node){node.textContent=message;node.className="status"+(error?" error":" ok");}
 }
 function saveDraft() {
-  try { localStorage.setItem(STORAGE_KEY,JSON.stringify({cards:editorCards,slots:editorSlots,sparkha:editorSparkha})); }
-  catch { setEditorStatus("O rascunho excedeu o espaço local disponível. Exporte o catálogo JSON para guardar os dados.",true); }
+  const snapshot={cards:editorCards,slots:editorSlots,sparkha:editorSparkha,savedAt:new Date().toISOString()};
+  draftSaveQueue=draftSaveQueue.catch(()=>{}).then(()=>writeStoredDraft(snapshot)).catch(error=>{
+    const detail=error?.name==="QuotaExceededError"?" O navegador ficou sem espaço disponível até no IndexedDB.":" "+(error?.message||"Verifique as permissões de armazenamento.");
+    setEditorStatus("Não foi possível salvar o rascunho no IndexedDB."+detail+" Exporte o catálogo JSON para criar uma cópia de segurança.",true);
+  });
+  return draftSaveQueue;
 }
-function restoreDraft() {
-  try {
-    const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||localStorage.getItem("tcg-booster-editor-draft-v2")||"null");
-    if(!saved)return;
-    if(Array.isArray(saved.cards)) editorCards.push(...saved.cards.map(normalizeCard));
-    if(Array.isArray(saved.slots)&&saved.slots.length===7) saved.slots.forEach((s,i)=>Object.assign(editorSlots[i],s));
-    if(saved.sparkha&&typeof saved.sparkha==="object") editorSparkha={id:String(saved.sparkha.id||""),name:String(saved.sparkha.name||"")};
-  } catch { localStorage.removeItem(STORAGE_KEY); }
+async function restoreDraft() {
+  let saved=null;
+  try { saved=await readStoredDraft(); }
+  catch(error) { setEditorStatus("Não foi possível acessar o armazenamento persistente do navegador. "+(error?.message||""),true); }
+  if(!saved) {
+    for(const key of LEGACY_STORAGE_KEYS) {
+      try { const raw=localStorage.getItem(key); if(raw) { saved=JSON.parse(raw); break; } }
+      catch(error) { setEditorStatus("O rascunho antigo não pôde ser lido. Não removi os dados locais.",true); return; }
+    }
+    if(saved) {
+      try {
+        await writeStoredDraft({...saved,savedAt:new Date().toISOString(),migratedFromLocalStorage:true});
+        setEditorStatus("Rascunho antigo recuperado e migrado para IndexedDB. A cópia anterior foi mantida.");
+      } catch(error) {
+        setEditorStatus("Encontrei um rascunho antigo, mas não consegui migrá-lo. A cópia original foi preservada. "+(error?.message||""),true);
+      }
+    }
+  }
+  if(!saved)return;
+  if(Array.isArray(saved.cards)) editorCards.push(...saved.cards.map(normalizeCard));
+  if(Array.isArray(saved.slots)&&saved.slots.length===7) saved.slots.forEach((slot,i)=>Object.assign(editorSlots[i],slot));
+  if(saved.sparkha&&typeof saved.sparkha==="object") editorSparkha={id:String(saved.sparkha.id||""),name:String(saved.sparkha.name||"")};
 }
 function normalizeCard(card) {
   const c={...card};
@@ -572,6 +630,9 @@ document.getElementById("importCatalogEditor").addEventListener("change",e=>impo
 document.getElementById("importConfigEditor").addEventListener("change",e=>importJson(e.target.files[0],"config"));
 document.getElementById("importSparkEditor").addEventListener("change",e=>importJson(e.target.files[0],"spark"));
 document.getElementById("resetOddsBtn").addEventListener("click",resetDefaultSlots);
-restoreDraft();applyDefaultSlots();setField("sparkId",editorSparkha.id);setField("sparkName",editorSparkha.name);
-renderCardEditor();renderSlotEditor();clearCardForm();restoreGithubToken();updateTreatmentControls();
-setEditorStatus(editorCards.length?"Rascunho local recuperado automaticamente.":"Cadastro pronto. Nenhuma carta foi criada automaticamente.");
+restoreDraft().then(()=>{
+  applyDefaultSlots();setField("sparkId",editorSparkha.id);setField("sparkName",editorSparkha.name);
+  renderCardEditor();renderSlotEditor();clearCardForm();updateTreatmentControls();
+  setEditorStatus(editorCards.length?"Rascunho recuperado do armazenamento persistente.":"Cadastro pronto. Nenhuma carta foi criada automaticamente.");
+}).catch(error=>setEditorStatus("Falha ao recuperar o rascunho: "+(error?.message||error),true));
+restoreGithubToken();
