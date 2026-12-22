@@ -12,7 +12,7 @@ A aba **Cadastro de cartas** exibe a lista de cartas em ordem crescente do códi
 - A distribuição padrão de raridade crescente é uma configuração de protótipo, não uma aprovação de odds oficiais.
 - O botão **Usar estes dados no gerador** carrega os registros na sessão atual para gerar ou simular.
 - Os botões de exportação baixam catálogo, configuração e registro da Fagulha em JSON para guardar e reutilizar.
-- O editor salva automaticamente um rascunho no armazenamento local do navegador e tenta recuperá-lo na próxima visita. Esse rascunho não é sincronizado entre dispositivos ou navegadores; exporte os JSONs para manter cópia externa.
+- O editor salva automaticamente o rascunho completo, incluindo imagens em alta resolução, no IndexedDB do navegador; o `localStorage` fica reservado para pequenas preferências e o token do GitHub. O editor migra automaticamente um rascunho antigo do `localStorage` para o IndexedDB sem apagar a cópia antiga. O rascunho não é sincronizado entre dispositivos ou navegadores; exporte os JSONs para manter cópia externa.
 - É possível importar os três JSONs diretamente no editor, ajustar os dados visualmente e exportá-los novamente.
 
 ## Assistente de prompts de arte
@@ -101,7 +101,7 @@ Depois abra `http://localhost:8000/ferramentas/gerador/`.
 
 - O editor não cria cartas oficiais nem define odds.
 - A elegibilidade de tratamentos e prompts especiais segue a regra imutável **VIS-001**, registrada em `DECISOES.md` e detalhada em `CARTAS/protocolo_de_cartas.md`: Comum/Incomum até Foil; Rara até Full Art; Épica até Alt Art; Lendária até Arte Secreta. A interface oculta e bloqueia opções acima do teto; nenhuma ferramenta ou agente pode criar exceções. Só uma ordem direta e explícita do proprietário pode alterar a regra.
-- O rascunho do editor fica somente no armazenamento local deste navegador; exporte os JSONs para backup.
+- O rascunho do editor fica somente no IndexedDB deste navegador; exporte os JSONs para backup. O espaço disponível depende do navegador e do dispositivo.
 - A folha é um protótipo de imposição. Margens físicas, sangria, marcas de corte, perfil de cor e alinhamento duplex ainda exigem validação.
 - O verso selecionado é repetido nas oito posições. Faça prova em papel comum antes de imprimir cartas finais.
 - A interface ainda precisa de teste manual no navegador com catálogo real e impressora.
