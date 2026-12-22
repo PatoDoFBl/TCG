@@ -44,13 +44,13 @@ Somente decisões explicitamente aprovadas pelo proprietário entram aqui.
 - **Impactos/documentos afetados:** CARTAS/cartas.json. A carta está aprovada em nome, conceito, elemento, raridade, atributos e texto de jogo. A arte final e o tratamento visual ainda não foram definidos; por isso, permanece desabilitada para boosters até configuração posterior.
 - **Revisão futura:** Ajustes de balanceamento ou de acabamento visual exigem nova decisão explícita.
 
-### NEU-001 — Itens e Táticas são neutros e não possuem elemento
-- **Status:** APROVADO
-- **Data:** 22/12/2026
-- **Decisão:** Toda carta dos tipos **Item** e **Tática** é neutra e não possui elemento. No catálogo, o campo `element` deve ser `null` para esses tipos. A identidade elemental fica restrita às cartas de Criatura, salvo nova decisão explícita do proprietário.
-- **Motivo:** Evitar que Itens e Táticas sejam vinculados a um elemento específico e permitir que funcionem como recursos/ações neutras, sem criar restrições elementais implícitas.
+### NEU-001 — Itens e Táticas podem ser neutros ou elementais
+- **Status:** APROVADO — REVISÃO DE 22/12/2026
+- **Decisão:** Cartas dos tipos **Item** e **Tática** podem ser neutras (`element: null`) ou possuir um dos cinco elementos do jogo (Arcano, Terra, Água, Ar ou Fogo), conforme o conceito e o efeito de cada carta. Nenhum desses tipos é obrigado a ser neutro. O elemento deve ser definido individualmente; não deve ser inferido apenas pelo tipo.
+- **Exemplo:** **01/011 — Estilhaço Arcano** é uma Tática elemental do elemento Arcano.
+- **Motivo:** Permitir itens e táticas com identidade elemental quando isso fizer sentido para seu conceito, sem eliminar opções neutras.
 - **Impactos/documentos afetados:** `CARTAS/cartas.json`, `CARTAS/modelo_de_carta.md`, `CARTAS/protocolo_de_cartas.md`, editor/gerador e validações de cartas.
-- **Revisão futura:** Somente mediante nova decisão explícita do proprietário.
+- **Revisão futura:** Novas cartas continuam sendo definidas individualmente pelo criador.
 
 ### VIS-001 — Limites imutáveis de tratamento artístico por raridade
 - **Status:** APROVADO — REGRA IMUTÁVEL
