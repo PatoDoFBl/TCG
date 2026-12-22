@@ -44,10 +44,10 @@
 - Não transforme detalhes usados apenas para preencher um mockup em cânone ou regra do jogo.
 - Não altere decisões aprovadas sem autorização explícita.
 
-## 5. Neutralidade de Itens e Táticas
-- Toda carta do tipo `item` ou `tática` é **neutra** e não possui elemento.
-- No catálogo JSON, o campo `element` deve ser `null` para Itens e Táticas; não atribua Arcano, Terra, Água, Ar ou Fogo a esses tipos.
-- O editor/gerador deve tratar o elemento como não aplicável nesses tipos e não oferecer seleção elemental para eles.
+## 5. Elementos em Itens e Táticas
+- Cartas dos tipos `item` e `tática` podem ser **neutras** (`element: null`) ou **elementais**, usando Arcano, Terra, Água, Ar ou Fogo.
+- O elemento é definido individualmente pelo criador conforme o conceito e o efeito da carta; não é determinado automaticamente pelo tipo.
+- O editor/gerador deve permitir selecionar `Neutro` ou um dos cinco elementos para Itens e Táticas.
 - Cartas do tipo `criatura` continuam seguindo seu campo `element` normalmente.
 
 ## 6. Estrutura obrigatória de poderes para criaturas
