@@ -44,6 +44,14 @@ Somente decisões explicitamente aprovadas pelo proprietário entram aqui.
 - **Impactos/documentos afetados:** CARTAS/cartas.json. A carta está aprovada em nome, conceito, elemento, raridade, atributos e texto de jogo. A arte final e o tratamento visual ainda não foram definidos; por isso, permanece desabilitada para boosters até configuração posterior.
 - **Revisão futura:** Ajustes de balanceamento ou de acabamento visual exigem nova decisão explícita.
 
+### NEU-001 — Itens e Táticas são neutros e não possuem elemento
+- **Status:** APROVADO
+- **Data:** 22/12/2026
+- **Decisão:** Toda carta dos tipos **Item** e **Tática** é neutra e não possui elemento. No catálogo, o campo `element` deve ser `null` para esses tipos. A identidade elemental fica restrita às cartas de Criatura, salvo nova decisão explícita do proprietário.
+- **Motivo:** Evitar que Itens e Táticas sejam vinculados a um elemento específico e permitir que funcionem como recursos/ações neutras, sem criar restrições elementais implícitas.
+- **Impactos/documentos afetados:** `CARTAS/cartas.json`, `CARTAS/modelo_de_carta.md`, `CARTAS/protocolo_de_cartas.md`, editor/gerador e validações de cartas.
+- **Revisão futura:** Somente mediante nova decisão explícita do proprietário.
+
 ### VIS-001 — Limites imutáveis de tratamento artístico por raridade
 - **Status:** APROVADO — REGRA IMUTÁVEL
 - **Data:** 20/12/2026
