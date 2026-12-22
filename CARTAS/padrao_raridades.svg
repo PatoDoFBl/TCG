@@ -1,25 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img">
-  <title>Referência visual geral dos símbolos de raridade e tratamentos especiais</title>
-  <desc>Sete símbolos geométricos minimalistas em preto e branco: Comum, Incomum, Rara, Épica, Lendária, Alt Art e Secreta.</desc>
-  <rect width="1200" height="760" fill="#000"/>
-  <g fill="#fff" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M180 85 Q195 175 285 190 Q195 205 180 295 Q165 205 75 190 Q165 175 180 85Z" stroke="none"/>
-    <path d="M600 85 Q615 175 705 190 Q615 205 600 295 Q585 205 495 190 Q585 175 600 85Z" stroke="none"/>
-    <path d="M520 110L548 138L535 150Z M680 110L665 150L652 138Z M520 270L548 242L535 230Z M680 270L652 230L665 242Z" stroke="none"/>
-    <path d="M1020 75L1120 190L1020 305L920 190Z M1020 125L1075 190L1020 255L965 190Z" fill="none" stroke-width="7"/>
-    <path d="M180 395L275 500L180 605L85 500Z M180 440L235 500L180 560L125 500Z" fill="none" stroke-width="7"/>
-    <path d="M180 365L194 390L180 405L166 390Z M180 595L194 610L180 635L166 610Z M45 500L70 486L85 500L70 514Z M275 500L290 486L315 500L290 514Z" stroke="none"/>
-    <circle cx="600" cy="500" r="105" fill="none" stroke-width="7" stroke-dasharray="145 24"/>
-    <path d="M600 410L680 500L600 590L520 500Z M600 445L655 500L600 555L545 500Z" fill="none" stroke-width="7"/>
-    <path d="M600 375L615 400L600 425L585 400Z M600 575L615 600L600 625L585 600Z" stroke="none"/>
-    <path d="M890 405L980 500L890 595L800 500Z M890 445L945 500L890 555L835 500Z" fill="none" stroke-width="7"/>
-    <ellipse cx="890" cy="500" rx="155" ry="42" transform="rotate(-28 890 500)" fill="none" stroke-width="9"/>
-    <path d="M1020 380L1035 470L1110 500L1035 530L1020 620L1005 530L930 500L1005 470Z" stroke="none"/>
-    <path d="M1020 430L1030 480L1075 500L1030 520L1020 570L1010 520L965 500L1010 480Z" fill="#000" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img">
+  <title>Referência visual geral — raridades e tratamentos especiais</title>
+  <desc>Sete símbolos minimalistas em preto e branco, organizados em duas linhas sem sobreposição: Comum, Incomum, Rara, Épica, Lendária, Alt Art e Secreta.</desc>
+  <rect width="1200" height="900" fill="#000"/>
+  <g fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Comum -->
+    <path d="M150 110 L245 220 L150 330 L55 220 Z" fill="#fff" stroke="none"/>
+    <!-- Incomum -->
+    <path d="M450 110 L545 220 L450 330 L355 220 Z" fill="#fff" stroke="none"/>
+    <circle cx="450" cy="82" r="10" fill="#fff" stroke="none"/>
+    <circle cx="588" cy="220" r="10" fill="#fff" stroke="none"/>
+    <circle cx="450" cy="358" r="10" fill="#fff" stroke="none"/>
+    <circle cx="312" cy="220" r="10" fill="#fff" stroke="none"/>
+    <!-- Rara -->
+    <path d="M750 110 L845 220 L750 330 L655 220 Z M750 155 L806 220 L750 285 L694 220 Z"/>
+    <!-- Épica -->
+    <path d="M1050 100 L1145 220 L1050 340 L955 220 Z M1050 145 L1109 220 L1050 295 L991 220 Z"/>
+    <path d="M1050 65 L1064 88 L1050 101 L1036 88 Z M1050 339 L1064 362 L1050 375 L1036 362 Z"/>
+    <!-- Lendária -->
+    <circle cx="300" cy="650" r="112"/>
+    <path d="M300 535 L385 650 L300 765 L215 650 Z M300 575 L355 650 L300 725 L245 650 Z"/>
+    <!-- Alt Art -->
+    <path d="M600 540 L685 650 L600 760 L515 650 Z M600 580 L655 650 L600 720 L545 650 Z"/>
+    <ellipse cx="600" cy="650" rx="145" ry="48" transform="rotate(-32 600 650)"/>
+    <!-- Secreta -->
+    <path d="M900 540 L985 650 L900 760 L815 650 Z"/>
+    <circle cx="900" cy="625" r="25"/>
+    <path d="M858 660 Q858 642 875 642 H925 Q942 642 942 660 V700 H858 Z"/>
   </g>
-  <g fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="28" letter-spacing="5" text-anchor="middle">
-    <text x="180" y="345">COMUM</text><text x="600" y="345">INCOMUM</text><text x="1020" y="345">RARA</text>
-    <text x="180" y="690">ÉPICA</text><text x="600" y="690">LENDÁRIA</text><text x="890" y="690">ALT ART</text><text x="1020" y="690">SECRETA</text>
+  <g fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="600" letter-spacing="4" text-anchor="middle">
+    <text x="150" y="430">COMUM</text>
+    <text x="450" y="430">INCOMUM</text>
+    <text x="750" y="430">RARA</text>
+    <text x="1050" y="430">ÉPICA</text>
+    <text x="300" y="835">LENDÁRIA</text>
+    <text x="600" y="835">ALT ART</text>
+    <text x="900" y="835">SECRETA</text>
   </g>
 </svg>
