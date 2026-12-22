@@ -139,7 +139,24 @@ function generate(amount) {
     renderStats(batch); renderBoosters(batch);
     $("results").classList.remove("hidden");
     $("printBtn").disabled = false;
-    setStatus(`Lote gerado: ${batch.boostersGenerated} boosters completos. Nenhuma carta se repete dentro de cada booster.`, "ok");
+    const missingArtwork = new Map();
+    for (const booster of batch.boosters) {
+      for (const pull of booster.pulls) {
+        const source = state.cards.find(item => item.id === pull.cardId);
+        if (source && !imageFor(source, pull.treatment)) {
+          missingArtwork.set(source.id, source.collector_number || source.name || source.id);
+        }
+      }
+    }
+    const baseMessage = `Lote gerado: ${batch.boostersGenerated} boosters completos. Nenhuma carta se repete dentro de cada booster.`;
+    if (missingArtwork.size) {
+      const labels = [...missingArtwork.values()];
+      const preview = labels.slice(0, 8).join(", ");
+      const remainder = labels.length > 8 ? ` e mais ${labels.length - 8}` : "";
+      setStatus(`${baseMessage}\nAtenção: ${missingArtwork.size} carta(s) sorteada(s) não possuem arte disponível para o tratamento selecionado: ${preview}${remainder}. Na impressão, elas aparecerão como espaços reservados.`, "warning");
+    } else {
+      setStatus(baseMessage, "ok");
+    }
   } catch (error) {
     state.batch = null; $("printBtn").disabled = true;
     setStatus(error.message, "error");

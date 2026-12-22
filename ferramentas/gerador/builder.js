@@ -389,6 +389,9 @@ function renderCardEditor() {
     main.append(el("strong",{text:(card.collector_number?card.collector_number+" · ":"")+(card.name||"Sem nome")}));
     main.append(el("div",{class:"note",text:[card.rarity,card.type,card.element].filter(Boolean).join(" · ")}));
     main.append(el("div",{class:"note",text:"Tratamento máximo: "+(treatmentLabels[card.booster.maximum_treatment]||"não definido")+" · Opções: "+(card.booster.treatments.map(t=>treatmentLabels[t]||t).join(", ")||"não definidas")}));
+    if(!cardImage(card)){
+      main.append(el("div",{class:"warning",text:"Sem arte-base cadastrada. Se esta carta for sorteada, a prévia e a impressão poderão exibir um espaço reservado."}));
+    }
     const checkLabel=el("label",{class:"editor-check"});
     const check=el("input",{type:"checkbox"});check.checked=card.booster.enabled;
     check.addEventListener("change",()=>{card.booster.enabled=check.checked;saveDraft();});

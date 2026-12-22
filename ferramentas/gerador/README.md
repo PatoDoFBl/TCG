@@ -38,6 +38,8 @@ A aba **Cadastro de cartas** exibe a lista de cartas em ordem crescente do códi
 - Se faltar carta elegível para uma combinação sorteada, o booster falha com mensagem explícita; não troca raridade ou tratamento silenciosamente.
 - A Fagulha é fornecida separadamente e ocupa o oitavo espaço garantido.
 - Não use dados fictícios como se fossem cartas reais do catálogo.
+- O cadastro sinaliza cartas marcadas como elegíveis que ainda não possuem arte-base cadastrada. O aviso não altera a elegibilidade nem bloqueia testes.
+- Após a geração, o resultado identifica cartas sorteadas sem arte disponível para o tratamento selecionado. A impressão usa espaço reservado nesses casos; revise e associe a arte antes de produzir folhas físicas definitivas.
 
 ## Tiragens promocionais numeradas
 
