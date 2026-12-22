@@ -509,7 +509,7 @@
       "collection": "1ª Coleção",
       "edition": "1ª Edição",
       "type": "tática",
-      "element": null,
+      "element": "Arcano",
       "rarity": "Comum",
       "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
       "stats": {},
