@@ -5,6 +5,8 @@ on:
     paths:
       - "CARTAS/**"
       - "scripts/validate-card-assets.js"
+      - "scripts/audit-booster-readiness.js"
+      - ".github/workflows/validate-card-assets.yml"
   push:
     branches:
       - main
@@ -26,3 +28,6 @@ jobs:
 
       - name: Validate card assets
         run: node scripts/validate-card-assets.js
+
+      - name: Audit booster readiness (warnings do not block)
+        run: node scripts/audit-booster-readiness.js
