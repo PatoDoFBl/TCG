@@ -5,6 +5,7 @@ const PROMO_DB_NAME = "tcg-promo-print-runs";
 const PROMO_DB_VERSION = 1;
 const PROMO_STORE = "runs";
 const CARD_CATALOG_URL = "../../CARTAS/cartas.json";
+const PROMO_BACK_IMAGE_URL = "../../CARTAS/ARTES/dorso-geral.webp";
 
 const byId = (id) => document.getElementById(id);
 const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
@@ -90,7 +91,8 @@ function initPromoPrintRuns() {
       <h3 style="margin-top:18px">Exemplares preparados</h3>
       <div id="promoRunList"></div>
       <div class="actions"><button type="button" id="printPromoRuns" disabled>Pré-visualizar / imprimir tiragem</button><button type="button" class="secondary" id="exportPromoRuns" disabled>Exportar registro JSON</button></div>
-      <p class="note">A folha usa A4 retrato, cartas 63 × 88 mm, até nove exemplares por página. Faça uma prova em papel comum e confira margens e escala antes da impressão final.</p>
+      <p class="note">A folha usa A4 retrato, cartas 63 × 88 mm, até nove exemplares por página. A impressão gera páginas de frente e verso correspondentes, sem medalhão, faixa ou numeração sobreposta.</p>
+      <div class="note"><strong>Impressão frente e verso:</strong> no duplex automático, selecione “virar pela borda longa”. Para recolocar manualmente, imprima uma única frente de teste, marque o lado que sai voltado para cima e a borda que entra primeiro; depois imprima o verso correspondente. O sentido varia conforme a impressora. Confira o alinhamento em papel comum.</div>
     </div>`;
 
 
@@ -147,40 +149,32 @@ function initPromoPrintRuns() {
   }
 
   function printHtml(copies) {
-    const pages = [];
+    const frontPages = [];
+    const backPages = [];
     for (let i = 0; i < copies.length; i += 9) {
-      const pageCards = copies.slice(i, i + 9).map(copy => `
-        <article class="card">
-          <img src="${escapeHtml(copy.image_url)}" alt="">
-          <div class="medal" aria-label="Edição promocional, exemplar número ${escapeHtml(copy.number)}">
-            <span class="medal-top">✦ EDIÇÃO ✦</span>
-            <strong>#${escapeHtml(copy.number)}</strong>
-            <span class="medal-bottom">LIMITADA</span>
-          </div>
-          <div class="edition-ribbon">${escapeHtml(copy.edition_label)}</div>
-        </article>`).join("");
-      pages.push(`<section class="sheet">${pageCards}</section>`);
+      const pageCards = copies.slice(i, i + 9);
+      const fronts = pageCards.map(copy => \`
+        <article class="card"><img src="\${escapeHtml(copy.image_url)}" alt=""></article>\`).join("");
+      const backs = pageCards.map((copy, index) => ({index, column:index % 3, row:Math.floor(index / 3)}))
+        .sort((a,b) => a.row-b.row || b.column-a.column)
+        .map(() => \`
+        <article class="card"><img src="\${escapeHtml(PROMO_BACK_IMAGE_URL)}" alt=""></article>\`).join("");
+      frontPages.push(\`<section class="sheet front-sheet">\${fronts}</section>\`);
+      backPages.push(\`<section class="sheet back-sheet">\${backs}</section>\`);
     }
-    return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Tiragem promocional numerada</title>
+    return \`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Tiragem promocional — frente e verso</title>
       <style>
         *{box-sizing:border-box}
         @page{size:A4 portrait;margin:0}
         html,body{margin:0;padding:0;background:#fff;color:#111;font-family:Arial,sans-serif}
-        .sheet{width:210mm;height:297mm;padding:14.5mm 8.5mm 14.5mm;display:grid;grid-template-columns:repeat(3,63mm);grid-template-rows:repeat(3,88mm);gap:2mm;justify-content:center;align-content:center;page-break-after:always;break-after:page}
+        .sheet{width:210mm;height:297mm;padding:14.5mm 8.5mm;display:grid;grid-template-columns:repeat(3,63mm);grid-template-rows:repeat(3,88mm);gap:2mm;justify-content:center;align-content:center;page-break-after:always;break-after:page}
         .sheet:last-child{page-break-after:auto;break-after:auto}
         .card{width:63mm;height:88mm;position:relative;overflow:hidden;break-inside:avoid;background:#fff}
         .card>img{display:block;width:63mm;height:88mm;object-fit:fill}
-        .medal{position:absolute;top:20.5mm;left:7mm;width:19mm;height:19mm;border-radius:50%;border:1.35mm double #f8df91;background:radial-gradient(circle at 32% 25%,#fff9d9 0,#e8bd58 22%,#a87524 55%,#4c2d0c 100%);box-shadow:0 0 0 .8mm #39240b,0 0 0 1.25mm #d9b45e,0 1.4mm 2.5mm #000b,inset 0 0 1.5mm #fff6;color:#241605;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:3}
-        .medal:before{content:"";position:absolute;inset:1.25mm;border:.35mm solid #fff0b0;border-radius:50%;box-shadow:inset 0 0 1mm #684515}
-        .medal:after{content:"✦";position:absolute;top:1.25mm;right:1.7mm;font-size:2mm;color:#fff4c5;text-shadow:0 .2mm .4mm #4b2b08}
-        .medal-top{font-size:1.75mm;line-height:1.2;font-weight:900;letter-spacing:.22mm;text-shadow:0 .2mm .3mm #fff8}
-        .medal strong{font-size:5.8mm;line-height:1.05;font-family:Georgia,serif;text-shadow:0 .3mm .4mm #fff8,0 .4mm .6mm #39240b}
-        .medal-bottom{font-size:1.45mm;line-height:1.2;font-weight:900;letter-spacing:.22mm}
-        .edition-ribbon{position:absolute;z-index:3;top:40.5mm;left:6mm;max-width:30mm;padding:1.2mm 2mm;background:linear-gradient(90deg,#291a09,#684515 12%,#c99a37 50%,#684515 88%,#291a09);border:.35mm solid #f2d27a;color:#fff6d8;font-size:1.9mm;line-height:1.2;font-weight:900;letter-spacing:.15mm;text-align:center;text-shadow:0 .2mm .3mm #211304;box-shadow:0 .7mm 1.2mm #0009}
         @media screen{body{background:#e6e6e6}.sheet{margin:8mm auto;background:#fff;box-shadow:0 2mm 6mm #0003}}
-      </style></head><body>${pages.join("")}<script>
+      </style></head><body>\${frontPages.join("")}\${backPages.join("")}<script>
         window.addEventListener("load",()=>{const imgs=[...document.images];Promise.all(imgs.map(img=>img.complete?Promise.resolve():new Promise(resolve=>{img.onload=resolve;img.onerror=resolve;}))).then(()=>setTimeout(()=>window.print(),300));});
-      <\/script></body></html>`;
+      <\\/script></body></html>\`;
   }
 
   cardSelect.addEventListener("change", () => {
