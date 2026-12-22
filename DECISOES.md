@@ -53,6 +53,16 @@ Somente decisões explicitamente aprovadas pelo proprietário entram aqui.
 - **Impactos/documentos afetados:** CARTAS/protocolo_de_cartas.md, CARTAS/modelo_de_carta.md, ferramentas/gerador e validações de catálogo.
 - **Revisão futura:** Somente mediante ordem direta e explícita do proprietário.
 
+
+### VIS-002 — Referência visual monocromática de raridades e tratamentos especiais
+- **Status:** APROVADO COMO REFERÊNCIA VISUAL
+- **Data:** 22/12/2026
+- **Decisão:** Adotar `CARTAS/padrao_raridades.svg` como referência visual geral para os símbolos de Comum, Incomum, Rara, Épica, Lendária, Alt Art e Secreta. A linguagem visual aprovada é minimalista, geométrica e exclusivamente em preto e branco.
+- **Escopo:** Esta decisão aprova a direção visual e os símbolos como referência geral. Não altera os limites de tratamento definidos em VIS-001, não muda raridades de cartas e não determina por si só a implementação dos símbolos no layout final das cartas ou no gerador.
+- **Motivo:** Estabelecer uma identidade visual consistente, legível em tamanhos pequenos e independente de cores.
+- **Impactos/documentos afetados:** `CARTAS/padrao_raridades.svg` como referência para futuras aplicações visuais.
+- **Revisão futura:** Alterações na referência exigem nova aprovação do criador.
+
 ### PROMO-001 — Founders Edition e First Edition como cartas promocionais
 - **Status:** APROVADO
 - **Data:** 20/12/2026
