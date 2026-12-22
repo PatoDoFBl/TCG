@@ -30,7 +30,7 @@ jobs:
         run: |
           mkdir -p site/ferramentas site/scripts
           cp -R ferramentas/gerador site/ferramentas/gerador
-          cp scripts/booster-generator.mjs scripts/print-sheet-layout.mjs site/scripts/
+          cp scripts/booster-generator.mjs scripts/print-sheet-layout.mjs scripts/promo-run-validation.mjs site/scripts/
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

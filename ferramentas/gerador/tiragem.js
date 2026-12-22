@@ -1,4 +1,5 @@
 // Tiragens promocionais numeradas — independente do catálogo de boosters.
+import { parsePromoNumbers, parsePromoArtworkFilename, hasCompletePromoArtwork } from "../../scripts/promo-run-validation.mjs";
 const STORAGE_KEY = "tcg-promo-print-runs-v1";
 const CARD_CATALOG_URL = "../../CARTAS/cartas.json";
 
@@ -159,17 +160,14 @@ function initPromoPrintRuns() {
       return setStatus("Marque Promoção numerada na ficha desta carta e salve o catálogo antes de preparar a tiragem.", true);
     }
     if (runs.some(run => run.card_id === card.id)) return setStatus("A tiragem desta carta já foi adicionada. Remova-a antes de preparar novamente.", true);
-    const numbers = numbersInput.value.split(/[,\s;]+/).map(value => value.trim()).filter(Boolean);
-    if (!numbers.length) return setStatus("Informe ao menos uma numeração. A quantidade de cópias será o total de números informados.", true);
-    if (numbers.some(value => !/^[0-9]{1,4}$/.test(value))) return setStatus("Use apenas números inteiros não negativos, separados por vírgula.", true);
+    let numbers;
+    try { numbers = parsePromoNumbers(numbersInput.value); }
+    catch (error) { return setStatus(error.message, true); }
     const src = imageSource(card);
     const artworks = {};
     try {
       for (const file of [...artworkInput.files]) {
-        const parts = file.name.split(".");
-        const fileNumber = parts.shift();
-        const extension = parts.pop()?.toLowerCase();
-        if (parts.length || !/^[0-9]{1,4}$/.test(fileNumber) || !["png","jpg","jpeg","webp","gif"].includes(extension)) throw new Error("Nome de arquivo inválido: " + file.name + ". Use o número como nome, por exemplo 0.png.");
+        const fileNumber = parsePromoArtworkFilename(file.name);
         const dataUrl = await new Promise((resolve, reject) => {
           const reader = new FileReader();
           reader.onload = () => resolve(String(reader.result));
@@ -178,7 +176,7 @@ function initPromoPrintRuns() {
         });
         artworks[fileNumber] = dataUrl;
       }
-      if (!src && numbers.some(number => !artworks[String(number)])) return setStatus("Sem arte-base: envie uma imagem para cada numeração informada.", true);
+      if (!hasCompletePromoArtwork(numbers, artworks, src)) return setStatus("Sem arte-base: envie uma imagem para cada numeração informada.", true);
     } catch (error) { return setStatus(error.message, true); }
     runs.push({
       card_id: card.id,
