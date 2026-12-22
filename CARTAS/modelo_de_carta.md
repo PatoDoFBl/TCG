@@ -9,7 +9,7 @@
 - **Coleção:**
 - **Edição:**
 - **Tipo/subtipo:**
-- **Elemento:**
+- **Elemento:** (obrigatório para Criatura; Item e Tática são neutros e devem usar `null` no catálogo)
 - **Raridade:** (usar obrigatoriamente o símbolo do arquivo `padrao_raridades.svg`)
 - **Tratamento artístico:** (tradicional / Full Art / outro aprovado)
 - **Variante especial:** (nenhuma / Arte Alternativa / Arte Secreta)
@@ -28,6 +28,7 @@
 - **Versão e notas de teste:**
 
 ## Regras
+- Cartas dos tipos **Item** e **Tática** são neutras e não possuem elemento; no catálogo, `element` deve ser `null`. Apenas Criaturas recebem elemento, salvo nova decisão explícita do proprietário.
 - O código segue o formato **EE/CCC**: dois dígitos para a edição e três dígitos para a posição sequencial da carta dentro daquela edição.
 - **Ordem obrigatória do catálogo JSON:** o array `cards` em `CARTAS/cartas.json` deve permanecer em ordem crescente numérica pelo `collector_number` (primeiro edição EE, depois número sequencial CCC). Ex.: `01/001`, `01/002`, `01/003` ... `02/001`. Nunca ordenar alfabeticamente pelo nome nem pelo ID. Cartas sem código válido ficam depois das numeradas, preservando entre si a ordem original até receberem numeração válida.
 - Exemplo: **01/003** = carta **003** da edição **01**.

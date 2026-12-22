@@ -44,7 +44,13 @@
 - Não transforme detalhes usados apenas para preencher um mockup em cânone ou regra do jogo.
 - Não altere decisões aprovadas sem autorização explícita.
 
-## 5. Estrutura obrigatória de poderes para criaturas
+## 5. Neutralidade de Itens e Táticas
+- Toda carta do tipo `item` ou `tática` é **neutra** e não possui elemento.
+- No catálogo JSON, o campo `element` deve ser `null` para Itens e Táticas; não atribua Arcano, Terra, Água, Ar ou Fogo a esses tipos.
+- O editor/gerador deve tratar o elemento como não aplicável nesses tipos e não oferecer seleção elemental para eles.
+- Cartas do tipo `criatura` continuam seguindo seu campo `element` normalmente.
+
+## 6. Estrutura obrigatória de poderes para criaturas
 - Toda carta do tipo `criatura` deve possuir exatamente um campo `base_attack` com nome próprio, dano e descrição.
 - Na face da carta, exibir o nome do ataque base em destaque imediatamente acima de sua descrição; os campos devem permanecer separados e editáveis no cadastro.
 - `base_attack.cost` deve ser sempre `0` e `base_attack.cost_resource` deve ser `null`; o ataque base nunca consome Fagulhas.
@@ -53,14 +59,14 @@
 - Cartas de `tática` e `item` não recebem `base_attack` por exigência desta regra.
 - O editor deve impedir salvar criaturas sem ataque base ou com custo no ataque base.
 
-## 6. Integridade visual e textual
+## 7. Integridade visual e textual
 - Preserve a disposição de elementos aprovada pelo proprietário.
 - Não omita campos que o proprietário tenha exigido, especialmente o símbolo oficial de raridade.
 - Confira legibilidade em tamanho físico de carta, contraste, margens seguras, sangria e consistência entre frente e verso quando aplicável.
 - Não use imagens, marcas, personagens ou elementos distintivos de terceiros como se fossem originais do projeto.
 - Não invente texto dentro da carta se ele não tiver sido definido; use texto provisório claramente identificado ou pergunte.
 
-## 7. Git e revisão
+## 8. Git e revisão
 - Trabalhe em branch de proposta; não altere a `main` diretamente.
 - Faça commits pequenos e descritivos.
 - Não faça merge nem feche PR sem autorização explícita do proprietário.
