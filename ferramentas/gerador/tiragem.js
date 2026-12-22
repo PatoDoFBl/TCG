@@ -1,6 +1,9 @@
 // Tiragens promocionais numeradas — independente do catálogo de boosters.
 import { parsePromoNumbers, parsePromoArtworkFilename, hasCompletePromoArtwork } from "../../scripts/promo-run-validation.mjs";
 const STORAGE_KEY = "tcg-promo-print-runs-v1";
+const PROMO_DB_NAME = "tcg-promo-print-runs";
+const PROMO_DB_VERSION = 1;
+const PROMO_STORE = "runs";
 const CARD_CATALOG_URL = "../../CARTAS/cartas.json";
 
 const byId = (id) => document.getElementById(id);
@@ -15,21 +18,63 @@ function imageSource(card) {
   return source.startsWith("/") ? source : "../../" + source.replace(/^\.\//, "");
 }
 
-function loadSavedRuns() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    return Array.isArray(saved) ? saved : [];
-  } catch { return []; }
+function openPromoDatabase() {
+  return new Promise((resolve, reject) => {
+    if (!("indexedDB" in window)) return reject(new Error("IndexedDB não está disponível neste navegador."));
+    const request = indexedDB.open(PROMO_DB_NAME, PROMO_DB_VERSION);
+    request.onupgradeneeded = () => {
+      if (!request.result.objectStoreNames.contains(PROMO_STORE)) request.result.createObjectStore(PROMO_STORE);
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error || new Error("Falha ao abrir o armazenamento das tiragens."));
+    request.onblocked = () => reject(new Error("O armazenamento das tiragens está bloqueado por outra aba."));
+  });
 }
 
-function saveRuns(runs) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(runs));
+async function readPromoRuns() {
+  const db = await openPromoDatabase();
+  try {
+    return await new Promise((resolve, reject) => {
+      const request = db.transaction(PROMO_STORE, "readonly").objectStore(PROMO_STORE).get("current");
+      request.onsuccess = () => resolve(request.result || null);
+      request.onerror = () => reject(request.error || new Error("Falha ao ler as tiragens."));
+    });
+  } finally { db.close(); }
+}
+
+async function loadSavedRuns() {
+  const stored = await readPromoRuns();
+  if (Array.isArray(stored)) return stored;
+  // Migra o formato antigo sem apagar a cópia do localStorage.
+  try {
+    const legacy = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    if (Array.isArray(legacy) && legacy.length) {
+      await saveRuns(legacy);
+      return legacy;
+    }
+  } catch (error) {
+    console.warn("Não foi possível migrar o registro antigo de tiragens; a cópia original foi preservada.", error);
+  }
+  return [];
+}
+
+async function saveRuns(runs) {
+  const db = await openPromoDatabase();
+  try {
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(PROMO_STORE, "readwrite");
+      tx.objectStore(PROMO_STORE).put(runs, "current");
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error || new Error("Falha ao salvar as tiragens."));
+      tx.onabort = () => reject(tx.error || new Error("Salvamento das tiragens cancelado."));
+    });
+  } finally { db.close(); }
 }
 
 function initPromoPrintRuns() {
   const host = byId("promoPrintRuns");
   if (!host) return;
-  const runs = loadSavedRuns();
+  const runs = [];
   let cards = [];
 
   host.innerHTML = `
@@ -79,10 +124,10 @@ function initPromoPrintRuns() {
       remove.type = "button";
       remove.className = "secondary";
       remove.textContent = "Remover";
-      remove.addEventListener("click", () => {
-        runs.splice(index, 1);
-        saveRuns(runs);
-        renderRuns();
+      remove.addEventListener("click", async () => {
+        const [removed] = runs.splice(index, 1);
+        try { await saveRuns(runs); renderRuns(); }
+        catch (error) { runs.splice(index, 0, removed); renderRuns(); setStatus("Não foi possível salvar a remoção: " + (error?.message || error), true); }
       });
       row.append(description, remove);
       list.append(row);
@@ -188,20 +233,19 @@ function initPromoPrintRuns() {
       artworks,
       numbers: numbers.map(Number)
     });
-    try { saveRuns(runs); }
-    catch {
+    try { await saveRuns(runs); }
+    catch (error) {
       runs.pop();
-      return setStatus("As artes selecionadas excederam o armazenamento local. Reduza o tamanho das imagens.", true);
+      return setStatus("Não foi possível salvar as artes da tiragem no armazenamento persistente. " + (error?.message || "Verifique o espaço disponível no navegador."), true);
     }
     renderRuns();
     setStatus(numbers.length + " exemplar(es) configurado(s). Cada numeração usará sua arte individual quando houver uma.");
   });
 
-  byId("clearPromoRuns").addEventListener("click", () => {
-    runs.splice(0, runs.length);
-    saveRuns(runs);
-    renderRuns();
-    setStatus("Tiragem limpa.");
+  byId("clearPromoRuns").addEventListener("click", async () => {
+    const previous = runs.splice(0, runs.length);
+    try { await saveRuns(runs); renderRuns(); setStatus("Tiragem limpa."); }
+    catch (error) { runs.push(...previous); renderRuns(); setStatus("Não foi possível limpar as tiragens: " + (error?.message || error), true); }
   });
   byId("printPromoRuns").addEventListener("click", () => {
     const copies = flattenedCopies();
@@ -245,7 +289,14 @@ function initPromoPrintRuns() {
     })
     .catch(error => setStatus(error.message, true));
 
-  renderRuns();
+  loadSavedRuns().then(saved => {
+    runs.push(...saved);
+    renderRuns();
+    if (saved.length) setStatus(saved.length + " tiragem(ns) recuperada(s) do armazenamento persistente.");
+  }).catch(error => {
+    renderRuns();
+    setStatus("Não foi possível recuperar as tiragens salvas. " + (error?.message || error), true);
+  });
 }
 
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initPromoPrintRuns);
