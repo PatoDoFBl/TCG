@@ -104,25 +104,56 @@
   </section>
 
   <section class="panel no-print">
-    <h2>2. Dados de entrada (opcional)</h2>
+    <h2>2. Preparar boosters</h2>
+    <p class="note">O catálogo e as artes cadastradas são buscados automaticamente no repositório. Você só precisa definir a quantidade e cadastrar a Fagulha uma vez neste navegador.</p>
     <div class="grid">
-      <div class="field"><label for="catalogFile">Catálogo de cartas (.json)</label><input id="catalogFile" type="file" accept=".json,application/json"><span class="note">Aceita um array de cartas ou um objeto com a propriedade "cards".</span></div>
-      <div class="field"><label for="configFile">Configuração de slots (.json)</label><input id="configFile" type="file" accept=".json,application/json"><span class="note">Precisa conter exatamente sete slots, com pesos de raridade e tratamento.</span></div>
-      <div class="field"><label for="sparkFile">Registro da Fagulha (.json)</label><input id="sparkFile" type="file" accept=".json,application/json"><span class="note">Um objeto com ao menos "id" e "name".</span></div>
-      <div class="field"><label for="collection">Coleção (opcional)</label><input id="collection" type="text" placeholder="Ex.: colecao-01"><span class="note">Deixe vazio para considerar todas as coleções habilitadas.</span></div>
-      <div class="field"><label for="amount">Quantidade de boosters</label><input id="amount" type="number" min="1" max="500" value="1"></div>
-      <div class="field"><label for="artFiles">Artes das cartas (múltiplos arquivos)</label><input id="artFiles" type="file" accept="image/*" multiple><span class="note">Nomeie os arquivos com o ID, número de colecionador ou nome da carta.</span></div>
-      <div class="field"><label for="sparkArt">Arte da Fagulha</label><input id="sparkArt" type="file" accept="image/*"></div>
-      <div class="field"><label for="backArt">Dorso universal escolhido</label><input id="backArt" type="file" accept="image/*"><span class="note">Use a arte final do dorso. Ainda precisamos validar duplex fisicamente.</span></div>
+      <label class="field"><span>Coleção</span><select id="collection"><option value="">Todas as coleções habilitadas</option></select></label>
+      <label class="field"><span>Quantidade de boosters</span><input id="amount" type="number" min="1" max="500" value="1"></label>
     </div>
-    <div class="actions"><button id="loadBtn" class="secondary">Carregar dados</button><button id="generateBtn" disabled>Gerar boosters</button><button id="simulateBtn" class="secondary" disabled>Simular 1.000</button></div>
-    <div id="status" class="status">Carregue o catálogo, a configuração de sete slots e o registro da Fagulha.</div>
-  </section>
-
-  <section class="panel no-print">
-    <h2>3. Modelos JSON vazios</h2>
-    <p class="note">A ferramenta já vem com uma distribuição padrão de raridade crescente para os sete espaços. Você pode revisar ou ajustar os valores na aba de configuração.</p>
-    <div class="actions"><button id="downloadTemplate" class="secondary">Baixar modelo de configuração</button><button id="downloadSpark" class="secondary">Baixar modelo de Fagulha</button></div>
+    <div class="slot-editor" style="margin-top:14px">
+      <h3>Fagulha garantida</h3>
+      <p class="note">O registro e a arte ficam salvos neste navegador. Não será necessário importar JSON novamente.</p>
+      <div class="grid">
+        <label class="field"><span>ID da Fagulha</span><input id="sparkIdInput" type="text" placeholder="Informe o ID já definido para a Fagulha"></label>
+        <label class="field"><span>Nome da Fagulha</span><input id="sparkNameInput" type="text" placeholder="Nome da Fagulha"></label>
+      </div>
+      <div class="actions">
+        <button id="saveSparkhaBtn" class="secondary" type="button">Salvar dados da Fagulha</button>
+        <button id="chooseSparkArtBtn" class="secondary" type="button">Adicionar / trocar arte</button>
+        <input id="sparkArtInput" type="file" accept="image/*" hidden>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;margin-top:8px">
+        <img id="sparkArtPreview" class="card-preview hidden" alt="Prévia da arte da Fagulha" style="width:64px;height:90px">
+        <span id="sparkSetupStatus" class="note">Cadastro pendente. Preencha os dados existentes da Fagulha para habilitar a geração.</span>
+      </div>
+    </div>
+    <div class="slot-editor">
+      <h3>Dorso das cartas</h3>
+      <div class="actions">
+        <button id="chooseBackArtBtn" class="secondary" type="button">Adicionar / trocar dorso</button>
+        <button id="resetBackArtBtn" class="secondary" type="button">Remover dorso salvo</button>
+        <input id="backArtInput" type="file" accept="image/*" hidden>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;margin-top:8px">
+        <img id="backArtPreview" class="card-preview hidden" alt="Prévia do dorso" style="width:64px;height:90px">
+        <span id="backArtStatus" class="note">Envie o dorso uma vez. Ele será reutilizado nas próximas impressões neste navegador.</span>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="loadBtn" class="secondary" type="button">Atualizar dados do projeto</button>
+      <button id="generateBtn" disabled type="button">Gerar boosters</button>
+      <button id="simulateBtn" class="secondary" disabled type="button">Simular 1.000</button>
+    </div>
+    <div id="status" class="status">Buscando catálogo e configuração do projeto…</div>
+    <details style="margin-top:12px">
+      <summary class="note" style="cursor:pointer">Configuração avançada: importar pesos personalizados (opcional)</summary>
+      <div class="field" style="margin-top:10px">
+        <label for="configFile">Arquivo de configuração dos sete slots (.json)</label>
+        <input id="configFile" type="file" accept=".json,application/json">
+        <span class="note">Use somente se quiser substituir a distribuição de teste carregada automaticamente. A importação não altera o catálogo nem aprova odds.</span>
+      </div>
+      <div class="actions"><button id="applyConfigBtn" class="secondary" type="button">Aplicar configuração importada</button></div>
+    </details>
   </section>
 
   <section id="results" class="panel hidden">
@@ -142,8 +173,8 @@
 
   <p class="footer no-print">Protótipo de ferramenta. Não altera o catálogo do jogo, não inventa cartas e não transforma probabilidades em decisões oficiais.</p>
 </main>
-<script type="module" src="./app.js"></script>
-<script type="module" src="./builder.js?v=rarity-ceilings-3"></script>
+<script type="module" src="./app.js?v=simplified-inputs-1"></script>
+<script type="module" src="./builder.js?v=simplified-inputs-1"></script>
 <script type="module" src="./tiragem.js?v=promo-runs-2"></script>
 </body>
 </html>

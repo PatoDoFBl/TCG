@@ -59,40 +59,114 @@ function validateConfig(config) {
     }
   });
 }
-async function loadInputs() {
+const INPUT_DB_NAME = "tcg-promo-print-runs";
+const INPUT_DB_VERSION = 1;
+const INPUT_STORE = "runs";
+
+function openInputDatabase() {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open(INPUT_DB_NAME, INPUT_DB_VERSION);
+    request.onupgradeneeded = () => {
+      if (!request.result.objectStoreNames.contains(INPUT_STORE)) request.result.createObjectStore(INPUT_STORE);
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error || new Error("Não foi possível abrir o armazenamento local."));
+  });
+}
+async function readInputValue(key) {
+  const db = await openInputDatabase();
   try {
-    const [catalog, config, sparkha] = await Promise.all([
-      readJson($("catalogFile").files[0]),
-      readJson($("configFile").files[0]),
-      readJson($("sparkFile").files[0])
-    ]);
+    return await new Promise((resolve, reject) => {
+      const request = db.transaction(INPUT_STORE, "readonly").objectStore(INPUT_STORE).get(key);
+      request.onsuccess = () => resolve(request.result ?? null);
+      request.onerror = () => reject(request.error || new Error("Falha ao ler os dados salvos."));
+    });
+  } finally { db.close(); }
+}
+async function saveInputValue(key, value) {
+  const db = await openInputDatabase();
+  try {
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(INPUT_STORE, "readwrite");
+      tx.objectStore(INPUT_STORE).put(value, key);
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error || new Error("Falha ao salvar os dados."));
+      tx.onabort = () => reject(tx.error || new Error("Salvamento cancelado."));
+    });
+  } finally { db.close(); }
+}
+function updateActionButtons() {
+  const ready = Array.isArray(state.cards) && state.config && state.sparkha &&
+    typeof state.sparkha.id === "string" && state.sparkha.id.trim() &&
+    typeof state.sparkha.name === "string" && state.sparkha.name.trim();
+  $("generateBtn").disabled = !ready;
+  $("simulateBtn").disabled = !ready;
+}
+function refreshCollectionOptions() {
+  const select = $("collection");
+  const selected = select.value;
+  const collections = [...new Set((state.cards || [])
+    .filter(card => card.booster?.enabled === true)
+    .map(card => String(card.booster?.collection || card.collection || "").trim())
+    .filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+  select.replaceChildren(new Option("Todas as coleções habilitadas", ""));
+  collections.forEach(value => select.add(new Option(value, value)));
+  if (collections.includes(selected)) select.value = selected;
+}
+async function loadOfficialInputs() {
+  try {
+    setStatus("Buscando catálogo e artes do repositório…");
+    const response = await fetch(new URL("../../CARTAS/cartas.json", import.meta.url), { cache: "no-store" });
+    if (!response.ok) throw new Error("Não foi possível carregar CARTAS/cartas.json (" + response.status + ").");
+    const catalog = await response.json();
     state.cards = Array.isArray(catalog) ? catalog : catalog.cards;
-    if (!Array.isArray(state.cards)) throw new Error("O catálogo precisa ser um array ou conter a propriedade cards.");
-    state.config = config;
-    state.config.disabledTreatments = Array.isArray(config.disabledTreatments) ? config.disabledTreatments.filter(value => GLOBAL_TREATMENTS.includes(value)) : [];
+    if (!Array.isArray(state.cards)) throw new Error("O catálogo oficial não contém uma lista válida de cartas.");
+    state.config = templateConfig();
+    state.config.disabledTreatments = [];
     validateConfig(state.config);
-    syncTreatmentControls();
-    state.sparkha = sparkha;
-    if (!sparkha || typeof sparkha.id !== "string" || typeof sparkha.name !== "string") {
-      throw new Error("O registro da Fagulha precisa conter id e name.");
-    }
-    const files = [...$("artFiles").files];
+    state.sparkha = await readInputValue("booster-sparkha");
+    state.sparkImage = await readInputValue("booster-spark-art");
+    state.backImage = await readInputValue("back-image");
     state.images.clear();
-    for (const file of files) {
-      const data = await new Promise((resolve, reject) => {
-        const reader = new FileReader(); reader.onload = () => resolve(String(reader.result)); reader.onerror = reject; reader.readAsDataURL(file);
-      });
-      const filename = file.name.replace(/\.[^.]+$/, "");
-      state.images.set(keyify(filename), data);
+    const artCount = state.cards.filter(card => card.asset || card.image_url || (card.visual_variants || []).some(variant => variant.asset || variant.image_url)).length;
+    refreshCollectionOptions();
+    if (state.sparkha) {
+      $("sparkIdInput").value = state.sparkha.id || "";
+      $("sparkNameInput").value = state.sparkha.name || "";
+      $("sparkSetupStatus").textContent = "Dados da Fagulha recuperados deste navegador.";
     }
-    state.sparkImage = await fileAsDataUrl($("sparkArt").files[0]);
-    state.backImage = await fileAsDataUrl($("backArt").files[0]);
-    $("generateBtn").disabled = false;
-    $("simulateBtn").disabled = false;
-    setStatus(`Dados carregados: ${state.cards.length} registros no catálogo, ${files.length} artes vinculadas por nome. Se houver menos de sete cartas elegíveis distintas, a geração será interrompida sem substituições silenciosas.`, "ok");
+    if (state.sparkImage) {
+      $("sparkArtPreview").src = state.sparkImage;
+      $("sparkArtPreview").classList.remove("hidden");
+      $("sparkSetupStatus").textContent += " Arte recuperada.";
+    }
+    if (state.backImage) {
+      $("backArtPreview").src = state.backImage;
+      $("backArtPreview").classList.remove("hidden");
+      $("backArtStatus").textContent = "Dorso recuperado do armazenamento deste navegador.";
+    }
+    syncTreatmentControls();
+    updateActionButtons();
+    setStatus("Projeto carregado: " + state.cards.length + " cartas no catálogo e referências de arte vinculadas automaticamente em " + artCount + " registros. Os pesos continuam sendo uma proposta de teste. " + (state.sparkha ? "Fagulha recuperada; pronto para gerar." : "Cadastre a Fagulha uma única vez abaixo para habilitar a geração."), "ok");
   } catch (error) {
-    $("generateBtn").disabled = true; $("simulateBtn").disabled = true;
+    updateActionButtons();
     setStatus(error.message, "error");
+  }
+}
+async function saveSparkha() {
+  const sparkha = { id: $("sparkIdInput").value.trim(), name: $("sparkNameInput").value.trim() };
+  if (!sparkha.id || !sparkha.name) {
+    $("sparkSetupStatus").textContent = "Preencha o ID e o nome já definidos para a Fagulha.";
+    return;
+  }
+  try {
+    await saveInputValue("booster-sparkha", sparkha);
+    state.sparkha = sparkha;
+    $("sparkSetupStatus").textContent = "Fagulha salva neste navegador. Você só precisará alterar estes dados se a ficha mudar.";
+    updateActionButtons();
+    if (state.cards && state.config) setStatus("Configuração pronta. Você já pode gerar boosters.", "ok");
+  } catch (error) {
+    $("sparkSetupStatus").textContent = "Não foi possível salvar: " + (error?.message || error);
   }
 }
 function fileAsDataUrl(file) {
@@ -228,39 +302,79 @@ function downloadJson(data, filename) {
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
   const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = filename; a.click(); URL.revokeObjectURL(url);
 }
-$("loadBtn").addEventListener("click", loadInputs);
+$("loadBtn").addEventListener("click", loadOfficialInputs);
+$("saveSparkhaBtn").addEventListener("click", saveSparkha);
+$("sparkIdInput").addEventListener("change", saveSparkha);
+$("sparkNameInput").addEventListener("change", saveSparkha);
+$("chooseSparkArtBtn").addEventListener("click", () => $("sparkArtInput").click());
+$("sparkArtInput").addEventListener("change", async () => {
+  const file = $("sparkArtInput").files?.[0];
+  if (!file) return;
+  if (!file.type.startsWith("image/")) { $("sparkSetupStatus").textContent = "Escolha um arquivo de imagem."; return; }
+  try {
+    state.sparkImage = await fileAsDataUrl(file);
+    await saveInputValue("booster-spark-art", state.sparkImage);
+    $("sparkArtPreview").src = state.sparkImage;
+    $("sparkArtPreview").classList.remove("hidden");
+    $("sparkSetupStatus").textContent = "Arte da Fagulha salva neste navegador.";
+  } catch (error) { $("sparkSetupStatus").textContent = "Não foi possível salvar a arte: " + (error?.message || error); }
+  $("sparkArtInput").value = "";
+});
+$("chooseBackArtBtn").addEventListener("click", () => $("backArtInput").click());
+$("backArtInput").addEventListener("change", async () => {
+  const file = $("backArtInput").files?.[0];
+  if (!file) return;
+  if (!file.type.startsWith("image/")) { $("backArtStatus").textContent = "Escolha um arquivo de imagem."; return; }
+  try {
+    state.backImage = await fileAsDataUrl(file);
+    await saveInputValue("back-image", state.backImage);
+    $("backArtPreview").src = state.backImage;
+    $("backArtPreview").classList.remove("hidden");
+    $("backArtStatus").textContent = "Dorso salvo neste navegador e pronto para as próximas impressões.";
+  } catch (error) { $("backArtStatus").textContent = "Não foi possível salvar o dorso: " + (error?.message || error); }
+  $("backArtInput").value = "";
+});
+$("resetBackArtBtn").addEventListener("click", async () => {
+  try {
+    await saveInputValue("back-image", null);
+    state.backImage = null;
+    $("backArtPreview").removeAttribute("src");
+    $("backArtPreview").classList.add("hidden");
+    $("backArtStatus").textContent = "Nenhum dorso personalizado salvo.";
+  } catch (error) { $("backArtStatus").textContent = "Não foi possível remover o dorso: " + (error?.message || error); }
+});
+$("applyConfigBtn").addEventListener("click", async () => {
+  try {
+    const config = await readJson($("configFile").files[0]);
+    config.disabledTreatments = Array.isArray(config.disabledTreatments) ? config.disabledTreatments.filter(value => GLOBAL_TREATMENTS.includes(value)) : [];
+    validateConfig(config);
+    state.config = config;
+    syncTreatmentControls();
+    updateActionButtons();
+    setStatus("Configuração personalizada aplicada nesta sessão. Ela não altera as probabilidades oficiais do projeto.", "ok");
+  } catch (error) { setStatus(error.message, "error"); }
+});
 $("generateBtn").addEventListener("click", () => generate(Number($("amount").value)));
 $("simulateBtn").addEventListener("click", () => {
   try {
-    const result = simulateBoosters({ cards: state.cards, config: state.config, sparkha: state.sparkha, collection: $("collection").value.trim() || undefined }, 1000);
+    const result = simulateBoosters({ cards: state.cards, config: state.config, sparkha: state.sparkha, collection: $("collection").value || undefined }, 1000);
     setStatus("Simulação de 1.000 boosters concluída. Cartas colecionáveis: " + result.totalCollectibleCards + ". Fagulhas garantidas: " + result.totalGuaranteedSparkhas + ". Distribuição de raridade: " + JSON.stringify(result.rarityCounts) + ". Tratamentos: " + JSON.stringify(result.treatmentCounts), "ok");
   } catch (error) { setStatus(error.message, "error"); }
 });
 $("preparePrint").addEventListener("click", preparePrint);
 $("printBtn").addEventListener("click", () => window.print());
-$("downloadTemplate").addEventListener("click", () => downloadJson(templateConfig(), "configuracao-booster-7-slots.json"));
-$("downloadSpark").addEventListener("click", () => downloadJson({ id: "FAGULHA-EXEMPLO", name: "Fagulha" }, "fagulha-template.json"));
 $("amount").addEventListener("change", () => { const value = Number($("amount").value); if (!Number.isInteger(value) || value < 1 || value > 500) $("amount").value = 1; });
-$("backArt").addEventListener("change", async () => { state.backImage = await fileAsDataUrl($("backArt").files[0]); });
-$("sparkArt").addEventListener("change", async () => { state.sparkImage = await fileAsDataUrl($("sparkArt").files[0]); });
-$("artFiles").addEventListener("change", async () => {
-  state.images.clear();
-  for (const file of $("artFiles").files) {
-    const data = await fileAsDataUrl(file); state.images.set(keyify(file.name.replace(/\.[^.]+$/, "")), data);
-  }
-});
 
 document.addEventListener("booster-editor-data", event => {
   try {
     state.cards = event.detail.cards;
     state.config = event.detail.config;
     state.config.disabledTreatments = Array.isArray(state.config.disabledTreatments) ? state.config.disabledTreatments : [];
-    state.sparkha = event.detail.sparkha;
+    if (event.detail.sparkha?.id && event.detail.sparkha?.name) state.sparkha = event.detail.sparkha;
     syncTreatmentControls();
     validateConfig(state.config);
-    $("generateBtn").disabled = false;
-    $("simulateBtn").disabled = false;
-    setStatus(`Editor carregado: ${state.cards.length} cartas cadastradas. Fagulha: ${state.sparkha.name}. Confira a elegibilidade e a disponibilidade de cartas distintas antes de gerar.`, "ok");
+    updateActionButtons();
+    setStatus(`Editor carregado: ${state.cards.length} cartas cadastradas. Confira a elegibilidade e a disponibilidade de cartas distintas antes de gerar.`, "ok");
   } catch (error) {
     $("generateBtn").disabled = true;
     $("simulateBtn").disabled = true;
@@ -269,3 +383,20 @@ document.addEventListener("booster-editor-data", event => {
 });
 
 document.querySelectorAll("[data-global-treatment]").forEach(input => input.addEventListener("change", readTreatmentControls));
+
+document.addEventListener("booster-editor-config", event => {
+  try {
+    const config = event.detail?.config;
+    if (!config) return;
+    config.disabledTreatments = Array.isArray(state.config?.disabledTreatments) ? state.config.disabledTreatments : [];
+    validateConfig(config);
+    state.config = config;
+    syncTreatmentControls();
+    updateActionButtons();
+    if (state.cards) setStatus("Catálogo carregado e configuração salva no editor aplicada automaticamente.", "ok");
+  } catch (error) {
+    setStatus("A configuração salva no editor não pôde ser aplicada: " + error.message, "error");
+  }
+});
+
+loadOfficialInputs();
