@@ -294,7 +294,7 @@ function preparePrint() {
     });
 
     const back = document.createElement("div");
-    back.className = "sheet";
+    back.className = "sheet back-sheet";
     back.style.setProperty("--print-scale", String(PRINT_SCALE));
     pageCards.forEach(() => {
       const cell = document.createElement("div");
