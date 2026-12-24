@@ -1,27 +1,27 @@
 /**
  * Imposição geométrica para impressão de oito cartas em uma folha A4.
- * As cartas de 63 x 88 mm são giradas em 90 graus (88 x 63 mm).
+ * As cartas de 58 x 81 mm são impressas em pé, em grade 3 x 3 numa A4 retrato; uma posição fica livre.
  * Este módulo calcula posições; ainda não rasteriza artes nem exporta PDF.
  */
 
 const DEFAULTS = {
   pageWidthMm: 210,
   pageHeightMm: 297,
-  originalCardWidthMm: 63,
-  originalCardHeightMm: 88,
-  columns: 2,
-  rows: 4,
-  gapMm: 2,
-  rotationDeg: 90
+  originalCardWidthMm: 58,
+  originalCardHeightMm: 81,
+  columns: 3,
+  rows: 3,
+  gapMm: 0,
+  rotationDeg: 0
 };
 
 export function createA4CardSheetLayout(overrides = {}) {
   const options = { ...DEFAULTS, ...overrides };
-  const cardWidthMm = options.originalCardHeightMm;
-  const cardHeightMm = options.originalCardWidthMm;
+  const cardWidthMm = options.originalCardWidthMm;
+  const cardHeightMm = options.originalCardHeightMm;
 
-  if (options.columns * options.rows !== 8) {
-    throw new Error("A folha do booster 7+1 precisa reservar exatamente oito posições.");
+  if (options.columns * options.rows !== 9) {
+    throw new Error("A folha precisa reservar exatamente nove posições na grade 3 × 3.");
   }
   if (options.gapMm < 0) throw new Error("gapMm não pode ser negativo.");
 
@@ -31,7 +31,7 @@ export function createA4CardSheetLayout(overrides = {}) {
     (options.rows - 1) * options.gapMm;
 
   if (occupiedWidthMm > options.pageWidthMm || occupiedHeightMm > options.pageHeightMm) {
-    throw new Error("As oito cartas não cabem nas dimensões de página informadas.");
+    throw new Error("A grade 3 × 3 não cabe nas dimensões de página informadas.");
   }
 
   const marginLeftMm = (options.pageWidthMm - occupiedWidthMm) / 2;

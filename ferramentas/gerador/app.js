@@ -264,7 +264,7 @@ function preparePrint() {
       front.append(cell);
     });
     const back = document.createElement("div"); back.className = "sheet";
-    for (let i = 0; i < layout.cards.length; i++) {
+    for (let i = 0; i < 8; i++) {
       const cell = document.createElement("div"); cell.className = "print-card";
       if (state.backImage) { const img = document.createElement("img"); img.src = state.backImage; img.alt = "Dorso do TCG"; cell.append(img); }
       else { const placeholder = document.createElement("div"); placeholder.className = "placeholder"; placeholder.textContent = "Dorso não carregado"; cell.append(placeholder); }

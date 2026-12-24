@@ -110,14 +110,15 @@ test("simulação agrega distribuição mantendo uma Fagulha por booster", () =>
   assert.equal(result.totalGuaranteedSparkhas, 3);
 });
 
-test("monta oito cartas em A4 retrato, giradas em 90 graus, em 2 colunas por 4 linhas", () => {
+test("monta grade 3x3 em A4 retrato com cartas de 58 x 81 mm e uma posição livre", () => {
   const layout = createA4CardSheetLayout();
-  assert.equal(layout.cards.length, 8);
-  assert.equal(layout.columns, 2);
-  assert.equal(layout.rows, 4);
-  assert.equal(layout.cardWidthMm, 88);
-  assert.equal(layout.cardHeightMm, 63);
-  assert.ok(layout.cards.every(card => card.rotationDeg === 90));
+  assert.equal(layout.cards.length, 9);
+  assert.equal(layout.columns, 3);
+  assert.equal(layout.rows, 3);
+  assert.equal(layout.cardWidthMm, 58);
+  assert.equal(layout.cardHeightMm, 81);
+  assert.equal(layout.orientation, "portrait");
+  assert.ok(layout.cards.every(card => card.rotationDeg === 0));
   assert.ok(layout.cards.every(card => card.xMm >= 0 && card.yMm >= 0));
   assert.ok(layout.cards.every(card => card.xMm + layout.cardWidthMm <= layout.pageWidthMm));
   assert.ok(layout.cards.every(card => card.yMm + layout.cardHeightMm <= layout.pageHeightMm));
