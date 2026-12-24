@@ -1,5 +1,5 @@
 import { generateBooster, generateBoosters, simulateBoosters } from "../../scripts/booster-generator.mjs";
-import { createA4CardSheetLayout, paginateCards } from "../../scripts/print-sheet-layout.mjs";
+import { createA4CardSheetLayout, paginateCards, PRINT_SCALE } from "../../scripts/print-sheet-layout.mjs";
 
 const $ = (id) => document.getElementById(id);
 const state = { cards: null, config: null, sparkha: null, images: new Map(), sparkImage: null, backImage: null, batch: null };
@@ -269,6 +269,7 @@ function preparePrint() {
   pages.forEach(pageCards => {
     const front = document.createElement("div");
     front.className = "sheet";
+    front.style.setProperty("--print-scale", String(PRINT_SCALE));
     pageCards.forEach(({ pull, boosterNumber, cardNumber }) => {
       const cell = document.createElement("div");
       cell.className = "print-card";
@@ -294,6 +295,7 @@ function preparePrint() {
 
     const back = document.createElement("div");
     back.className = "sheet";
+    back.style.setProperty("--print-scale", String(PRINT_SCALE));
     pageCards.forEach(() => {
       const cell = document.createElement("div");
       cell.className = "print-card";

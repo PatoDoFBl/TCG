@@ -4,6 +4,12 @@
  * A grade centralizada contém cartas de 63 × 88 mm, 3 × 3, sem intervalos.
  */
 
+// Compensation validated on the target printer: 100 mm in the source became 97 mm on paper.
+// Keep catalog/card dimensions nominal; apply this factor only in print renderers.
+export const PRINT_SCALE = 100 / 97;
+export const PRINT_CARD_WIDTH_MM = 63 * PRINT_SCALE;
+export const PRINT_CARD_HEIGHT_MM = 88 * PRINT_SCALE;
+
 const DEFAULTS = {
   pageWidthMm: 210,
   pageHeightMm: 297,
