@@ -126,6 +126,8 @@ export function generateBooster({ cards, config, sparkha, collection, random = M
     const disabledTreatments = new Set(config.disabledTreatments ?? []);
     const rawTreatmentWeights = slotConfig.treatmentWeights ?? { none: 1 };
     const treatmentWeights = Object.fromEntries(Object.entries(rawTreatmentWeights).filter(([name]) => !disabledTreatments.has(name)));
+    assert(Object.keys(treatmentWeights).length > 0,
+      `Slot ${slotNumber} / tratamentos: nenhum tratamento ativo após as exclusões globais. Habilite ao menos um tratamento para continuar.`);
     for (const treatmentName of Object.keys(treatmentWeights)) {
       assert(SUPPORTED_TREATMENTS.has(treatmentName),
         `Slot ${slotNumber}: tratamento desconhecido "${treatmentName}".`);
