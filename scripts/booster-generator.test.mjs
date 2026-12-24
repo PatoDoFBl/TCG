@@ -201,6 +201,6 @@ test("impressão preserva dimensões físicas sem ajuste para caber na folha", (
   const html = readFileSync(new URL("../ferramentas/gerador/index.html", import.meta.url), "utf8");
   assert.match(html, /\.print-card\{width:63mm;height:88mm/);
   assert.match(html, /\.print-card img\{width:63mm;height:88mm/);
-  assert.match(html, /\.sheet\{width:189mm;height:264mm/);
-  assert.match(html, /@page\{size:A4 portrait;margin:16\.5mm 10\.5mm\}/);
+  assert.match(html, /\.sheet\{width:210mm;height:297mm;min-height:297mm/);
+  assert.match(html, /@page\{size:A4 portrait;margin:0\}/);
 });

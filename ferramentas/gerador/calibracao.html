@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Calibração de impressão — TCG</title>
+<style>
+*{box-sizing:border-box}@page{size:A4 portrait;margin:0}
+html,body{margin:0;padding:0;width:210mm;background:#fff;color:#111;font:10pt Arial,sans-serif}
+.sheet{position:relative;width:210mm;height:297mm;padding:10mm}
+h1{font-size:14pt;margin:0 0 3mm}p{margin:0 0 5mm}
+.card{width:63mm;height:88mm;border:.25mm solid #111;position:absolute;left:10mm;top:35mm}
+.hline{position:absolute;left:10mm;top:135mm;width:100mm;border-top:.25mm solid #111}
+.hline:before,.hline:after,.vline:before,.vline:after{content:"";position:absolute;background:#111}
+.hline:before,.hline:after{height:4mm;width:.25mm;top:-2mm}.hline:before{left:0}.hline:after{right:0}
+.vline{position:absolute;left:120mm;top:35mm;height:100mm;border-left:.25mm solid #111}
+.vline:before,.vline:after{width:4mm;height:.25mm;left:-2mm}.vline:before{top:0}.vline:after{bottom:0}
+.note{position:absolute;left:10mm;top:140mm}
+</style></head><body><div class="sheet">
+<h1>Calibração TCG — página sem cartas</h1><p>Salvar como PDF antes de imprimir. Página A4: 210 × 297 mm.</p>
+<div class="card"></div><div class="hline"></div><div class="vline"></div>
+<div class="note">Linhas de referência: 100 mm. Retângulo: 63 × 88 mm.</div>
+</div></body></html>
