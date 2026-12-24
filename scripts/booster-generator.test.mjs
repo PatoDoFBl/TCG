@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { generateBooster, generateBoosters, simulateBoosters } from "./booster-generator.mjs";
-import { createA4CardSheetLayout } from "./print-sheet-layout.mjs";
+import { createA4CardSheetLayout, paginateCards } from "./print-sheet-layout.mjs";
 
 const sparkha = { id: "FAGULHA-BASE", name: "Fagulha", kind: "resource" };
 const cards = Array.from({ length: 12 }, (_, index) => ({
@@ -110,7 +110,7 @@ test("simulação agrega distribuição mantendo uma Fagulha por booster", () =>
   assert.equal(result.totalGuaranteedSparkhas, 3);
 });
 
-test("monta grade 3x3 em A4 retrato com cartas de 63 x 88 mm e uma posição livre", () => {
+test("monta grade 3x3 em A4 retrato para até nove cartas de 63 x 88 mm", () => {
   const layout = createA4CardSheetLayout();
   assert.equal(layout.cards.length, 9);
   assert.equal(layout.columns, 3);
@@ -182,4 +182,15 @@ test("configuração global desativa um tratamento em todos os slots sem alterar
   const secretConfig = {slots:Array.from({length:7},()=>({rarityWeights:{"Lendária":1},treatmentWeights:{"secret-art":1}})),disabledTreatments:["secret-art"]};
   assert.throws(()=>generateBooster({cards:secretCards,config:secretConfig,sparkha,random:constantRandom(0.2)}),/nenhum tratamento ativo após as exclusões globais/);
   assert.ok(secretCards.every(card=>card.booster.treatments.includes("secret-art")));
+});
+
+test("preenche folhas com até nove cartas sem reservar espaço por booster", () => {
+  const cards = Array.from({ length: 16 }, (_, index) => ({ id: index + 1 }));
+  const pages = paginateCards(cards, 9);
+  assert.deepEqual(pages.map(page => page.length), [9, 7]);
+  assert.deepEqual(pages.flat(), cards);
+});
+
+test("não cria folhas vazias quando a lista não tem cartas", () => {
+  assert.deepEqual(paginateCards([]), []);
 });
