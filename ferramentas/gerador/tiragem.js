@@ -81,11 +81,11 @@ function initPromoPrintRuns() {
   host.innerHTML = `
     <div class="panel no-print">
       <h2>Tiragens promocionais numeradas</h2>
-      <p class="note">Marque “Promoção numerada” na ficha da carta para habilitá-la aqui. Defina a quantidade pela lista de números e, se quiser, envie uma arte própria para cada numeração. Os arquivos devem ter o número no nome (ex.: 0.png, 1.png, 10.png); quando não houver arte individual, será usada a arte-base.</p>
+      <p class="note">Marque “Promoção numerada” na ficha da carta para habilitá-la aqui. Defina a quantidade pela lista de números e, se quiser, envie uma arte própria para cada numeração. Os arquivos devem terminar com o número (ex.: “Tix 0.webp”, “Tix 1.webp”, “Tix 10.webp”); quando não houver arte individual, será usada a arte-base.</p>
       <div class="promo-form">
         <label class="field"><span>Carta promocional</span><select id="promoCard"><option value="">Carregando promos…</option></select></label>
       </div>
-      <div class="grid" style="margin-top:12px"><label class="field"><span>Numerações dos exemplares (separadas por vírgula)</span><textarea id="promoNumbers" rows="3" placeholder="0, 1, 2, 3"></textarea></label><label class="field"><span>Artes individuais (nomeie os arquivos com o número)</span><input id="promoArtworkFiles" type="file" accept="image/*" multiple><span class="note">Ex.: 0.png corresponde ao exemplar #0.</span></label></div><p id="promoArtworkStatus" class="note">Nenhuma arte individual selecionada.</p>
+      <div class="grid" style="margin-top:12px"><label class="field"><span>Numerações dos exemplares (separadas por vírgula)</span><textarea id="promoNumbers" rows="3" placeholder="0, 1, 2, 3"></textarea></label><label class="field"><span>Artes individuais (inclua a numeração no final do nome)</span><input id="promoArtworkFiles" type="file" accept="image/*" multiple><span class="note">Ex.: “Tix 0.webp” corresponde ao exemplar #0. A imagem será impressa exatamente como enviada, sem números ou etiquetas adicionados pelo app.</span></label></div><p id="promoArtworkStatus" class="note">Nenhuma arte individual selecionada.</p>
       <div class="actions"><button type="button" id="addPromoRun">Adicionar tiragem configurada</button><button type="button" class="secondary" id="clearPromoRuns">Limpar tiragens preparadas</button></div>
       <div id="promoRunStatus" class="status">Carregando cartas…</div>
       <h3 style="margin-top:18px">Exemplares preparados</h3>
@@ -145,7 +145,8 @@ function initPromoPrintRuns() {
   }
 
   function flattenedCopies() {
-    return runs.flatMap(run => run.numbers.map(number => ({...run, number, image_url:run.artworks?.[String(number)] || run.image_url})));
+    return runs.flatMap(run => run.numbers.map(number => ({...run, number, image_url:run.artworks?.[String(number)] || run.image_url})))
+      .sort((a, b) => a.number - b.number);
   }
 
   function printHtml(copies) {
