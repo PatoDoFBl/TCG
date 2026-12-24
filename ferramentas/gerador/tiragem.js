@@ -32,13 +32,30 @@ function openPromoDatabase() {
   });
 }
 
-async function readPromoRuns() {
+async function readPromoValue(key) {
   const db = await openPromoDatabase();
   try {
     return await new Promise((resolve, reject) => {
-      const request = db.transaction(PROMO_STORE, "readonly").objectStore(PROMO_STORE).get("current");
-      request.onsuccess = () => resolve(request.result || null);
-      request.onerror = () => reject(request.error || new Error("Falha ao ler as tiragens."));
+      const request = db.transaction(PROMO_STORE, "readonly").objectStore(PROMO_STORE).get(key);
+      request.onsuccess = () => resolve(request.result ?? null);
+      request.onerror = () => reject(request.error || new Error("Falha ao ler os dados salvos."));
+    });
+  } finally { db.close(); }
+}
+
+async function readPromoRuns() {
+  return readPromoValue("current");
+}
+
+async function savePromoValue(key, value) {
+  const db = await openPromoDatabase();
+  try {
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(PROMO_STORE, "readwrite");
+      tx.objectStore(PROMO_STORE).put(value, key);
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error || new Error("Falha ao salvar os dados."));
+      tx.onabort = () => reject(tx.error || new Error("Salvamento cancelado."));
     });
   } finally { db.close(); }
 }
@@ -82,6 +99,18 @@ function initPromoPrintRuns() {
     <div class="panel no-print">
       <h2>Tiragens promocionais numeradas</h2>
       <p class="note">Marque “Promoção numerada” na ficha da carta para habilitá-la aqui. Defina a quantidade pela lista de números e, se quiser, envie uma arte própria para cada numeração. Cada arquivo deve começar com o código colecionável da carta selecionada (ex.: “01-002 0.png”). O identificador é atualizado automaticamente ao trocar de carta.</p>
+      <div class="field" style="margin:12px 0">
+        <span>Dorso das cartas</span>
+        <div class="actions">
+          <button type="button" id="choosePromoBack">Adicionar / trocar dorso</button>
+          <button type="button" class="secondary" id="resetPromoBack">Usar dorso padrão</button>
+          <input id="promoBackFile" type="file" accept="image/*" hidden>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;margin-top:8px">
+          <img id="promoBackPreview" src="../../CARTAS/ARTES/dorso-geral.webp" alt="Prévia do dorso" style="width:72px;height:100px;object-fit:contain;border:1px solid var(--border,#777);border-radius:6px">
+          <span id="promoBackStatus" class="note">Dorso padrão do TCG. Você pode enviar outro arquivo; ele ficará salvo neste navegador.</span>
+        </div>
+      </div>
       <div class="promo-form">
         <label class="field"><span>Carta promocional</span><select id="promoCard"><option value="">Carregando promos…</option></select></label>
       </div>
@@ -101,7 +130,56 @@ function initPromoPrintRuns() {
   const artworkInput = byId("promoArtworkFiles");
   const artworkStatus = byId("promoArtworkStatus");
   const artworkHint = byId("promoArtworkHint");
+  const backFileInput = byId("promoBackFile");
+  const backPreview = byId("promoBackPreview");
+  const backStatus = byId("promoBackStatus");
   const status = byId("promoRunStatus");
+  let promoBackImage = PROMO_BACK_IMAGE_URL;
+
+  byId("choosePromoBack").addEventListener("click", () => backFileInput.click());
+  backFileInput.addEventListener("change", async () => {
+    const file = backFileInput.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      backStatus.textContent = "Escolha um arquivo de imagem válido.";
+      backFileInput.value = "";
+      return;
+    }
+    try {
+      const dataUrl = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result));
+        reader.onerror = () => reject(new Error("Não foi possível ler a imagem selecionada."));
+        reader.readAsDataURL(file);
+      });
+      await savePromoValue("back-image", dataUrl);
+      promoBackImage = dataUrl;
+      backPreview.src = dataUrl;
+      backStatus.textContent = "Dorso personalizado salvo neste navegador: " + file.name;
+    } catch (error) {
+      backStatus.textContent = "Não foi possível salvar o dorso: " + (error?.message || error);
+    }
+    backFileInput.value = "";
+  });
+  byId("resetPromoBack").addEventListener("click", async () => {
+    try {
+      await savePromoValue("back-image", null);
+      promoBackImage = PROMO_BACK_IMAGE_URL;
+      backPreview.src = PROMO_BACK_IMAGE_URL;
+      backStatus.textContent = "Dorso padrão do TCG restaurado.";
+    } catch (error) {
+      backStatus.textContent = "Não foi possível restaurar o dorso padrão: " + (error?.message || error);
+    }
+  });
+  readPromoValue("back-image").then(savedBack => {
+    if (typeof savedBack === "string" && savedBack.startsWith("data:image/")) {
+      promoBackImage = savedBack;
+      backPreview.src = savedBack;
+      backStatus.textContent = "Dorso personalizado recuperado do armazenamento deste navegador.";
+    }
+  }).catch(error => {
+    backStatus.textContent = "Não foi possível recuperar o dorso salvo. " + (error?.message || error);
+  });
 
   function setStatus(message, error = false) {
     status.textContent = message;
@@ -150,13 +228,13 @@ function initPromoPrintRuns() {
       .sort((a, b) => a.number - b.number);
   }
 
-  function printHtml(copies) {
+  function printHtml(copies, backImageUrl) {
     const sheets = [];
     for (let i = 0; i < copies.length; i += 9) {
       const pageCards = copies.slice(i, i + 9);
       const frontCards = pageCards.map(copy => '<article class="card"><img src="' + escapeHtml(copy.image_url) + '" alt=""></article>');
       while (frontCards.length < 9) frontCards.push('<article class="card empty"></article>');
-      const backCards = pageCards.map(() => '<article class="card"><img src="' + escapeHtml(PROMO_BACK_IMAGE_URL) + '" alt=""></article>');
+      const backCards = pageCards.map(() => '<article class="card"><img src="' + escapeHtml(backImageUrl) + '" alt=""></article>');
       while (backCards.length < 9) backCards.push('<article class="card empty"></article>');
       sheets.push('<section class="sheet front-sheet">' + frontCards.join("") + '</section>');
       sheets.push('<section class="sheet back-sheet">' + backCards.join("") + '</section>');
@@ -243,7 +321,7 @@ function initPromoPrintRuns() {
     const popup = window.open("", "_blank");
     if (!popup) return setStatus("O navegador bloqueou a janela de impressão. Permita pop-ups para este site e tente novamente.", true);
     popup.document.open();
-    popup.document.write(printHtml(copies));
+    popup.document.write(printHtml(copies, promoBackImage));
     popup.document.close();
     setStatus(copies.length + " exemplar(es) preparados. Na impressão, escolha A4, escala 100% e margens nenhuma.");
   });
