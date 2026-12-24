@@ -123,7 +123,9 @@ export function generateBooster({ cards, config, sparkha, collection, random = M
 
     const rarity = weightedChoice(slotConfig.rarityWeights, random,
       `Slot ${slotNumber} / raridades`);
-    const treatmentWeights = slotConfig.treatmentWeights ?? { none: 1 };
+    const disabledTreatments = new Set(config.disabledTreatments ?? []);
+    const rawTreatmentWeights = slotConfig.treatmentWeights ?? { none: 1 };
+    const treatmentWeights = Object.fromEntries(Object.entries(rawTreatmentWeights).filter(([name]) => !disabledTreatments.has(name)));
     for (const treatmentName of Object.keys(treatmentWeights)) {
       assert(SUPPORTED_TREATMENTS.has(treatmentName),
         `Slot ${slotNumber}: tratamento desconhecido "${treatmentName}".`);
