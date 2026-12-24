@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "ferramentas/gerador/**"
+      - "CARTAS/cartas.json"
       - "scripts/booster-generator.mjs"
       - "scripts/print-sheet-layout.mjs"
       - ".github/workflows/deploy-booster-generator-pages.yml"
@@ -28,8 +29,9 @@ jobs:
 
       - name: Prepare static site
         run: |
-          mkdir -p site/ferramentas site/scripts
+          mkdir -p site/ferramentas site/scripts site/CARTAS
           cp -R ferramentas/gerador site/ferramentas/gerador
+          cp CARTAS/cartas.json site/CARTAS/cartas.json
           cp scripts/booster-generator.mjs scripts/print-sheet-layout.mjs scripts/promo-run-validation.mjs site/scripts/
 
       - name: Configure Pages
