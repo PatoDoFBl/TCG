@@ -149,34 +149,23 @@ function initPromoPrintRuns() {
   }
 
   function printHtml(copies) {
-    const frontPages = [];
-    const backPages = [];
+    const sheets = [];
     for (let i = 0; i < copies.length; i += 9) {
       const pageCards = copies.slice(i, i + 9);
-      const fronts = pageCards.map(copy => \`
-        <article class="card"><img src="\${escapeHtml(copy.image_url)}" alt=""></article>\`).join("");
-      const backs = pageCards.map((copy, index) => ({index, column:index % 3, row:Math.floor(index / 3)}))
-        .sort((a,b) => a.row-b.row || b.column-a.column)
-        .map(() => \`
-        <article class="card"><img src="\${escapeHtml(PROMO_BACK_IMAGE_URL)}" alt=""></article>\`).join("");
-      frontPages.push(\`<section class="sheet front-sheet">\${fronts}</section>\`);
-      backPages.push(\`<section class="sheet back-sheet">\${backs}</section>\`);
+      const frontCards = pageCards.map(copy => '<article class="card"><img src="' + escapeHtml(copy.image_url) + '" alt=""></article>');
+      while (frontCards.length < 9) frontCards.push('<article class="card empty"></article>');
+      const backCards = pageCards.map(() => '<article class="card"><img src="' + escapeHtml(PROMO_BACK_IMAGE_URL) + '" alt=""></article>');
+      while (backCards.length < 9) backCards.push('<article class="card empty"></article>');
+      sheets.push('<section class="sheet front-sheet">' + frontCards.join("") + '</section>');
+      sheets.push('<section class="sheet back-sheet">' + backCards.join("") + '</section>');
     }
-    return \`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Tiragem promocional — frente e verso</title>
-      <style>
-        *{box-sizing:border-box}
-        @page{size:A4 portrait;margin:0}
-        html,body{margin:0;padding:0;background:#fff;color:#111;font-family:Arial,sans-serif}
-        .sheet{width:210mm;height:297mm;padding:14.5mm 8.5mm;display:grid;grid-template-columns:repeat(3,63mm);grid-template-rows:repeat(3,88mm);gap:2mm;justify-content:center;align-content:center;page-break-after:always;break-after:page}
-        .sheet:last-child{page-break-after:auto;break-after:auto}
-        .card{width:63mm;height:88mm;position:relative;overflow:hidden;break-inside:avoid;background:#fff}
-        .card>img{display:block;width:63mm;height:88mm;object-fit:fill}
-        @media screen{body{background:#e6e6e6}.sheet{margin:8mm auto;background:#fff;box-shadow:0 2mm 6mm #0003}}
-      </style></head><body>\${frontPages.join("")}\${backPages.join("")}<script>
-        window.addEventListener("load",()=>{const imgs=[...document.images];Promise.all(imgs.map(img=>img.complete?Promise.resolve():new Promise(resolve=>{img.onload=resolve;img.onerror=resolve;}))).then(()=>setTimeout(()=>window.print(),300));});
-      <\\/script></body></html>\`;
+    return '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Tiragem promocional — frente e verso</title>' +
+      '<style>*{box-sizing:border-box}@page{size:A4 portrait;margin:0}html,body{margin:0;padding:0;background:#fff;color:#111;font-family:Arial,sans-serif}' +
+      '.sheet{width:210mm;height:297mm;padding:14.5mm 8.5mm;display:grid;grid-template-columns:repeat(3,63mm);grid-template-rows:repeat(3,88mm);gap:2mm;justify-content:center;align-content:center;page-break-after:always;break-after:page}' +
+      '.sheet:last-child{page-break-after:auto;break-after:auto}.card{width:63mm;height:88mm;overflow:hidden;break-inside:avoid;background:#fff}.card>img{display:block;width:63mm;height:88mm;object-fit:fill}.empty{visibility:hidden}' +
+      '@media screen{body{background:#e6e6e6}.sheet{margin:8mm auto;background:#fff;box-shadow:0 2mm 6mm #0003}}</style></head><body>' + sheets.join("") +
+      '<script>window.addEventListener("load",function(){var imgs=Array.from(document.images);var broken=imgs.filter(function(img){return !img.complete||img.naturalWidth===0;});if(broken.length){document.body.insertAdjacentHTML("afterbegin","<p style=\\"padding:12px;color:#900;font:16px Arial\\">Falha ao carregar uma ou mais artes. Confira os arquivos antes de imprimir.</p>");return;}setTimeout(function(){window.print();},300);});<\/script></body></html>';
   }
-
   cardSelect.addEventListener("change", () => {
     const card = cards.find(item => item.id === cardSelect.value);
     if (!card) return;
