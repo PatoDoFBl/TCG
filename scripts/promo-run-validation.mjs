@@ -12,9 +12,10 @@ export function parsePromoNumbers(value) {
 }
 
 export function parsePromoArtworkFilename(fileName) {
-  const match = /^(\d{1,4})\.(png|jpe?g|webp|gif)$/i.exec(String(fileName ?? ""));
-  if (!match) throw new Error("Nome de arquivo inválido: " + String(fileName ?? "") + ". Use o número como nome, por exemplo 0.png.");
-  return match[1];
+  // Exige um nome curto seguido de espaço e número: "tix 0.png".
+  const match = /^(.+?)\s+(\d{1,4})\.(png|jpe?g|webp|gif)$/i.exec(String(fileName ?? "").trim());
+  if (!match || !match[1].trim()) throw new Error("Nome de arquivo inválido: " + String(fileName ?? "") + ". Use o padrão \"tix 0.png\" (nome curto, espaço, número e extensão).");
+  return match[2];
 }
 
 export function hasCompletePromoArtwork(numbers, artworks, baseSource) {

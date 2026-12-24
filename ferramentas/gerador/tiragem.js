@@ -5,6 +5,7 @@ const PROMO_DB_NAME = "tcg-promo-print-runs";
 const PROMO_DB_VERSION = 1;
 const PROMO_STORE = "runs";
 const CARD_CATALOG_URL = "../../CARTAS/cartas.json";
+const PROMO_BACK_IMAGE_URL = "../../CARTAS/ARTES/dorso-geral.webp";
 
 const byId = (id) => document.getElementById(id);
 const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
@@ -80,17 +81,18 @@ function initPromoPrintRuns() {
   host.innerHTML = `
     <div class="panel no-print">
       <h2>Tiragens promocionais numeradas</h2>
-      <p class="note">Marque “Promoção numerada” na ficha da carta para habilitá-la aqui. Defina a quantidade pela lista de números e, se quiser, envie uma arte própria para cada numeração. Os arquivos devem ter o número no nome (ex.: 0.png, 1.png, 10.png); quando não houver arte individual, será usada a arte-base.</p>
+      <p class="note">Marque “Promoção numerada” na ficha da carta para habilitá-la aqui. Defina a quantidade pela lista de números e, se quiser, envie uma arte própria para cada numeração. Nomeie cada arquivo com o nome da carta, um espaço e o número no final (ex.: “tix 0.png”). O app exige esse padrão para evitar colisões e confusões com números no nome.</p>
       <div class="promo-form">
         <label class="field"><span>Carta promocional</span><select id="promoCard"><option value="">Carregando promos…</option></select></label>
       </div>
-      <div class="grid" style="margin-top:12px"><label class="field"><span>Numerações dos exemplares (separadas por vírgula)</span><textarea id="promoNumbers" rows="3" placeholder="0, 1, 2, 3"></textarea></label><label class="field"><span>Artes individuais (nomeie os arquivos com o número)</span><input id="promoArtworkFiles" type="file" accept="image/*" multiple><span class="note">Ex.: 0.png corresponde ao exemplar #0.</span></label></div><p id="promoArtworkStatus" class="note">Nenhuma arte individual selecionada.</p>
+      <div class="grid" style="margin-top:12px"><label class="field"><span>Numerações dos exemplares (separadas por vírgula)</span><textarea id="promoNumbers" rows="3" placeholder="0, 1, 2, 3"></textarea></label><label class="field"><span>Artes individuais</span><input id="promoArtworkFiles" type="file" accept="image/*" multiple><span class="note">Cada arquivo deve seguir o padrão “tix 0.png”. A numeração é lida do final do nome, não da ordem de seleção. As imagens serão impressas exatamente como enviadas, sem números ou etiquetas adicionados pelo app.</span></label></div><p id="promoArtworkStatus" class="note">Nenhuma arte individual selecionada.</p>
       <div class="actions"><button type="button" id="addPromoRun">Adicionar tiragem configurada</button><button type="button" class="secondary" id="clearPromoRuns">Limpar tiragens preparadas</button></div>
       <div id="promoRunStatus" class="status">Carregando cartas…</div>
       <h3 style="margin-top:18px">Exemplares preparados</h3>
       <div id="promoRunList"></div>
       <div class="actions"><button type="button" id="printPromoRuns" disabled>Pré-visualizar / imprimir tiragem</button><button type="button" class="secondary" id="exportPromoRuns" disabled>Exportar registro JSON</button></div>
-      <p class="note">A folha usa A4 retrato, cartas 63 × 88 mm, até nove exemplares por página. Faça uma prova em papel comum e confira margens e escala antes da impressão final.</p>
+      <p class="note">A folha usa A4 retrato, cartas 63 × 88 mm, até nove exemplares por página. A impressão gera páginas de frente e verso correspondentes, sem medalhão, faixa ou numeração sobreposta.</p>
+      <div class="note"><strong>Impressão frente e verso:</strong> no duplex automático, selecione “virar pela borda longa”. Para recolocar manualmente, imprima uma única frente de teste, marque o lado que sai voltado para cima e a borda que entra primeiro; depois imprima o verso correspondente. O sentido varia conforme a impressora. Confira o alinhamento em papel comum.</div>
     </div>`;
 
 
@@ -143,46 +145,28 @@ function initPromoPrintRuns() {
   }
 
   function flattenedCopies() {
-    return runs.flatMap(run => run.numbers.map(number => ({...run, number, image_url:run.artworks?.[String(number)] || run.image_url})));
+    return runs.flatMap(run => run.numbers.map(number => ({...run, number, image_url:run.artworks?.[String(number)] || run.image_url})))
+      .sort((a, b) => a.number - b.number);
   }
 
   function printHtml(copies) {
-    const pages = [];
+    const sheets = [];
     for (let i = 0; i < copies.length; i += 9) {
-      const pageCards = copies.slice(i, i + 9).map(copy => `
-        <article class="card">
-          <img src="${escapeHtml(copy.image_url)}" alt="">
-          <div class="medal" aria-label="Edição promocional, exemplar número ${escapeHtml(copy.number)}">
-            <span class="medal-top">✦ EDIÇÃO ✦</span>
-            <strong>#${escapeHtml(copy.number)}</strong>
-            <span class="medal-bottom">LIMITADA</span>
-          </div>
-          <div class="edition-ribbon">${escapeHtml(copy.edition_label)}</div>
-        </article>`).join("");
-      pages.push(`<section class="sheet">${pageCards}</section>`);
+      const pageCards = copies.slice(i, i + 9);
+      const frontCards = pageCards.map(copy => '<article class="card"><img src="' + escapeHtml(copy.image_url) + '" alt=""></article>');
+      while (frontCards.length < 9) frontCards.push('<article class="card empty"></article>');
+      const backCards = pageCards.map(() => '<article class="card"><img src="' + escapeHtml(PROMO_BACK_IMAGE_URL) + '" alt=""></article>');
+      while (backCards.length < 9) backCards.push('<article class="card empty"></article>');
+      sheets.push('<section class="sheet front-sheet">' + frontCards.join("") + '</section>');
+      sheets.push('<section class="sheet back-sheet">' + backCards.join("") + '</section>');
     }
-    return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Tiragem promocional numerada</title>
-      <style>
-        *{box-sizing:border-box}
-        @page{size:A4 portrait;margin:0}
-        html,body{margin:0;padding:0;background:#fff;color:#111;font-family:Arial,sans-serif}
-        .sheet{width:210mm;height:297mm;padding:14.5mm 8.5mm 14.5mm;display:grid;grid-template-columns:repeat(3,63mm);grid-template-rows:repeat(3,88mm);gap:2mm;justify-content:center;align-content:center;page-break-after:always;break-after:page}
-        .sheet:last-child{page-break-after:auto;break-after:auto}
-        .card{width:63mm;height:88mm;position:relative;overflow:hidden;break-inside:avoid;background:#fff}
-        .card>img{display:block;width:63mm;height:88mm;object-fit:fill}
-        .medal{position:absolute;top:20.5mm;left:7mm;width:19mm;height:19mm;border-radius:50%;border:1.35mm double #f8df91;background:radial-gradient(circle at 32% 25%,#fff9d9 0,#e8bd58 22%,#a87524 55%,#4c2d0c 100%);box-shadow:0 0 0 .8mm #39240b,0 0 0 1.25mm #d9b45e,0 1.4mm 2.5mm #000b,inset 0 0 1.5mm #fff6;color:#241605;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:3}
-        .medal:before{content:"";position:absolute;inset:1.25mm;border:.35mm solid #fff0b0;border-radius:50%;box-shadow:inset 0 0 1mm #684515}
-        .medal:after{content:"✦";position:absolute;top:1.25mm;right:1.7mm;font-size:2mm;color:#fff4c5;text-shadow:0 .2mm .4mm #4b2b08}
-        .medal-top{font-size:1.75mm;line-height:1.2;font-weight:900;letter-spacing:.22mm;text-shadow:0 .2mm .3mm #fff8}
-        .medal strong{font-size:5.8mm;line-height:1.05;font-family:Georgia,serif;text-shadow:0 .3mm .4mm #fff8,0 .4mm .6mm #39240b}
-        .medal-bottom{font-size:1.45mm;line-height:1.2;font-weight:900;letter-spacing:.22mm}
-        .edition-ribbon{position:absolute;z-index:3;top:40.5mm;left:6mm;max-width:30mm;padding:1.2mm 2mm;background:linear-gradient(90deg,#291a09,#684515 12%,#c99a37 50%,#684515 88%,#291a09);border:.35mm solid #f2d27a;color:#fff6d8;font-size:1.9mm;line-height:1.2;font-weight:900;letter-spacing:.15mm;text-align:center;text-shadow:0 .2mm .3mm #211304;box-shadow:0 .7mm 1.2mm #0009}
-        @media screen{body{background:#e6e6e6}.sheet{margin:8mm auto;background:#fff;box-shadow:0 2mm 6mm #0003}}
-      </style></head><body>${pages.join("")}<script>
-        window.addEventListener("load",()=>{const imgs=[...document.images];Promise.all(imgs.map(img=>img.complete?Promise.resolve():new Promise(resolve=>{img.onload=resolve;img.onerror=resolve;}))).then(()=>setTimeout(()=>window.print(),300));});
-      <\/script></body></html>`;
+    return '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Tiragem promocional — frente e verso</title>' +
+      '<style>*{box-sizing:border-box}@page{size:A4 portrait;margin:0}html,body{margin:0;padding:0;background:#fff;color:#111;font-family:Arial,sans-serif}' +
+      '.sheet{width:210mm;height:297mm;padding:14.5mm 8.5mm;display:grid;grid-template-columns:repeat(3,63mm);grid-template-rows:repeat(3,88mm);gap:2mm;justify-content:center;align-content:center;page-break-after:always;break-after:page}' +
+      '.sheet:last-child{page-break-after:auto;break-after:auto}.card{width:63mm;height:88mm;overflow:hidden;break-inside:avoid;background:#fff}.card>img{display:block;width:63mm;height:88mm;object-fit:fill}.empty{visibility:hidden}' +
+      '@media screen{body{background:#e6e6e6}.sheet{margin:8mm auto;background:#fff;box-shadow:0 2mm 6mm #0003}}</style></head><body>' + sheets.join("") +
+      '<script>window.addEventListener("load",function(){var imgs=Array.from(document.images);var broken=imgs.filter(function(img){return !img.complete||img.naturalWidth===0;});if(broken.length){document.body.insertAdjacentHTML("afterbegin","<p style=\\"padding:12px;color:#900;font:16px Arial\\">Falha ao carregar uma ou mais artes. Confira os arquivos antes de imprimir.</p>");return;}setTimeout(function(){window.print();},300);});<\/script></body></html>';
   }
-
   cardSelect.addEventListener("change", () => {
     const card = cards.find(item => item.id === cardSelect.value);
     if (!card) return;
@@ -211,7 +195,8 @@ function initPromoPrintRuns() {
     const src = imageSource(card);
     const artworks = {};
     try {
-      for (const file of [...artworkInput.files]) {
+      const selectedFiles = [...artworkInput.files];
+      for (const file of selectedFiles) {
         const fileNumber = parsePromoArtworkFilename(file.name);
         const dataUrl = await new Promise((resolve, reject) => {
           const reader = new FileReader();
