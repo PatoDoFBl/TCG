@@ -30,6 +30,15 @@ function imageFor(card, treatment = "none") {
   if (typeof source === "string" && source.startsWith("CARTAS/")) return new URL("../../" + source, import.meta.url).href;
   return source;
 }
+const GLOBAL_TREATMENTS = ["foil", "full-art", "alternate-art", "secret-art", "reverse-holo"];
+function syncTreatmentControls() {
+  const disabled = new Set(state.config?.disabledTreatments ?? []);
+  document.querySelectorAll("[data-global-treatment]").forEach(input => { input.checked = !disabled.has(input.value); });
+}
+function readTreatmentControls() {
+  if (!state.config) return;
+  state.config.disabledTreatments = [...document.querySelectorAll("[data-global-treatment]")].filter(input => !input.checked).map(input => input.value);
+}
 function validateConfig(config) {
   if (!config || !Array.isArray(config.slots) || config.slots.length !== 7) {
     throw new Error("A configuração precisa conter exatamente sete slots.");
@@ -60,7 +69,9 @@ async function loadInputs() {
     state.cards = Array.isArray(catalog) ? catalog : catalog.cards;
     if (!Array.isArray(state.cards)) throw new Error("O catálogo precisa ser um array ou conter a propriedade cards.");
     state.config = config;
+    state.config.disabledTreatments = Array.isArray(config.disabledTreatments) ? config.disabledTreatments.filter(value => GLOBAL_TREATMENTS.includes(value)) : [];
     validateConfig(state.config);
+    syncTreatmentControls();
     state.sparkha = sparkha;
     if (!sparkha || typeof sparkha.id !== "string" || typeof sparkha.name !== "string") {
       throw new Error("O registro da Fagulha precisa conter id e name.");
@@ -133,6 +144,7 @@ function escapeHtml(value) {
 function generate(amount) {
   try {
     const collection = $("collection").value.trim() || undefined;
+    readTreatmentControls();
     const options = { cards: state.cards, config: state.config, sparkha: state.sparkha, collection };
     const batch = generateBoosters(options, amount);
     state.batch = batch;
@@ -242,7 +254,9 @@ document.addEventListener("booster-editor-data", event => {
   try {
     state.cards = event.detail.cards;
     state.config = event.detail.config;
+    state.config.disabledTreatments = Array.isArray(state.config.disabledTreatments) ? state.config.disabledTreatments : [];
     state.sparkha = event.detail.sparkha;
+    syncTreatmentControls();
     validateConfig(state.config);
     $("generateBtn").disabled = false;
     $("simulateBtn").disabled = false;
@@ -253,3 +267,5 @@ document.addEventListener("booster-editor-data", event => {
     setStatus(error.message, "error");
   }
 });
+
+document.querySelectorAll("[data-global-treatment]").forEach(input => input.addEventListener("change", readTreatmentControls));
