@@ -36,14 +36,36 @@
       "rarity_status": "provisorio",
       "collector_number_status": "aprovado",
       "art_treatments": [],
-      "visual_variants": [],
+      "visual_variants": [
+        {
+          "treatment": "full-art",
+          "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-001_full-art.png",
+          "asset": "CARTAS/ARTES/01-001_full-art.png"
+        },
+        {
+          "treatment": "alternate-art",
+          "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-001_alternate-art.png",
+          "asset": "CARTAS/ARTES/01-001_alternate-art.png"
+        },
+        {
+          "treatment": "secret-art",
+          "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-001_secret-art.png",
+          "asset": "CARTAS/ARTES/01-001_secret-art.png"
+        }
+      ],
       "design_status": "arte_no_canva_arte_final_nao_validada",
       "gameplay_status": "ficha_em_teste",
       "booster": {
-        "enabled": false,
+        "enabled": true,
         "collection": "Founders Edition",
-        "maximum_treatment": "",
-        "treatments": []
+        "maximum_treatment": "alternate-art",
+        "treatments": [
+          "none",
+          "foil",
+          "full-art",
+          "alternate-art",
+          "reverse-holo"
+        ]
       },
       "base_attack": {
         "name": "Estilhaço de Lacre",
@@ -54,7 +76,16 @@
       },
       "description": "A Colecionadora é uma criatura do elemento Arcano que mantém um acervo de Itens ocultos e pode liberar a energia selada de seu lacre em combate.",
       "flavor_text": "",
-      "approval_status": "ficha_consolidada_em_teste"
+      "approval_status": "ficha_consolidada_em_teste",
+      "visual_description": "",
+      "art_prompts": {
+        "main": "Card: A Colecionadora (01/001)\nType: criatura\nElement: Arcano\nVisual concept: A Colecionadora é uma criatura do elemento Arcano que mantém um acervo de Itens ocultos e pode liberar a energia selada de seu lacre em combate.\nBase action: Estilhaço de Lacre — A Colecionadora libera um fragmento de energia selada contra a criatura adversária, causando 2 de dano. Este ataque também pode ser usado como reação por meio de Lacre de Contenção; os dois usos compartilham o mesmo limite.\nAbilities: Acervo Oculto / Lacre de Contenção: Acervo Oculto (passiva): você pode baixar cartas de Item com a face voltada para baixo no campo. Enquanto estiverem ocultas, seu nome e efeito permanecem em segredo para o oponente. Quando a condição de ativação de um Item oculto for cumprida, revele-o e resolva seu efeito. Lacre de Contenção (reativa): quando uma criatura oponente declarar um ataque, você pode usar Estilhaço de Lacre contra a criatura atacante. O uso como reação e o uso como ataque no seu turno compartilham o mesmo limite; não são usos separados.\n\nCreate a finished, high-quality original fantasy TCG card illustration in the project's natural arcane fantasy direction. The world combines ancient nature and magic: organic forms, living materials, subtle arcane energy, believable anatomy, intentional color design, rich atmospheric depth and professional collectible-card game key art. Portrait 2:3 composition. The subject must be the unmistakable focal point, with a clear readable silhouette and carefully rendered defining features. Compose the scene as a complete illustration that can be cropped slightly without losing the subject. Image only: no card mockup, frame, border, UI, typography, letters, numbers, logo, signature or watermark. Avoid machinery, gears, firearms and unrelated sci-fi technology.\n\nRender the actual image described below; do not return an explanation, art direction notes, a storyboard or multiple concepts. Produce one cohesive finished illustration.\nDepict the definitive base artwork for this exact card. Follow the visual concept faithfully and make the character, creature or object immediately recognizable. Establish a strong, purposeful pose and a fitting environment that supports the subject without competing with it. Preserve all defining anatomy, materials, colors and motifs stated in the card concept. This is the canonical visual identity that future variants must remain consistent with.",
+        "alternate": "Card: A Colecionadora (01/001)\nType: criatura\nElement: Arcano\nVisual concept: A Colecionadora é uma criatura do elemento Arcano que mantém um acervo de Itens ocultos e pode liberar a energia selada de seu lacre em combate.\nBase action: Estilhaço de Lacre — A Colecionadora libera um fragmento de energia selada contra a criatura adversária, causando 2 de dano. Este ataque também pode ser usado como reação por meio de Lacre de Contenção; os dois usos compartilham o mesmo limite.\nAbilities: Acervo Oculto / Lacre de Contenção: Acervo Oculto (passiva): você pode baixar cartas de Item com a face voltada para baixo no campo. Enquanto estiverem ocultas, seu nome e efeito permanecem em segredo para o oponente. Quando a condição de ativação de um Item oculto for cumprida, revele-o e resolva seu efeito. Lacre de Contenção (reativa): quando uma criatura oponente declarar um ataque, você pode usar Estilhaço de Lacre contra a criatura atacante. O uso como reação e o uso como ataque no seu turno compartilham o mesmo limite; não são usos separados.\n\nCreate a finished, high-quality original fantasy TCG card illustration in the project's natural arcane fantasy direction. The world combines ancient nature and magic: organic forms, living materials, subtle arcane energy, believable anatomy, intentional color design, rich atmospheric depth and professional collectible-card game key art. Portrait 2:3 composition. The subject must be the unmistakable focal point, with a clear readable silhouette and carefully rendered defining features. Compose the scene as a complete illustration that can be cropped slightly without losing the subject. Image only: no card mockup, frame, border, UI, typography, letters, numbers, logo, signature or watermark. Avoid machinery, gears, firearms and unrelated sci-fi technology.\n\nRender the actual image described below; do not return an explanation, art direction notes, a storyboard or multiple concepts. Produce one cohesive finished illustration.\nIMPORTANT: Use the card's finished BASE ARTWORK supplied alongside this prompt as the required visual reference/image input. This is not a request to invent a new interpretation from text alone. Create an alternate-art VARIATION of that exact base illustration. Keep the same character or subject, recognizable design, anatomy, proportions, signature details, materials, defining colors and visual identity. Build directly on the reference image, varying the artistic treatment, atmosphere, lighting, background details and composition while making it unmistakably the same artwork and subject. Do not replace, redesign or reinterpret the character, and do not contradict the base art. If no base-art reference image is attached, do not guess its appearance; request the reference image first.",
+        "secret": "Card: A Colecionadora (01/001)\nType: criatura\nElement: Arcano\nVisual concept: A Colecionadora é uma criatura do elemento Arcano que mantém um acervo de Itens ocultos e pode liberar a energia selada de seu lacre em combate.\nBase action: Estilhaço de Lacre — A Colecionadora libera um fragmento de energia selada contra a criatura adversária, causando 2 de dano. Este ataque também pode ser usado como reação por meio de Lacre de Contenção; os dois usos compartilham o mesmo limite.\nAbilities: Acervo Oculto / Lacre de Contenção: Acervo Oculto (passiva): você pode baixar cartas de Item com a face voltada para baixo no campo. Enquanto estiverem ocultas, seu nome e efeito permanecem em segredo para o oponente. Quando a condição de ativação de um Item oculto for cumprida, revele-o e resolva seu efeito. Lacre de Contenção (reativa): quando uma criatura oponente declarar um ataque, você pode usar Estilhaço de Lacre contra a criatura atacante. O uso como reação e o uso como ataque no seu turno compartilham o mesmo limite; não são usos separados.\n\nCreate a finished, high-quality original fantasy TCG card illustration in the project's natural arcane fantasy direction. The world combines ancient nature and magic: organic forms, living materials, subtle arcane energy, believable anatomy, intentional color design, rich atmospheric depth and professional collectible-card game key art. Portrait 2:3 composition. The subject must be the unmistakable focal point, with a clear readable silhouette and carefully rendered defining features. Compose the scene as a complete illustration that can be cropped slightly without losing the subject. Image only: no card mockup, frame, border, UI, typography, letters, numbers, logo, signature or watermark. Avoid machinery, gears, firearms and unrelated sci-fi technology.\n\nRender the actual image described below; do not return an explanation, art direction notes, a storyboard or multiple concepts. Produce one cohesive finished illustration.\nIMPORTANT: Use the card's finished BASE ARTWORK supplied alongside this prompt as the required visual reference/image input. This is a Secret Art VARIATION of that exact base illustration, not a new design. Preserve the same subject, anatomy, proportions, silhouette, signature details, materials, defining colors and visual identity from the reference. Elevate that artwork into a more premium, iconic and spectacular presentation through richer rendering, lighting, atmosphere, environmental storytelling, layered depth and intricate controlled magical effects. The result must remain clearly recognizable as a variation of the base art, not a different character design that loses its connection to the original. Do not change the subject, powers or lore. If no base-art reference image is attached, do not guess its appearance; request the reference image first."
+      },
+      "promo_numbered": false,
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-001.png",
+      "asset": "CARTAS/ARTES/01-001.png"
     },
     {
       "id": "TIX-ERRANTE-DAS-NEBULOSAS-01-002",
@@ -66,7 +97,7 @@
       "edition": "1ª Edição",
       "type": "criatura",
       "element": "Arcano",
-      "rarity": "Épica",
+      "rarity": "Lendária",
       "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
       "stats": {
         "life": 9,
@@ -86,14 +117,35 @@
       "rarity_status": "proposta",
       "collector_number_status": "aprovado",
       "art_treatments": [],
-      "visual_variants": [],
+      "visual_variants": [
+        {
+          "treatment": "full-art",
+          "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-002_full-art.png",
+          "asset": "CARTAS/ARTES/01-002_full-art.png"
+        },
+        {
+          "treatment": "alternate-art",
+          "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-002_alternate-art.png",
+          "asset": "CARTAS/ARTES/01-002_alternate-art.png"
+        },
+        {
+          "treatment": "secret-art",
+          "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-002_secret-art.png",
+          "asset": "CARTAS/ARTES/01-002_secret-art.png"
+        }
+      ],
       "design_status": "conceito_em_proposta_arte_pendente",
       "gameplay_status": "proposta",
       "booster": {
-        "enabled": false,
+        "enabled": true,
         "collection": "First Edition",
-        "maximum_treatment": "",
-        "treatments": []
+        "maximum_treatment": "alternate-art",
+        "treatments": [
+          "none",
+          "foil",
+          "full-art",
+          "alternate-art"
+        ]
       },
       "base_attack": {
         "name": "Faísca de Quasar",
@@ -105,7 +157,15 @@
       "description": "Tix é uma lagartixa antropomorfizada que viaja entre nebulosas. Apesar do jeito carismático e travesso, carrega uma presença mística e poderosa, capaz de dobrar o espaço ao seu redor.",
       "flavor_text": "Pequeno no tamanho. Infinito no universo que carrega.",
       "visual_description": "Lagartixa antropomorfizada, bípede, com dois braços e duas pernas, silhueta ágil e expressiva. Cabeça claramente reconhecível como lagartixa, olhos grandes e carismáticos, expressão confiante e levemente travessa. Escamas em azul profundo e violeta com brilhos e padrões cósmicos sutis que lembram nebulosas e constelações. Cauda longa e expressiva, envolta por um rastro delicado de partículas estelares. Misturar o carisma caricato de um mascote com a presença mística e poderosa de uma entidade viajante entre galáxias; não infantilizar e não tornar excessivamente sério. Um emblema deve ficar centralizado e claramente visível no peito: sua imagem será fornecida pelo criador junto ao prompt de arte e deverá ser reproduzida fielmente, sem redesenho, alteração, estilização ou interpretação. Não inventar nem substituir o emblema. Paleta sugerida: azul profundo, roxo cósmico e detalhes dourados. O tratamento de First Edition (medalhão dourado, moldura dupla, brilho, numeração e faixa) é aplicado separadamente à composição da carta, sem alterar a ilustração-base.",
-      "approval_status": "PROPOSTA — AGUARDANDO REVISÃO DO CRIADOR"
+      "approval_status": "PROPOSTA — AGUARDANDO REVISÃO DO CRIADOR",
+      "art_prompts": {
+        "main": "Card: Tix, Errante das Nebulosas (01/002)\nType: criatura\nElement: Arcano\nVisual concept: Lagartixa antropomorfizada, bípede, com dois braços e duas pernas, silhueta ágil e expressiva. Cabeça claramente reconhecível como lagartixa, olhos grandes e carismáticos, expressão confiante e levemente travessa. Escamas em azul profundo e violeta com brilhos e padrões cósmicos sutis que lembram nebulosas e constelações. Cauda longa e expressiva, envolta por um rastro delicado de partículas estelares. Misturar o carisma caricato de um mascote com a presença mística e poderosa de uma entidade viajante entre galáxias; não infantilizar e não tornar excessivamente sério. Um emblema deve ficar centralizado e claramente visível no peito: sua imagem será fornecida pelo criador junto ao prompt de arte e deverá ser reproduzida fielmente, sem redesenho, alteração, estilização ou interpretação. Não inventar nem substituir o emblema. Paleta sugerida: azul profundo, roxo cósmico e detalhes dourados. O tratamento de First Edition (medalhão dourado, moldura dupla, brilho, numeração e faixa) é aplicado separadamente à composição da carta, sem alterar a ilustração-base.\nFlavor: Pequeno no tamanho. Infinito no universo que carrega.\nBase action: Faísca de Quasar — Tix concentra energia cósmica na ponta da cauda e dispara uma pequena estrela cadente contra a criatura adversária, causando 2 de dano.\nAbilities: Salto de Dobra: Quando esta criatura for alvo de um ataque, você pode pagar 1 Fagulha para reduzir em 2 o dano causado a ela. Uma vez por turno.\n\nCreate a finished, high-quality original fantasy TCG card illustration in the project's natural arcane fantasy direction. The world combines ancient nature and magic: organic forms, living materials, subtle arcane energy, believable anatomy, intentional color design, rich atmospheric depth and professional collectible-card game key art. Portrait 2:3 composition. The subject must be the unmistakable focal point, with a clear readable silhouette and carefully rendered defining features. Compose the scene as a complete illustration that can be cropped slightly without losing the subject. Image only: no card mockup, frame, border, UI, typography, letters, numbers, logo, signature or watermark. Avoid machinery, gears, firearms and unrelated sci-fi technology.\n\nRender the actual image described below; do not return an explanation, art direction notes, a storyboard or multiple concepts. Produce one cohesive finished illustration.\nDepict the definitive base artwork for this exact card. Follow the visual concept faithfully and make the character, creature or object immediately recognizable. Establish a strong, purposeful pose and a fitting environment that supports the subject without competing with it. Preserve all defining anatomy, materials, colors and motifs stated in the card concept. This is the canonical visual identity that future variants must remain consistent with.",
+        "alternate": "Card: Tix, Errante das Nebulosas (01/002)\nType: criatura\nElement: Arcano\nVisual concept: Lagartixa antropomorfizada, bípede, com dois braços e duas pernas, silhueta ágil e expressiva. Cabeça claramente reconhecível como lagartixa, olhos grandes e carismáticos, expressão confiante e levemente travessa. Escamas em azul profundo e violeta com brilhos e padrões cósmicos sutis que lembram nebulosas e constelações. Cauda longa e expressiva, envolta por um rastro delicado de partículas estelares. Misturar o carisma caricato de um mascote com a presença mística e poderosa de uma entidade viajante entre galáxias; não infantilizar e não tornar excessivamente sério. Um emblema deve ficar centralizado e claramente visível no peito: sua imagem será fornecida pelo criador junto ao prompt de arte e deverá ser reproduzida fielmente, sem redesenho, alteração, estilização ou interpretação. Não inventar nem substituir o emblema. Paleta sugerida: azul profundo, roxo cósmico e detalhes dourados. O tratamento de First Edition (medalhão dourado, moldura dupla, brilho, numeração e faixa) é aplicado separadamente à composição da carta, sem alterar a ilustração-base.\nFlavor: Pequeno no tamanho. Infinito no universo que carrega.\nBase action: Faísca de Quasar — Tix concentra energia cósmica na ponta da cauda e dispara uma pequena estrela cadente contra a criatura adversária, causando 2 de dano.\nAbilities: Salto de Dobra: Quando esta criatura for alvo de um ataque, você pode pagar 1 Fagulha para reduzir em 2 o dano causado a ela. Uma vez por turno.\n\nCreate a finished, high-quality original fantasy TCG card illustration in the project's natural arcane fantasy direction. The world combines ancient nature and magic: organic forms, living materials, subtle arcane energy, believable anatomy, intentional color design, rich atmospheric depth and professional collectible-card game key art. Portrait 2:3 composition. The subject must be the unmistakable focal point, with a clear readable silhouette and carefully rendered defining features. Compose the scene as a complete illustration that can be cropped slightly without losing the subject. Image only: no card mockup, frame, border, UI, typography, letters, numbers, logo, signature or watermark. Avoid machinery, gears, firearms and unrelated sci-fi technology.\n\nRender the actual image described below; do not return an explanation, art direction notes, a storyboard or multiple concepts. Produce one cohesive finished illustration.\nIMPORTANT: Use the card's finished BASE ARTWORK supplied alongside this prompt as the required visual reference/image input. This is not a request to invent a new interpretation from text alone. Create an alternate-art VARIATION of that exact base illustration. Keep the same character or subject, recognizable design, anatomy, proportions, signature details, materials, defining colors and visual identity. Build directly on the reference image, varying the artistic treatment, atmosphere, lighting, background details and composition while making it unmistakably the same artwork and subject. Do not replace, redesign or reinterpret the character, and do not contradict the base art. If no base-art reference image is attached, do not guess its appearance; request the reference image first.",
+        "secret": "Card: Tix, Errante das Nebulosas (01/002)\nType: criatura\nElement: Arcano\nVisual concept: Lagartixa antropomorfizada, bípede, com dois braços e duas pernas, silhueta ágil e expressiva. Cabeça claramente reconhecível como lagartixa, olhos grandes e carismáticos, expressão confiante e levemente travessa. Escamas em azul profundo e violeta com brilhos e padrões cósmicos sutis que lembram nebulosas e constelações. Cauda longa e expressiva, envolta por um rastro delicado de partículas estelares. Misturar o carisma caricato de um mascote com a presença mística e poderosa de uma entidade viajante entre galáxias; não infantilizar e não tornar excessivamente sério. Um emblema deve ficar centralizado e claramente visível no peito: sua imagem será fornecida pelo criador junto ao prompt de arte e deverá ser reproduzida fielmente, sem redesenho, alteração, estilização ou interpretação. Não inventar nem substituir o emblema. Paleta sugerida: azul profundo, roxo cósmico e detalhes dourados. O tratamento de First Edition (medalhão dourado, moldura dupla, brilho, numeração e faixa) é aplicado separadamente à composição da carta, sem alterar a ilustração-base.\nFlavor: Pequeno no tamanho. Infinito no universo que carrega.\nBase action: Faísca de Quasar — Tix concentra energia cósmica na ponta da cauda e dispara uma pequena estrela cadente contra a criatura adversária, causando 2 de dano.\nAbilities: Salto de Dobra: Quando esta criatura for alvo de um ataque, você pode pagar 1 Fagulha para reduzir em 2 o dano causado a ela. Uma vez por turno.\n\nCreate a finished, high-quality original fantasy TCG card illustration in the project's natural arcane fantasy direction. The world combines ancient nature and magic: organic forms, living materials, subtle arcane energy, believable anatomy, intentional color design, rich atmospheric depth and professional collectible-card game key art. Portrait 2:3 composition. The subject must be the unmistakable focal point, with a clear readable silhouette and carefully rendered defining features. Compose the scene as a complete illustration that can be cropped slightly without losing the subject. Image only: no card mockup, frame, border, UI, typography, letters, numbers, logo, signature or watermark. Avoid machinery, gears, firearms and unrelated sci-fi technology.\n\nRender the actual image described below; do not return an explanation, art direction notes, a storyboard or multiple concepts. Produce one cohesive finished illustration.\nIMPORTANT: Use the card's finished BASE ARTWORK supplied alongside this prompt as the required visual reference/image input. This is a Secret Art VARIATION of that exact base illustration, not a new design. Preserve the same subject, anatomy, proportions, silhouette, signature details, materials, defining colors and visual identity from the reference. Elevate that artwork into a more premium, iconic and spectacular presentation through richer rendering, lighting, atmosphere, environmental storytelling, layered depth and intricate controlled magical effects. The result must remain clearly recognizable as a variation of the base art, not a different character design that loses its connection to the original. Do not change the subject, powers or lore. If no base-art reference image is attached, do not guess its appearance; request the reference image first."
+      },
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-002.png",
+      "promo_numbered": true,
+      "asset": "CARTAS/ARTES/01-002.png"
     },
     {
       "id": "SERPENTE-LUNAR-01-003",
@@ -219,7 +279,18 @@
         "cost": 0,
         "cost_resource": null,
         "description": "O Guardião concentra o peso de seu corpo em um poderoso golpe de pedra, causando 2 de dano à criatura adversária."
-      }
+      },
+      "description": "",
+      "visual_description": "",
+      "flavor_text": "",
+      "art_prompts": {
+        "main": "Card: Guardião de Basalto (01/004)\nType: criatura\nElement: Terra\nVisual concept: Create an original visual interpretation consistent with the card name.\nBase action: Punho Sísmico — O Guardião concentra o peso de seu corpo em um poderoso golpe de pedra, causando 2 de dano à criatura adversária.\nAbilities: Casca Mineral: Reduz em 1 o dano do primeiro ataque recebido em cada turno adversário.\n\nCreate a finished, high-quality original fantasy TCG card illustration in the project's natural arcane fantasy direction. The world combines ancient nature and magic: organic forms, living materials, subtle arcane energy, believable anatomy, intentional color design, rich atmospheric depth and professional collectible-card game key art. Portrait 2:3 composition. The subject must be the unmistakable focal point, with a clear readable silhouette and carefully rendered defining features. Compose the scene as a complete illustration that can be cropped slightly without losing the subject. Image only: no card mockup, frame, border, UI, typography, letters, numbers, logo, signature or watermark. Avoid machinery, gears, firearms and unrelated sci-fi technology.\n\nRender the actual image described below; do not return an explanation, art direction notes, a storyboard or multiple concepts. Produce one cohesive finished illustration.\nDepict the definitive base artwork for this exact card. Follow the visual concept faithfully and make the character, creature or object immediately recognizable. Establish a strong, purposeful pose and a fitting environment that supports the subject without competing with it. Preserve all defining anatomy, materials, colors and motifs stated in the card concept. This is the canonical visual identity that future variants must remain consistent with.",
+        "alternate": "",
+        "secret": ""
+      },
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-004.png",
+      "promo_numbered": false,
+      "asset": "CARTAS/ARTES/01-004.png"
     },
     {
       "id": "COLOSSO-DE-SAL-01-005",
@@ -266,7 +337,18 @@
         "cost": 0,
         "cost_resource": null,
         "description": "O Colosso desfere um golpe com sua estrutura de sal cristalizado, atingindo a criatura adversária e causando 1 de dano."
-      }
+      },
+      "description": "",
+      "visual_description": "",
+      "flavor_text": "",
+      "art_prompts": {
+        "main": "Card: Colosso de Sal (01/005)\nType: criatura\nElement: Terra\nVisual concept: Create an original visual interpretation consistent with the card name.\nBase action: Impacto Salino — O Colosso desfere um golpe com sua estrutura de sal cristalizado, atingindo a criatura adversária e causando 1 de dano.\nAbilities: Persistência: Uma vez por batalha, quando sua vida chegar a 4 ou menos, recupera 2 de vida.\n\nCreate a finished, high-quality original fantasy TCG card illustration in the project's natural arcane fantasy direction. The world combines ancient nature and magic: organic forms, living materials, subtle arcane energy, believable anatomy, intentional color design, rich atmospheric depth and professional collectible-card game key art. Portrait 2:3 composition. The subject must be the unmistakable focal point, with a clear readable silhouette and carefully rendered defining features. Compose the scene as a complete illustration that can be cropped slightly without losing the subject. Image only: no card mockup, frame, border, UI, typography, letters, numbers, logo, signature or watermark. Avoid machinery, gears, firearms and unrelated sci-fi technology.\n\nRender the actual image described below; do not return an explanation, art direction notes, a storyboard or multiple concepts. Produce one cohesive finished illustration.\nDepict the definitive base artwork for this exact card. Follow the visual concept faithfully and make the character, creature or object immediately recognizable. Establish a strong, purposeful pose and a fitting environment that supports the subject without competing with it. Preserve all defining anatomy, materials, colors and motifs stated in the card concept. This is the canonical visual identity that future variants must remain consistent with.",
+        "alternate": "",
+        "secret": ""
+      },
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-005.png",
+      "promo_numbered": false,
+      "asset": "CARTAS/ARTES/01-005.png"
     },
     {
       "id": "ENGUIA-PRISMATICA-01-006",
