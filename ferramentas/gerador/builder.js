@@ -571,7 +571,80 @@ async function importJson(file,kind) {
   } catch(error){setEditorStatus(error.message,true);}
 }
 document.querySelectorAll("[data-tab]").forEach(button=>button.addEventListener("click",()=>showTab(button.dataset.tab)));
-document.getElementById("saveCardBtn").addEventListener("click",saveCardFromForm);
+
+// Importação em lote: associa arquivos ao caminho de arte já registrado no catálogo.
+let batchArtUndoSnapshot=null;
+function batchArtBasename(path){
+  if(!path)return "";
+  try{return decodeURIComponent(String(path).split(/[?#]/)[0].split("/").pop()).toLowerCase();}
+  catch{return String(path).split("/").pop().toLowerCase();}
+}
+function batchArtTargets(){
+  const targets=[];
+  for(const card of editorCards){
+    const base=card.asset||card.image_url;
+    if(base)targets.push({card,kind:"base",name:batchArtBasename(base),label:(card.collector_number||card.name)+" · arte principal"});
+    for(const variant of card.visual_variants||[]){
+      const path=variant.asset||variant.image_url;
+      if(path)targets.push({card,variant,kind:"variant",name:batchArtBasename(path),label:(card.collector_number||card.name)+" · "+(treatmentLabels[variant.treatment]||variant.treatment||"variante")});
+    }
+  }
+  return targets;
+}
+async function batchArtFileData(file){
+  return await new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>resolve(String(reader.result));
+    reader.onerror=()=>reject(reader.error||new Error("Não foi possível ler "+file.name));
+    reader.readAsDataURL(file);
+  });
+}
+async function previewBatchArtImport(files){
+  const out=document.getElementById("batchArtPreview");
+  const undo=document.getElementById("batchArtUndo");
+  if(!files.length){out.textContent="Nenhum arquivo selecionado.";return;}
+  try{
+    const targets=batchArtTargets(),byName=new Map();
+    for(const target of targets){
+      if(!byName.has(target.name))byName.set(target.name,[]);
+      byName.get(target.name).push(target);
+    }
+    const matches=[],unknown=[],ambiguous=[];
+    for(const file of files){
+      if(!file.type.startsWith("image/")){unknown.push(file.name+" (não é imagem)");continue;}
+      const found=byName.get(file.name.toLowerCase())||[];
+      if(found.length===1)matches.push({file,target:found[0]});
+      else if(found.length>1)ambiguous.push(file.name+" (nome associado a mais de uma arte)");
+      else unknown.push(file.name+" (sem correspondência)");
+    }
+    if(!matches.length){
+      out.textContent="Nenhuma correspondência segura encontrada.\n"+[...unknown,...ambiguous].join("\n");
+      return;
+    }
+    const summary=matches.map(({file,target})=>file.name+" → "+target.label);
+    const ignored=[...unknown,...ambiguous];
+    if(!window.confirm("Prévia da substituição ("+matches.length+" arquivo(s)):\n\n"+summary.join("\n")+"\n\n"+(ignored.length?"Ignorados:\n"+ignored.join("\n")+"\n\n":"")+"Aplicar estas substituições no editor? O catálogo no GitHub ainda não será alterado."))return;
+    batchArtUndoSnapshot=editorCards.map(card=>structuredClone(card));
+    for(const {file,target} of matches){
+      const data=await batchArtFileData(file);
+      if(target.kind==="base")target.card.image_url=data;
+      else target.variant.image_url=data;
+    }
+    await saveDraft();renderCardEditor();
+    undo.disabled=false;
+    out.textContent="Substituições aplicadas ao editor: "+matches.length+".\n"+summary.join("\n")+"\n\n"+(ignored.length?"Arquivos ignorados:\n"+ignored.join("\n"):"Nenhum arquivo ignorado.")+"\n\nPara gravar as artes no repositório, clique em “Salvar catálogo no GitHub”.";
+    setEditorStatus(matches.length+" arte(s) substituída(s) no editor. Revise e salve o catálogo no GitHub quando estiver pronto.");
+  }catch(error){out.textContent="Falha na importação: "+(error.message||error);setEditorStatus("Falha na importação em lote: "+(error.message||error),true);}
+}
+function undoBatchArtImport(){
+  if(!batchArtUndoSnapshot)return;
+  editorCards.splice(0,editorCards.length,...batchArtUndoSnapshot.map(normalizeCard));
+  batchArtUndoSnapshot=null;
+  document.getElementById("batchArtUndo").disabled=true;
+  document.getElementById("batchArtPreview").textContent="Substituições desfeitas no editor. O catálogo do GitHub não foi alterado.";
+  saveDraft();renderCardEditor();setEditorStatus("Importação em lote desfeita.");
+}
+\ndocument.getElementById("saveCardBtn").addEventListener("click",saveCardFromForm);
 document.getElementById("githubLoadBtn").addEventListener("click",loadGithubCatalog);
 document.getElementById("githubToken").addEventListener("input",e=>persistGithubToken(e.target.value.trim()));
 document.getElementById("githubClearTokenBtn").addEventListener("click",()=>{document.getElementById("githubToken").value="";persistGithubToken("");githubStatus("Token apagado deste navegador.");});
@@ -640,3 +713,5 @@ restoreDraft().then(()=>{
   setEditorStatus(editorCards.length?"Rascunho recuperado do armazenamento persistente.":"Cadastro pronto. Nenhuma carta foi criada automaticamente.");
 }).catch(error=>setEditorStatus("Falha ao recuperar o rascunho: "+(error?.message||error),true));
 restoreGithubToken();
+document.getElementById("batchArtFiles").addEventListener("change",event=>previewBatchArtImport([...event.target.files||[]]));
+document.getElementById("batchArtUndo").addEventListener("click",undoBatchArtImport);

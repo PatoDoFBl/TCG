@@ -77,6 +77,13 @@
         <label class="editor-check wide"><input id="cardPromoNumbered" type="checkbox"><span>Promoção numerada — habilitar configuração manual de tiragem e arte por exemplar</span></label>
       </div>
       <div class="actions"><button id="saveCardBtn" type="button">Salvar carta</button><button id="clearCardBtn" class="secondary" type="button">Limpar formulário</button><button id="exportCatalogBtn" class="secondary" type="button">Exportar catálogo JSON</button></div>
+      <section class="slot-editor wide" id="batchArtImport">
+        <h3>Substituição de artes em lote</h3>
+        <p class="note">Selecione várias imagens com os mesmos nomes dos arquivos atuais (por exemplo, 01-001.png ou 01-001_full-art.png). O editor identifica a carta e o tipo de arte pelo nome do arquivo. Nada é enviado ao GitHub até você usar “Salvar catálogo no GitHub”.</p>
+        <label class="editor-field"><span>Selecionar artes para substituir</span><input id="batchArtFiles" type="file" accept="image/*" multiple></label>
+        <div class="actions"><button id="batchArtUndo" class="secondary" type="button" disabled>Desfazer substituições</button></div>
+        <div id="batchArtPreview" class="status">Nenhum arquivo selecionado.</div>
+      </section>
       <h3 style="margin-top:22px">Cartas cadastradas</h3><div id="cardEditorRows"></div>
       <div class="github-db">
         <h3>Banco de cartas no GitHub</h3>
