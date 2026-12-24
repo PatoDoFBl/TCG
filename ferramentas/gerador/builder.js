@@ -644,7 +644,8 @@ function undoBatchArtImport(){
   document.getElementById("batchArtPreview").textContent="Substituições desfeitas no editor. O catálogo do GitHub não foi alterado.";
   saveDraft();renderCardEditor();setEditorStatus("Importação em lote desfeita.");
 }
-\ndocument.getElementById("saveCardBtn").addEventListener("click",saveCardFromForm);
+
+document.getElementById("saveCardBtn").addEventListener("click",saveCardFromForm);
 document.getElementById("githubLoadBtn").addEventListener("click",loadGithubCatalog);
 document.getElementById("githubToken").addEventListener("input",e=>persistGithubToken(e.target.value.trim()));
 document.getElementById("githubClearTokenBtn").addEventListener("click",()=>{document.getElementById("githubToken").value="";persistGithubToken("");githubStatus("Token apagado deste navegador.");});
