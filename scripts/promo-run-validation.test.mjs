@@ -18,15 +18,13 @@ test("rejeita lista vazia e valores que não sejam inteiros não negativos", () 
 });
 
 test("aceita nomes de arte com número e extensão de imagem suportada", () => {
-  assert.equal(parsePromoArtworkFilename("0.png"), "0");
-  assert.equal(parsePromoArtworkFilename("10.JPEG"), "10");
-  assert.equal(parsePromoArtworkFilename("9999.webp"), "9999");
-  assert.equal(parsePromoArtworkFilename("Tix 0.webp"), "0");
-  assert.equal(parsePromoArtworkFilename("Tix - AltArt 12.webp"), "12");
+  assert.equal(parsePromoArtworkFilename("Tix, Errante das Nebulosas 0.png"), "0");
+  assert.equal(parsePromoArtworkFilename("Tix, Errante das Nebulosas 10.JPEG"), "10");
+  assert.equal(parsePromoArtworkFilename("Guardião de Basalto 9999.webp"), "9999");
 });
 
 test("rejeita nomes de arte ambíguos ou extensões não suportadas", () => {
-  for (const name of ["copia-final.png", "0.final.png", "-1.png", "10000.png", "1.svg", "2"]) {
+  for (const name of ["0.png", "10.JPEG", "copia-final.png", "Carta 0.final.png", "Carta -1.png", "Carta 10000.png", "Carta 1.svg", "Carta 2"]) {
     assert.throws(() => parsePromoArtworkFilename(name), /Nome de arquivo inválido/);
   }
 });
