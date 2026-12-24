@@ -13,7 +13,7 @@ export function parsePromoNumbers(value) {
 
 export function parsePromoArtworkFilename(fileName) {
   // Exige um nome curto seguido de espaço e número: "tix 0.png".
-  const match = /^(.+?)\\s+(\\d{1,4})\\.(png|jpe?g|webp|gif)$/i.exec(String(fileName ?? "").trim());
+  const match = /^(.+?)\s+(\d{1,4})\.(png|jpe?g|webp|gif)$/i.exec(String(fileName ?? "").trim());
   if (!match || !match[1].trim()) throw new Error("Nome de arquivo inválido: " + String(fileName ?? "") + ". Use o padrão \"tix 0.png\" (nome curto, espaço, número e extensão).");
   return match[2];
 }
