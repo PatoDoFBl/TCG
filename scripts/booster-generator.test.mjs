@@ -1,4 +1,5 @@
 import test from "node:test";
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { generateBooster, generateBoosters, simulateBoosters } from "./booster-generator.mjs";
 import { createA4CardSheetLayout, paginateCards } from "./print-sheet-layout.mjs";
@@ -193,4 +194,13 @@ test("preenche folhas com até nove cartas sem reservar espaço por booster", ()
 
 test("não cria folhas vazias quando a lista não tem cartas", () => {
   assert.deepEqual(paginateCards([]), []);
+});
+
+
+test("impressão preserva dimensões físicas sem ajuste para caber na folha", () => {
+  const html = readFileSync(new URL("../ferramentas/gerador/index.html", import.meta.url), "utf8");
+  assert.match(html, /\.print-card\{width:63mm;height:88mm/);
+  assert.match(html, /\.print-card img\{width:63mm;height:88mm/);
+  assert.match(html, /\.sheet\{width:189mm;height:264mm/);
+  assert.match(html, /@page\{size:A4 portrait;margin:16\.5mm 10\.5mm\}/);
 });
