@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parsePromoNumbers, parsePromoArtworkFilename, hasCompletePromoArtwork } from "./promo-run-validation.mjs";
+import { parsePromoNumbers, promoArtworkIdentifier, parsePromoArtworkFilename, hasCompletePromoArtwork } from "./promo-run-validation.mjs";
 
 test("lê numerações separadas por vírgula, espaço, ponto e vírgula ou quebra de linha", () => {
   assert.deepEqual(parsePromoNumbers("0, 1; 2\n10"), [0, 1, 2, 10]);
@@ -17,15 +17,20 @@ test("rejeita lista vazia e valores que não sejam inteiros não negativos", () 
   assert.throws(() => parsePromoNumbers("10000"), /Use apenas números inteiros/);
 });
 
-test("aceita nomes de arte com número e extensão de imagem suportada", () => {
-  assert.equal(parsePromoArtworkFilename("tix 0.png"), "0");
-  assert.equal(parsePromoArtworkFilename("tix 10.JPEG"), "10");
-  assert.equal(parsePromoArtworkFilename("guardiao 9999.webp"), "9999");
+test("gera identificador de arquivo a partir do código colecionável", () => {
+  assert.equal(promoArtworkIdentifier("01/002"), "01-002");
+  assert.equal(promoArtworkIdentifier("01/001"), "01-001");
 });
 
-test("rejeita nomes de arte ambíguos ou extensões não suportadas", () => {
-  for (const name of ["0.png", "10.JPEG", "copia-final.png", "Carta 0.final.png", "Carta -1.png", "Carta 10000.png", "Carta 1.svg", "Carta 2"]) {
-    assert.throws(() => parsePromoArtworkFilename(name), /Nome de arquivo inválido/);
+test("aceita artes identificadas pelo código da carta selecionada", () => {
+  assert.equal(parsePromoArtworkFilename("01-002 0.png", "01/002"), "0");
+  assert.equal(parsePromoArtworkFilename("01-002 10.JPEG", "01/002"), "10");
+  assert.equal(parsePromoArtworkFilename("01-001 9999.webp", "01/001"), "9999");
+});
+
+test("rejeita prefixo de outra carta, nomes ambíguos ou extensões não suportadas", () => {
+  for (const name of ["tix 0.png", "01-001 0.png", "0.png", "10.JPEG", "copia-final.png", "01-002 0.final.png", "01-002 -1.png", "01-002 10000.png", "01-002 1.svg", "01-002 2"]) {
+    assert.throws(() => parsePromoArtworkFilename(name, "01/002"), /Arquivo inválido/);
   }
 });
 
