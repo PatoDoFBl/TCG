@@ -11,10 +11,20 @@ export function parsePromoNumbers(value) {
   return tokens.map(Number);
 }
 
-export function parsePromoArtworkFilename(fileName) {
-  // Exige um nome curto seguido de espaço e número: "tix 0.png".
+export function promoArtworkIdentifier(collectorNumber) {
+  const identifier = String(collectorNumber ?? "").trim().replace(/\//g, "-");
+  if (!/^[A-Za-z0-9_-]+$/.test(identifier)) {
+    throw new Error("A carta selecionada precisa ter um código colecionável válido para identificar suas artes.");
+  }
+  return identifier;
+}
+
+export function parsePromoArtworkFilename(fileName, collectorNumber) {
+  const identifier = promoArtworkIdentifier(collectorNumber);
   const match = /^(.+?)\s+(\d{1,4})\.(png|jpe?g|webp|gif)$/i.exec(String(fileName ?? "").trim());
-  if (!match || !match[1].trim()) throw new Error("Nome de arquivo inválido: " + String(fileName ?? "") + ". Use o padrão \"tix 0.png\" (nome curto, espaço, número e extensão).");
+  if (!match || match[1].toLowerCase() !== identifier.toLowerCase()) {
+    throw new Error("Arquivo inválido: " + String(fileName ?? "") + ". Para esta carta, use \"" + identifier + " 0.png\" (código da carta, espaço, numeração e extensão).");
+  }
   return match[2];
 }
 
