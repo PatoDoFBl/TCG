@@ -1,5 +1,5 @@
 // Tiragens promocionais numeradas — independente do catálogo de boosters.
-import { parsePromoNumbers, parsePromoArtworkFilename, hasCompletePromoArtwork } from "../../scripts/promo-run-validation.mjs";
+import { parsePromoNumbers, promoArtworkIdentifier, parsePromoArtworkFilename, hasCompletePromoArtwork } from "../../scripts/promo-run-validation.mjs";
 const STORAGE_KEY = "tcg-promo-print-runs-v1";
 const PROMO_DB_NAME = "tcg-promo-print-runs";
 const PROMO_DB_VERSION = 1;
@@ -81,11 +81,11 @@ function initPromoPrintRuns() {
   host.innerHTML = `
     <div class="panel no-print">
       <h2>Tiragens promocionais numeradas</h2>
-      <p class="note">Marque “Promoção numerada” na ficha da carta para habilitá-la aqui. Defina a quantidade pela lista de números e, se quiser, envie uma arte própria para cada numeração. Nomeie cada arquivo com o nome da carta, um espaço e o número no final (ex.: “tix 0.png”). O app exige esse padrão para evitar colisões e confusões com números no nome.</p>
+      <p class="note">Marque “Promoção numerada” na ficha da carta para habilitá-la aqui. Defina a quantidade pela lista de números e, se quiser, envie uma arte própria para cada numeração. Cada arquivo deve começar com o código colecionável da carta selecionada (ex.: “01-002 0.png”). O identificador é atualizado automaticamente ao trocar de carta.</p>
       <div class="promo-form">
         <label class="field"><span>Carta promocional</span><select id="promoCard"><option value="">Carregando promos…</option></select></label>
       </div>
-      <div class="grid" style="margin-top:12px"><label class="field"><span>Numerações dos exemplares (separadas por vírgula)</span><textarea id="promoNumbers" rows="3" placeholder="0, 1, 2, 3"></textarea></label><label class="field"><span>Artes individuais</span><input id="promoArtworkFiles" type="file" accept="image/*" multiple><span class="note">Cada arquivo deve seguir o padrão “tix 0.png”. A numeração é lida do final do nome, não da ordem de seleção. As imagens serão impressas exatamente como enviadas, sem números ou etiquetas adicionados pelo app.</span></label></div><p id="promoArtworkStatus" class="note">Nenhuma arte individual selecionada.</p>
+      <div class="grid" style="margin-top:12px"><label class="field"><span>Numerações dos exemplares (separadas por vírgula)</span><textarea id="promoNumbers" rows="3" placeholder="0, 1, 2, 3"></textarea></label><label class="field"><span>Artes individuais</span><input id="promoArtworkFiles" type="file" accept="image/*" multiple><span id="promoArtworkHint" class="note">Selecione uma carta para ver o padrão de nome dos arquivos. A numeração é lida do final do nome, não da ordem de seleção. As imagens serão impressas exatamente como enviadas, sem números ou etiquetas adicionados pelo app.</span></label></div><p id="promoArtworkStatus" class="note">Nenhuma arte individual selecionada.</p>
       <div class="actions"><button type="button" id="addPromoRun">Adicionar tiragem configurada</button><button type="button" class="secondary" id="clearPromoRuns">Limpar tiragens preparadas</button></div>
       <div id="promoRunStatus" class="status">Carregando cartas…</div>
       <h3 style="margin-top:18px">Exemplares preparados</h3>
@@ -100,6 +100,7 @@ function initPromoPrintRuns() {
   const numbersInput = byId("promoNumbers");
   const artworkInput = byId("promoArtworkFiles");
   const artworkStatus = byId("promoArtworkStatus");
+  const artworkHint = byId("promoArtworkHint");
   const status = byId("promoRunStatus");
 
   function setStatus(message, error = false) {
@@ -172,6 +173,8 @@ function initPromoPrintRuns() {
     if (!card) return;
     numbersInput.value = card.promo_numbered_config?.numbers?.join(", ") || "";
     artworkInput.value = "";
+    const identifier = promoArtworkIdentifier(card.collector_number);
+    artworkHint.textContent = "Para esta carta, use: “" + identifier + " 0.png”, “" + identifier + " 1.png” etc.";
     artworkStatus.textContent = "Artes individuais são escolhidas para esta tiragem.";
   });
 
@@ -197,7 +200,9 @@ function initPromoPrintRuns() {
     try {
       const selectedFiles = [...artworkInput.files];
       for (const file of selectedFiles) {
-        const fileNumber = parsePromoArtworkFilename(file.name);
+        const fileNumber = parsePromoArtworkFilename(file.name, card.collector_number);
+        if (!numbers.includes(Number(fileNumber))) throw new Error("O arquivo " + file.name + " usa uma numeração que não está na lista desta tiragem.");
+        if (Object.prototype.hasOwnProperty.call(artworks, fileNumber)) throw new Error("Há mais de um arquivo para o exemplar #" + fileNumber + ".");
         const dataUrl = await new Promise((resolve, reject) => {
           const reader = new FileReader();
           reader.onload = () => resolve(String(reader.result));
