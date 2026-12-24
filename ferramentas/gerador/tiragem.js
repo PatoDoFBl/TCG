@@ -85,7 +85,7 @@ function initPromoPrintRuns() {
       <div class="promo-form">
         <label class="field"><span>Carta promocional</span><select id="promoCard"><option value="">Carregando promos…</option></select></label>
       </div>
-      <div class="grid" style="margin-top:12px"><label class="field"><span>Numerações dos exemplares (separadas por vírgula)</span><textarea id="promoNumbers" rows="3" placeholder="0, 1, 2, 3"></textarea></label><label class="field"><span>Artes individuais (inclua a numeração no final do nome)</span><input id="promoArtworkFiles" type="file" accept="image/*" multiple><span class="note">Ex.: “Tix 0.webp” corresponde ao exemplar #0. A imagem será impressa exatamente como enviada, sem números ou etiquetas adicionados pelo app.</span></label></div><p id="promoArtworkStatus" class="note">Nenhuma arte individual selecionada.</p>
+      <div class="grid" style="margin-top:12px"><label class="field"><span>Numerações dos exemplares (separadas por vírgula)</span><textarea id="promoNumbers" rows="3" placeholder="0, 1, 2, 3"></textarea></label><label class="field"><span>Artes individuais</span><input id="promoArtworkFiles" type="file" accept="image/*" multiple><span class="note">Você pode selecionar uma arte para cada número, na mesma ordem da lista de numerações. Se a quantidade de arquivos for diferente, nomeie cada arquivo terminando com seu número (ex.: “Tix 0.webp”). As imagens serão impressas exatamente como enviadas, sem números ou etiquetas adicionados pelo app.</span></label></div><p id="promoArtworkStatus" class="note">Nenhuma arte individual selecionada.</p>
       <div class="actions"><button type="button" id="addPromoRun">Adicionar tiragem configurada</button><button type="button" class="secondary" id="clearPromoRuns">Limpar tiragens preparadas</button></div>
       <div id="promoRunStatus" class="status">Carregando cartas…</div>
       <h3 style="margin-top:18px">Exemplares preparados</h3>
@@ -195,8 +195,10 @@ function initPromoPrintRuns() {
     const src = imageSource(card);
     const artworks = {};
     try {
-      for (const file of [...artworkInput.files]) {
-        const fileNumber = parsePromoArtworkFilename(file.name);
+      const selectedFiles = [...artworkInput.files];
+      const mapBySelectionOrder = selectedFiles.length > 0 && selectedFiles.length === numbers.length;
+      for (const [fileIndex, file] of selectedFiles.entries()) {
+        const fileNumber = mapBySelectionOrder ? String(numbers[fileIndex]) : parsePromoArtworkFilename(file.name);
         const dataUrl = await new Promise((resolve, reject) => {
           const reader = new FileReader();
           reader.onload = () => resolve(String(reader.result));
