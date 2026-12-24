@@ -1,6 +1,7 @@
 /**
- * Imposição geométrica para impressão de até nove cartas em uma folha A4.
- * Cartas de 63 x 88 mm em pé, grade 3 x 3, sem reservar espaços por booster.
+ * Geometria física A4: 210 × 297 mm, origem no canto superior esquerdo.
+ * O CSS de impressão usa @page A4 sem margens e uma folha integral de 210 × 297 mm.
+ * A grade centralizada contém cartas de 63 × 88 mm, 3 × 3, sem intervalos.
  */
 
 const DEFAULTS = {
