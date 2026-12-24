@@ -1,14 +1,14 @@
 /**
  * Imposição geométrica para impressão de oito cartas em uma folha A4.
- * As cartas de 58 x 81 mm são impressas em pé, em grade 3 x 3 numa A4 retrato; uma posição fica livre.
+ * As cartas de 63 x 88 mm são impressas em pé, em grade 3 x 3 numa A4 retrato; uma posição fica livre.
  * Este módulo calcula posições; ainda não rasteriza artes nem exporta PDF.
  */
 
 const DEFAULTS = {
   pageWidthMm: 210,
   pageHeightMm: 297,
-  originalCardWidthMm: 58,
-  originalCardHeightMm: 81,
+  originalCardWidthMm: 63,
+  originalCardHeightMm: 88,
   columns: 3,
   rows: 3,
   gapMm: 0,
