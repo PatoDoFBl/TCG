@@ -31,7 +31,7 @@ export function createA4CardSheetLayout(overrides = {}) {
     (options.rows - 1) * options.gapMm;
 
   if (occupiedWidthMm > options.pageWidthMm || occupiedHeightMm > options.pageHeightMm) {
-    throw new Error("As oito cartas não cabem nas dimensões de página informadas.");
+    throw new Error("A grade 3 × 3 não cabe nas dimensões de página informadas.");
   }
 
   const marginLeftMm = (options.pageWidthMm - occupiedWidthMm) / 2;
