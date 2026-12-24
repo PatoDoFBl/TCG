@@ -633,6 +633,10 @@ document.getElementById("resetOddsBtn").addEventListener("click",resetDefaultSlo
 restoreDraft().then(()=>{
   applyDefaultSlots();setField("sparkId",editorSparkha.id);setField("sparkName",editorSparkha.name);
   renderCardEditor();renderSlotEditor();clearCardForm();updateTreatmentControls();
+  document.dispatchEvent(new CustomEvent("booster-editor-config",{detail:{config:{
+    status:"PROPOSTA / configuração salva no editor",
+    slots:editorSlots.map(slot=>({rarityWeights:{...slot.rarityWeights},treatmentWeights:{...slot.treatmentWeights}}))
+  }}}));
   setEditorStatus(editorCards.length?"Rascunho recuperado do armazenamento persistente.":"Cadastro pronto. Nenhuma carta foi criada automaticamente.");
 }).catch(error=>setEditorStatus("Falha ao recuperar o rascunho: "+(error?.message||error),true));
 restoreGithubToken();
