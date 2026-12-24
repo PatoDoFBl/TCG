@@ -1,27 +1,27 @@
 /**
  * Imposição geométrica para impressão de oito cartas em uma folha A4.
- * As cartas de 63 x 88 mm são giradas em 90 graus (88 x 63 mm).
+ * As cartas de 63 x 88 mm são impressas em pé, em grade 4 x 2 numa A4 paisagem.
  * Este módulo calcula posições; ainda não rasteriza artes nem exporta PDF.
  */
 
 const DEFAULTS = {
-  pageWidthMm: 210,
-  pageHeightMm: 297,
+  pageWidthMm: 297,
+  pageHeightMm: 210,
   originalCardWidthMm: 63,
   originalCardHeightMm: 88,
-  columns: 2,
-  rows: 4,
-  gapMm: 2,
-  rotationDeg: 90
+  columns: 4,
+  rows: 2,
+  gapMm: 0,
+  rotationDeg: 0
 };
 
 export function createA4CardSheetLayout(overrides = {}) {
   const options = { ...DEFAULTS, ...overrides };
-  const cardWidthMm = options.originalCardHeightMm;
-  const cardHeightMm = options.originalCardWidthMm;
+  const cardWidthMm = options.originalCardWidthMm;
+  const cardHeightMm = options.originalCardHeightMm;
 
   if (options.columns * options.rows !== 8) {
-    throw new Error("A folha do booster 7+1 precisa reservar exatamente oito posições.");
+    throw new Error("A folha precisa reservar exatamente oito posições.");
   }
   if (options.gapMm < 0) throw new Error("gapMm não pode ser negativo.");
 
@@ -55,7 +55,7 @@ export function createA4CardSheetLayout(overrides = {}) {
 
   return {
     page: "A4",
-    orientation: "portrait",
+    orientation: "landscape",
     pageWidthMm: options.pageWidthMm,
     pageHeightMm: options.pageHeightMm,
     originalCardWidthMm: options.originalCardWidthMm,
