@@ -21,10 +21,12 @@ test("aceita nomes de arte com número e extensão de imagem suportada", () => {
   assert.equal(parsePromoArtworkFilename("0.png"), "0");
   assert.equal(parsePromoArtworkFilename("10.JPEG"), "10");
   assert.equal(parsePromoArtworkFilename("9999.webp"), "9999");
+  assert.equal(parsePromoArtworkFilename("Tix 0.webp"), "0");
+  assert.equal(parsePromoArtworkFilename("Tix - AltArt 12.webp"), "12");
 });
 
 test("rejeita nomes de arte ambíguos ou extensões não suportadas", () => {
-  for (const name of ["copia-0.png", "0.final.png", "-1.png", "10000.png", "1.svg", "2"]) {
+  for (const name of ["copia-final.png", "0.final.png", "-1.png", "10000.png", "1.svg", "2"]) {
     assert.throws(() => parsePromoArtworkFilename(name), /Nome de arquivo inválido/);
   }
 });
