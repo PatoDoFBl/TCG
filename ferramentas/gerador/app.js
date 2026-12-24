@@ -384,4 +384,19 @@ document.addEventListener("booster-editor-data", event => {
 
 document.querySelectorAll("[data-global-treatment]").forEach(input => input.addEventListener("change", readTreatmentControls));
 
+document.addEventListener("booster-editor-config", event => {
+  try {
+    const config = event.detail?.config;
+    if (!config) return;
+    config.disabledTreatments = Array.isArray(state.config?.disabledTreatments) ? state.config.disabledTreatments : [];
+    validateConfig(config);
+    state.config = config;
+    syncTreatmentControls();
+    updateActionButtons();
+    if (state.cards) setStatus("Catálogo carregado e configuração salva no editor aplicada automaticamente.", "ok");
+  } catch (error) {
+    setStatus("A configuração salva no editor não pôde ser aplicada: " + error.message, "error");
+  }
+});
+
 loadOfficialInputs();
