@@ -81,11 +81,11 @@ function initPromoPrintRuns() {
   host.innerHTML = `
     <div class="panel no-print">
       <h2>Tiragens promocionais numeradas</h2>
-      <p class="note">Marque “Promoção numerada” na ficha da carta para habilitá-la aqui. Defina a quantidade pela lista de números e, se quiser, envie uma arte própria para cada numeração. Nomeie cada arquivo com o nome da carta, um espaço e o número no final (ex.: “Tix, Errante das Nebulosas 0.png”). O app exige esse padrão para evitar colisões e confusões com números no nome.</p>
+      <p class="note">Marque “Promoção numerada” na ficha da carta para habilitá-la aqui. Defina a quantidade pela lista de números e, se quiser, envie uma arte própria para cada numeração. Nomeie cada arquivo com o nome da carta, um espaço e o número no final (ex.: “tix 0.png”). O app exige esse padrão para evitar colisões e confusões com números no nome.</p>
       <div class="promo-form">
         <label class="field"><span>Carta promocional</span><select id="promoCard"><option value="">Carregando promos…</option></select></label>
       </div>
-      <div class="grid" style="margin-top:12px"><label class="field"><span>Numerações dos exemplares (separadas por vírgula)</span><textarea id="promoNumbers" rows="3" placeholder="0, 1, 2, 3"></textarea></label><label class="field"><span>Artes individuais</span><input id="promoArtworkFiles" type="file" accept="image/*" multiple><span class="note">Cada arquivo deve seguir o padrão “Nome da carta 0.png”. A numeração é lida do final do nome, não da ordem de seleção. As imagens serão impressas exatamente como enviadas, sem números ou etiquetas adicionados pelo app.</span></label></div><p id="promoArtworkStatus" class="note">Nenhuma arte individual selecionada.</p>
+      <div class="grid" style="margin-top:12px"><label class="field"><span>Numerações dos exemplares (separadas por vírgula)</span><textarea id="promoNumbers" rows="3" placeholder="0, 1, 2, 3"></textarea></label><label class="field"><span>Artes individuais</span><input id="promoArtworkFiles" type="file" accept="image/*" multiple><span class="note">Cada arquivo deve seguir o padrão “tix 0.png”. A numeração é lida do final do nome, não da ordem de seleção. As imagens serão impressas exatamente como enviadas, sem números ou etiquetas adicionados pelo app.</span></label></div><p id="promoArtworkStatus" class="note">Nenhuma arte individual selecionada.</p>
       <div class="actions"><button type="button" id="addPromoRun">Adicionar tiragem configurada</button><button type="button" class="secondary" id="clearPromoRuns">Limpar tiragens preparadas</button></div>
       <div id="promoRunStatus" class="status">Carregando cartas…</div>
       <h3 style="margin-top:18px">Exemplares preparados</h3>
