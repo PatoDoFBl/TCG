@@ -1,7 +1,6 @@
 /**
- * Imposição geométrica para impressão de oito cartas em uma folha A4.
- * As cartas de 63 x 88 mm são impressas em pé, em grade 3 x 3 numa A4 retrato; uma posição fica livre.
- * Este módulo calcula posições; ainda não rasteriza artes nem exporta PDF.
+ * Imposição geométrica para impressão de até nove cartas em uma folha A4.
+ * Cartas de 63 x 88 mm em pé, grade 3 x 3, sem reservar espaços por booster.
  */
 
 const DEFAULTS = {
@@ -73,4 +72,17 @@ export function createA4CardSheetLayout(overrides = {}) {
     occupiedHeightMm,
     cards
   };
+}
+
+/** Divide uma sequência de cartas em folhas, preenchendo cada folha antes de abrir a próxima. */
+export function paginateCards(cards, pageSize = 9) {
+  if (!Array.isArray(cards)) throw new Error("cards precisa ser uma lista.");
+  if (!Number.isInteger(pageSize) || pageSize < 1) {
+    throw new Error("pageSize precisa ser um inteiro positivo.");
+  }
+  const pages = [];
+  for (let index = 0; index < cards.length; index += pageSize) {
+    pages.push(cards.slice(index, index + pageSize));
+  }
+  return pages;
 }

@@ -1,5 +1,5 @@
 import { generateBooster, generateBoosters, simulateBoosters } from "../../scripts/booster-generator.mjs";
-import { createA4CardSheetLayout } from "../../scripts/print-sheet-layout.mjs";
+import { createA4CardSheetLayout, paginateCards } from "../../scripts/print-sheet-layout.mjs";
 
 const $ = (id) => document.getElementById(id);
 const state = { cards: null, config: null, sparkha: null, images: new Map(), sparkImage: null, backImage: null, batch: null };
@@ -251,27 +251,68 @@ function generate(amount) {
 function preparePrint() {
   if (!state.batch) return;
   const layout = createA4CardSheetLayout();
+  const cards = state.batch.boosters.flatMap((booster, boosterIndex) => {
+    const pulls = [...booster.pulls, {
+      name: booster.guaranteed.card.name,
+      cardId: null,
+      isSparkha: true
+    }];
+    return pulls.map((pull, cardIndex) => ({
+      pull,
+      boosterNumber: boosterIndex + 1,
+      cardNumber: cardIndex + 1
+    }));
+  });
+  const pages = paginateCards(cards, layout.cards.length);
   $("sheets").innerHTML = "";
-  state.batch.boosters.forEach((booster, index) => {
-    const front = document.createElement("div"); front.className = "sheet";
-    const pulls = [...booster.pulls, { name: booster.guaranteed.card.name, cardId: null, isSparkha: true }];
-    pulls.forEach((pull, i) => {
-      const cell = document.createElement("div"); cell.className = "print-card";
-      let src = pull.isSparkha ? state.sparkImage : imageFor(state.cards.find(card => card.id === pull.cardId) || {}, pull.treatment);
-      if (src) { const img = document.createElement("img"); img.src = src; img.alt = pull.name; cell.append(img); }
-      else { const placeholder = document.createElement("div"); placeholder.className = "placeholder"; placeholder.textContent = pull.name + (pull.isSparkha ? " · Fagulha" : ""); cell.append(placeholder); }
-      const label = document.createElement("span"); label.className = "print-label"; label.textContent = `Booster ${index + 1} · ${i + 1}/8`; cell.append(label);
+
+  pages.forEach(pageCards => {
+    const front = document.createElement("div");
+    front.className = "sheet";
+    pageCards.forEach(({ pull, boosterNumber, cardNumber }) => {
+      const cell = document.createElement("div");
+      cell.className = "print-card";
+      const sourceCard = state.cards.find(card => card.id === pull.cardId) || {};
+      const src = pull.isSparkha ? state.sparkImage : imageFor(sourceCard, pull.treatment);
+      if (src) {
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = pull.name;
+        cell.append(img);
+      } else {
+        const placeholder = document.createElement("div");
+        placeholder.className = "placeholder";
+        placeholder.textContent = pull.name + (pull.isSparkha ? " · Fagulha" : "");
+        cell.append(placeholder);
+      }
+      const label = document.createElement("span");
+      label.className = "print-label";
+      label.textContent = `Booster ${boosterNumber} · ${cardNumber}/8`;
+      cell.append(label);
       front.append(cell);
     });
-    const back = document.createElement("div"); back.className = "sheet";
-    for (let i = 0; i < 8; i++) {
-      const cell = document.createElement("div"); cell.className = "print-card";
-      if (state.backImage) { const img = document.createElement("img"); img.src = state.backImage; img.alt = "Dorso do TCG"; cell.append(img); }
-      else { const placeholder = document.createElement("div"); placeholder.className = "placeholder"; placeholder.textContent = "Dorso não carregado"; cell.append(placeholder); }
+
+    const back = document.createElement("div");
+    back.className = "sheet";
+    pageCards.forEach(() => {
+      const cell = document.createElement("div");
+      cell.className = "print-card";
+      if (state.backImage) {
+        const img = document.createElement("img");
+        img.src = state.backImage;
+        img.alt = "Dorso do TCG";
+        cell.append(img);
+      } else {
+        const placeholder = document.createElement("div");
+        placeholder.className = "placeholder";
+        placeholder.textContent = "Dorso não carregado";
+        cell.append(placeholder);
+      }
       back.append(cell);
-    }
+    });
     $("sheets").append(front, back);
   });
+
   $("printArea").classList.remove("hidden");
   $("printArea").scrollIntoView({ behavior: "smooth", block: "start" });
 }
