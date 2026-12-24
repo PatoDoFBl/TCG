@@ -119,8 +119,17 @@ function initPromoPrintRuns() {
       <div id="promoRunStatus" class="status">Carregando cartas…</div>
       <h3 style="margin-top:18px">Exemplares preparados</h3>
       <div id="promoRunList"></div>
+      <div class="slot-editor" style="margin-top:16px">
+        <h3>Preencher 2 espaços da folha</h3>
+        <p class="note">Escolha duas cartas do catálogo para ocupar espaços que sobrariam na impressão. Elas serão adicionadas somente à impressão desta tiragem: não entram no registro promocional nem nos boosters.</p>
+        <div class="grid">
+          <label class="field"><span>Primeiro espaço</span><select id="promoFillerOne"><option value="">Não preencher</option></select></label>
+          <label class="field"><span>Segundo espaço</span><select id="promoFillerTwo"><option value="">Não preencher</option></select></label>
+        </div>
+        <p id="promoFillerStatus" class="note">Opcional. Selecione duas cartas diferentes.</p>
+      </div>
       <div class="actions"><button type="button" id="printPromoRuns" disabled>Pré-visualizar / imprimir tiragem</button><button type="button" class="secondary" id="exportPromoRuns" disabled>Exportar registro JSON</button></div>
-      <p class="note">A folha usa A4 retrato, cartas 63 × 88 mm, até nove exemplares por página. A impressão gera páginas de frente e verso correspondentes, sem medalhão, faixa ou numeração sobreposta.</p>
+      <p class="note">A folha usa A4 retrato, cartas 63 × 88 mm, até nove exemplares por página. As cartas extras aparecem somente na impressão e também recebem o dorso no verso.</p>
       <div class="note"><strong>Impressão frente e verso:</strong> no duplex automático, selecione “virar pela borda longa”. Para recolocar manualmente, imprima uma única frente de teste, marque o lado que sai voltado para cima e a borda que entra primeiro; depois imprima o verso correspondente. O sentido varia conforme a impressora. Confira o alinhamento em papel comum.</div>
     </div>`;
 
@@ -130,6 +139,9 @@ function initPromoPrintRuns() {
   const artworkInput = byId("promoArtworkFiles");
   const artworkStatus = byId("promoArtworkStatus");
   const artworkHint = byId("promoArtworkHint");
+  const fillerOne = byId("promoFillerOne");
+  const fillerTwo = byId("promoFillerTwo");
+  const fillerStatus = byId("promoFillerStatus");
   const backFileInput = byId("promoBackFile");
   const backPreview = byId("promoBackPreview");
   const backStatus = byId("promoBackStatus");
@@ -315,9 +327,29 @@ function initPromoPrintRuns() {
     try { await saveRuns(runs); renderRuns(); setStatus("Tiragem limpa."); }
     catch (error) { runs.push(...previous); renderRuns(); setStatus("Não foi possível limpar as tiragens: " + (error?.message || error), true); }
   });
+  function selectedFillerCopies() {
+    const selected = [fillerOne.value, fillerTwo.value].filter(Boolean);
+    if (selected.length !== 2) throw new Error("Escolha as duas cartas que deseja imprimir nos espaços extras.");
+    if (selected[0] === selected[1]) throw new Error("Escolha duas cartas diferentes para preencher os espaços.");
+    const baseCopies = flattenedCopies();
+    const remaining = (9 - (baseCopies.length % 9)) % 9;
+    if (remaining < 2) throw new Error("Esta tiragem não tem dois espaços vazios na última folha. Ajuste a quantidade de exemplares ou deixe os espaços sem preenchimento.");
+    return selected.map(id => {
+      const card = cards.find(item => item.id === id);
+      const src = card && imageSource(card);
+      if (!card || !src) throw new Error("Uma das cartas escolhidas não possui arte-base cadastrada.");
+      return {card_id:card.id, collector_number:card.collector_number || "", name:card.name, edition_label:"CARTA EXTRA · SOMENTE IMPRESSÃO", image_url:src, number:null};
+    });
+  }
+
   byId("printPromoRuns").addEventListener("click", () => {
-    const copies = flattenedCopies();
+    let copies = flattenedCopies();
     if (!copies.length) return;
+    try {
+      const fillers = [fillerOne.value, fillerTwo.value].filter(Boolean);
+      if (fillers.length && fillers.length !== 2) throw new Error("Selecione as duas cartas extras ou deixe os dois campos vazios.");
+      if (fillers.length === 2) copies = copies.concat(selectedFillerCopies());
+    } catch (error) { return setStatus(error.message, true); }
     const popup = window.open("", "_blank");
     if (!popup) return setStatus("O navegador bloqueou a janela de impressão. Permita pop-ups para este site e tente novamente.", true);
     popup.document.open();
@@ -353,6 +385,20 @@ function initPromoPrintRuns() {
         pending.disabled = true;
         cardSelect.add(pending);
       }
+      [fillerOne, fillerTwo].forEach(select => {
+        select.replaceChildren(new Option("Não preencher", ""));
+        cards.filter(card => imageSource(card)).sort((a,b) => String(a.collector_number || "").localeCompare(String(b.collector_number || ""))).forEach(card => {
+          select.add(new Option((card.collector_number ? card.collector_number + " · " : "") + (card.name || card.id), card.id));
+        });
+      });
+      const updateFillerStatus = () => {
+        const count = [fillerOne.value, fillerTwo.value].filter(Boolean).length;
+        fillerStatus.textContent = count === 2
+          ? "Duas cartas selecionadas. Serão impressas uma vez cada, sem alterar o registro da tiragem."
+          : "Selecione duas cartas diferentes para preencher os espaços extras; os campos são opcionais.";
+      };
+      fillerOne.addEventListener("change", updateFillerStatus);
+      fillerTwo.addEventListener("change", updateFillerStatus);
       setStatus(promoCards.length + " carta(s) promocional(is) numerada(s) disponível(is).");
     })
     .catch(error => setStatus(error.message, true));
