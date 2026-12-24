@@ -175,6 +175,6 @@ test("rejeita tratamentos desconhecidos na configuração do slot", () => {
 test("configuração global desativa um tratamento em todos os slots sem alterar catálogo", () => {
   const secretCards = Array.from({length:7},(_,i)=>({id:`SECRET-${i}`,name:`Lendária ${i}`,rarity:"Lendária",booster:{enabled:true,collection:"colecao-teste",maximum_treatment:"secret-art",treatments:["none","foil","full-art","alternate-art","secret-art"]}}));
   const secretConfig = {slots:Array.from({length:7},()=>({rarityWeights:{"Lendária":1},treatmentWeights:{"secret-art":1}})),disabledTreatments:["secret-art"]};
-  assert.throws(()=>generateBooster({cards:secretCards,config:secretConfig,sparkha,random:constantRandom(0.2)}),/Não há cartas elegíveis/);
+  assert.throws(()=>generateBooster({cards:secretCards,config:secretConfig,sparkha,random:constantRandom(0.2)}),/nenhum tratamento ativo após as exclusões globais/);
   assert.ok(secretCards.every(card=>card.booster.treatments.includes("secret-art")));
 });
