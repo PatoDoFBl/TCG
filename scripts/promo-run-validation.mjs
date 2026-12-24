@@ -12,8 +12,9 @@ export function parsePromoNumbers(value) {
 }
 
 export function parsePromoArtworkFilename(fileName) {
-  const match = /^(\d{1,4})\.(png|jpe?g|webp|gif)$/i.exec(String(fileName ?? ""));
-  if (!match) throw new Error("Nome de arquivo inválido: " + String(fileName ?? "") + ". Use o número como nome, por exemplo 0.png.");
+  // Aceita tanto "0.webp" quanto nomes descritivos terminados no número, como "Tix 0.webp".
+  const match = /(?:^|[\s_-])(\d{1,4})\.(png|jpe?g|webp|gif)$/i.exec(String(fileName ?? ""));
+  if (!match) throw new Error("Nome de arquivo inválido: " + String(fileName ?? "") + ". Termine o nome com a numeração, por exemplo Tix 0.webp.");
   return match[1];
 }
 
