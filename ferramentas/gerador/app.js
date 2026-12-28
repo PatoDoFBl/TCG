@@ -1,4 +1,4 @@
-import { generateBooster, generateBoosters, simulateBoosters } from "../../scripts/booster-generator.mjs";
+import { isBoosterEnabled, generateBooster, generateBoosters, simulateBoosters } from "../../scripts/booster-generator.mjs";
 import { createA4CardSheetLayout, paginateCards, PRINT_SCALE } from "../../scripts/print-sheet-layout.mjs";
 
 const $ = (id) => document.getElementById(id);
@@ -106,7 +106,7 @@ function refreshCollectionOptions() {
   const select = $("collection");
   const selected = select.value;
   const collections = [...new Set((state.cards || [])
-    .filter(card => card.booster?.enabled === true)
+    .filter(isBoosterEnabled)
     .map(card => String(card.booster?.collection || card.collection || "").trim())
     .filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-BR"));
   select.replaceChildren(new Option("Todas as coleções habilitadas", ""));

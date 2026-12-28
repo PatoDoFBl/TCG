@@ -1,3 +1,4 @@
+import { isBoosterPromo, isBoosterEnabled } from "../../scripts/booster-generator.mjs";
 // Editor visual de cartas e configurações de booster. Rascunho local neste navegador.
 const rarityOptions = ["Comum", "Incomum", "Rara", "Épica", "Lendária"];
 const treatmentLevels = ["none", "foil", "full-art", "alternate-art", "secret-art"];
@@ -121,7 +122,7 @@ function normalizeCard(card) {
   const oldTreatments=Array.isArray(card.booster?.treatments)?[...card.booster.treatments]:[];
   const inferredMaximum=clampMaximumForRarity(card.rarity,card.booster?.maximum_treatment??card.booster?.minimum_treatment??[...treatmentLevels].reverse().find(level=>oldTreatments.includes(level))??"");
   const reverseHolo=oldTreatments.includes("reverse-holo");
-  c.booster={enabled:card.booster?.enabled===true,collection:card.booster?.collection??card.collection??"",maximum_treatment:inferredMaximum,treatments:treatmentsFromMaximum(inferredMaximum,reverseHolo)};
+  c.booster={enabled:isBoosterEnabled(card),collection:card.booster?.collection??card.collection??"",maximum_treatment:inferredMaximum,treatments:treatmentsFromMaximum(inferredMaximum,reverseHolo)};
   return c;
 }
 function readField(id){return document.getElementById(id).value.trim();}
@@ -379,13 +380,19 @@ function updateTreatmentControls(){
   const note=document.querySelector("#cardTreatmentMaximum")?.parentElement?.querySelector(".note");if(note)note.textContent="Limite da raridade "+rarity+": "+treatmentLabels[ceiling]+". Você pode escolher qualquer nível inferior, nunca superior.";
   updateArtPromptAvailability();
 }
+function syncBoosterEligibility(){
+  const input=document.getElementById("cardBoosterEnabled");
+  input.disabled=isBoosterPromo({collector_number:readField("cardNumber")});
+  if(input.disabled)input.checked=false;
+}
+document.getElementById("cardNumber").addEventListener("input",syncBoosterEligibility);
 function clearCardForm() {
   editingIndex=null; pendingImageData=""; Object.keys(pendingVariantImages).forEach(key=>delete pendingVariantImages[key]);
   ["cardId","cardName","cardNumber","cardEditionNumber","cardSequenceNumber","cardCollection","cardEdition","cardLife","cardAttack","cardBaseAttackName","cardBaseAttackDamage","cardBaseAttackDescription","cardDescription","cardVisualDescription","cardFlavorText","cardAbilities","cardImageUrl","cardBoosterCollection","cardFullArtUrl","cardAlternateArtUrl","cardSecretArtUrl","artPromptMain","artPromptAlternate","artPromptSecret"].forEach(id=>setField(id,""));
   ["cardType","cardElement"].forEach(id=>setField(id,""));
   setField("cardRarity","Comum");
   setField("cardTreatmentMaximum","foil");document.getElementById("cardReverseHolo").checked=false;
-  document.getElementById("cardBoosterEnabled").checked=false;document.getElementById("cardPromoNumbered").checked=false;
+  document.getElementById("cardBoosterEnabled").checked=false;syncBoosterEligibility();document.getElementById("cardPromoNumbered").checked=false;
   document.getElementById("cardImageFile").value="";
   ["FullArt","AlternateArt","SecretArt"].forEach(id=>{document.getElementById("card"+id+"File").value="";const p=document.getElementById("card"+id+"Preview");p.src="";p.classList.add("hidden");});
   document.getElementById("cardImagePreview").src="";
@@ -407,7 +414,7 @@ function fillCardForm(card,index) {
   for(const [t,id] of [["full-art","FullArt"],["alternate-art","AlternateArt"],["secret-art","SecretArt"]]){const v=variants.find(item=>item.treatment===t)||{};setField("card"+id+"Url",v.image_url||v.asset||"");const preview=document.getElementById("card"+id+"Preview");const src=v.image_url||v.asset||"";if(src){preview.src=src.startsWith("CARTAS/")?"../../"+src:src;preview.classList.remove("hidden");}else{preview.src="";preview.classList.add("hidden");}document.getElementById("card"+id+"File").value="";}
   setField("cardTreatmentMaximum",clampMaximumForRarity(card.rarity,card.booster?.maximum_treatment||""));document.getElementById("cardReverseHolo").checked=(card.booster?.treatments||[]).includes("reverse-holo");updateTreatmentControls();
   setField("cardBoosterCollection",card.booster?.collection||card.collection||"");
-  document.getElementById("cardBoosterEnabled").checked=card.booster?.enabled===true;document.getElementById("cardPromoNumbered").checked=card.promo_numbered===true;
+  document.getElementById("cardBoosterEnabled").checked=isBoosterEnabled(card);syncBoosterEligibility();document.getElementById("cardPromoNumbered").checked=card.promo_numbered===true;
   const preview=document.getElementById("cardImagePreview");
   if(cardImage(card)){preview.src=cardImage(card);preview.classList.remove("hidden");}else{preview.src="";preview.classList.add("hidden");}
   document.getElementById("cardImageFile").value="";
@@ -451,8 +458,8 @@ function renderCardEditor() {
       main.append(el("div",{class:"warning",text:"Sem arte-base cadastrada. Se esta carta for sorteada, a prévia e a impressão poderão exibir um espaço reservado."}));
     }
     const checkLabel=el("label",{class:"editor-check"});
-    const check=el("input",{type:"checkbox"});check.checked=card.booster.enabled;
-    check.addEventListener("change",()=>{card.booster.enabled=check.checked;saveDraft();});
+    const check=el("input",{type:"checkbox"});check.checked=isBoosterEnabled(card);check.disabled=isBoosterPromo(card);
+    check.addEventListener("change",()=>{card.booster.enabled=check.checked&&!isBoosterPromo(card);saveDraft();});
     checkLabel.append(check,el("span",{text:"Elegível para booster"}));main.append(checkLabel);
     row.append(main);
     const actions=el("div",{class:"card-row-actions"});
@@ -505,7 +512,7 @@ function saveCardFromForm() {
       art_prompts:artPrompts,
       ...(imageUrl?{image_url:imageUrl}:{}),
       ...(visualVariants.length?{visual_variants:visualVariants}:{}),
-      booster:{enabled:document.getElementById("cardBoosterEnabled").checked,collection:readField("cardBoosterCollection"),maximum_treatment:maximumTreatment,treatments},
+      booster:{enabled:!isBoosterPromo({collector_number:number})&&document.getElementById("cardBoosterEnabled").checked,collection:readField("cardBoosterCollection"),maximum_treatment:maximumTreatment,treatments},
        promo_numbered:document.getElementById("cardPromoNumbered").checked
     };
     if(type!=="criatura")delete card.base_attack;

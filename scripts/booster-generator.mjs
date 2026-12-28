@@ -53,6 +53,15 @@ const TREATMENT_LEVELS = ["none", "foil", "full-art", "alternate-art", "secret-a
 const SUPPORTED_TREATMENTS = new Set([...TREATMENT_LEVELS, "reverse-holo"]);
 const RARITY_TREATMENT_CEILINGS = {"Comum":"foil","Incomum":"foil","Rara":"full-art","Épica":"alternate-art","Lendária":"secret-art"};
 
+// PROMO-001: tiragens numeradas não participam do sorteio, mesmo em catálogos antigos.
+export function isBoosterPromo(card) {
+  return ["01/001", "01/002"].includes(String(card?.collector_number ?? "").trim());
+}
+
+export function isBoosterEnabled(card) {
+  return card?.booster?.enabled === true && !isBoosterPromo(card);
+}
+
 function normalizeCard(card) {
   assert(card && typeof card === "object", "Cada carta precisa ser um objeto.");
   assert(typeof card.id === "string" && card.id.trim(),
@@ -61,7 +70,9 @@ function normalizeCard(card) {
     `Carta "${card.id}" precisa ter um nome.`);
   assert(typeof card.rarity === "string" && card.rarity.trim(),
     `Carta "${card.id}" precisa ter raridade-base.`);
-  const booster = card.booster ?? {};
+  // Rascunhos podem não ter tratamento definido. Preserve a validação dos IDs.
+  if (!isBoosterEnabled(card)) return { ...card, booster: { enabled: false } };
+  const booster = card.booster;
   const ceiling = RARITY_TREATMENT_CEILINGS[card.rarity] ?? "none";
   const ceilingIndex = TREATMENT_LEVELS.indexOf(ceiling);
   const declaredTreatments = booster.treatments ?? ["none"];
