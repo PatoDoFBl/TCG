@@ -204,3 +204,32 @@ test("impressão preserva dimensões físicas sem ajuste para caber na folha", (
   assert.match(html, /\.sheet\{width:210mm;height:297mm;min-height:297mm/);
   assert.match(html, /@page\{size:A4 portrait;margin:0\}/);
 });
+
+const { cards: catalogCards } = JSON.parse(readFileSync(new URL("../CARTAS/cartas.json", import.meta.url), "utf8"));
+const catalogOptions = {
+  cards: catalogCards, sparkha, random: () => 0,
+  config: { slots: ["Comum", "Comum", "Comum", "Incomum", "Incomum", "Rara", "Rara"]
+    .map(rarity => ({ rarityWeights: { [rarity]: 1 } })) }
+};
+
+test("catálogo completo aceita rascunhos com teto vazio sem relaxar validação das ativas", () => {
+  const draft = { ...catalogCards[0], id: "teste", collector_number: "99/999",
+    booster: { enabled: false, maximum_treatment: "" } };
+  const input = { ...catalogOptions, cards: [...catalogCards, draft] };
+  const result = generateBooster(input);
+  assert.equal(new Set(result.pulls.map(p => p.cardId)).size, 7);
+  assert.equal(result.guaranteed.card.id, sparkha.id);
+  draft.booster.enabled = true;
+  assert.throws(() => generateBooster(input), /maximum_treatment inválido/);
+});
+
+test("PROMO-001 bloqueia também catálogos antigos e não troca a raridade do slot", () => {
+  for (const code of ["01/001", "01/002"]) {
+    const card = catalogCards.find(c => c.collector_number === code);
+    assert.equal(card.booster.enabled, false);
+    const legacy = { ...card, booster: { ...card.booster, enabled: true } };
+    const slots = [{ rarityWeights: { [card.rarity]: 1 } }, ...catalogOptions.config.slots.slice(1)];
+    assert.throws(() => generateBooster({ ...catalogOptions, cards: [legacy], config: { slots } }),
+      /Não há cartas elegíveis para o slot 1 /);
+  }
+});

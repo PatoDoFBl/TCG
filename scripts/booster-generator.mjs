@@ -70,9 +70,7 @@ function normalizeCard(card) {
     `Carta "${card.id}" precisa ter um nome.`);
   assert(typeof card.rarity === "string" && card.rarity.trim(),
     `Carta "${card.id}" precisa ter raridade-base.`);
-  // Rascunhos podem não ter tratamento definido. Preserve a validação dos IDs.
-  if (!isBoosterEnabled(card)) return { ...card, booster: { enabled: false } };
-  const booster = card.booster;
+  const booster = card.booster ?? {};
   const ceiling = RARITY_TREATMENT_CEILINGS[card.rarity] ?? "none";
   const ceilingIndex = TREATMENT_LEVELS.indexOf(ceiling);
   const declaredTreatments = booster.treatments ?? ["none"];
@@ -81,7 +79,10 @@ function normalizeCard(card) {
     assert(SUPPORTED_TREATMENTS.has(treatment),
       `Carta "${card.id}" declara tratamento desconhecido: "${treatment}".`);
   }
-  const maximum = booster.maximum_treatment ?? [...TREATMENT_LEVELS].reverse().find(level => declaredTreatments.includes(level)) ?? "none";
+  // O editor grava "" quando o rascunho ainda não tem teto de tratamento.
+  const enabled = isBoosterEnabled(card);
+  const declaredMaximum = !enabled && booster.maximum_treatment === "" ? undefined : booster.maximum_treatment;
+  const maximum = declaredMaximum ?? [...TREATMENT_LEVELS].reverse().find(level => declaredTreatments.includes(level)) ?? "none";
   assert(TREATMENT_LEVELS.includes(maximum),
     `Carta "${card.id}" declara maximum_treatment inválido: "${maximum}".`);
   const effectiveMaximum = TREATMENT_LEVELS.indexOf(maximum) > ceilingIndex ? ceiling : maximum;
@@ -90,7 +91,7 @@ function normalizeCard(card) {
   return {
     ...card,
     booster: {
-      enabled: booster.enabled === true,
+      enabled,
       collection: booster.collection ?? null,
       maximum_treatment: effectiveMaximum,
       treatments: allowedTreatments
