@@ -53,6 +53,15 @@ const TREATMENT_LEVELS = ["none", "foil", "full-art", "alternate-art", "secret-a
 const SUPPORTED_TREATMENTS = new Set([...TREATMENT_LEVELS, "reverse-holo"]);
 const RARITY_TREATMENT_CEILINGS = {"Comum":"foil","Incomum":"foil","Rara":"full-art","Épica":"alternate-art","Lendária":"secret-art"};
 
+// PROMO-001: tiragens numeradas não participam do sorteio, mesmo em catálogos antigos.
+export function isBoosterPromo(card) {
+  return ["01/001", "01/002"].includes(String(card?.collector_number ?? "").trim());
+}
+
+export function isBoosterEnabled(card) {
+  return card?.booster?.enabled === true && !isBoosterPromo(card);
+}
+
 function normalizeCard(card) {
   assert(card && typeof card === "object", "Cada carta precisa ser um objeto.");
   assert(typeof card.id === "string" && card.id.trim(),
@@ -70,7 +79,10 @@ function normalizeCard(card) {
     assert(SUPPORTED_TREATMENTS.has(treatment),
       `Carta "${card.id}" declara tratamento desconhecido: "${treatment}".`);
   }
-  const maximum = booster.maximum_treatment ?? [...TREATMENT_LEVELS].reverse().find(level => declaredTreatments.includes(level)) ?? "none";
+  // O editor grava "" quando o rascunho ainda não tem teto de tratamento.
+  const enabled = isBoosterEnabled(card);
+  const declaredMaximum = !enabled && booster.maximum_treatment === "" ? undefined : booster.maximum_treatment;
+  const maximum = declaredMaximum ?? [...TREATMENT_LEVELS].reverse().find(level => declaredTreatments.includes(level)) ?? "none";
   assert(TREATMENT_LEVELS.includes(maximum),
     `Carta "${card.id}" declara maximum_treatment inválido: "${maximum}".`);
   const effectiveMaximum = TREATMENT_LEVELS.indexOf(maximum) > ceilingIndex ? ceiling : maximum;
@@ -79,7 +91,7 @@ function normalizeCard(card) {
   return {
     ...card,
     booster: {
-      enabled: booster.enabled === true,
+      enabled,
       collection: booster.collection ?? null,
       maximum_treatment: effectiveMaximum,
       treatments: allowedTreatments
