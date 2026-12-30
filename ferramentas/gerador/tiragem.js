@@ -127,7 +127,8 @@ function initPromoPrintRuns() {
           <label class="field"><span>Primeiro espaço</span><select id="promoFillerOne"><option value="">Não preencher</option></select></label>
           <label class="field"><span>Segundo espaço</span><select id="promoFillerTwo"><option value="">Não preencher</option></select></label>
         </div>
-        <p id="promoFillerStatus" class="note">Opcional. Selecione duas cartas diferentes.</p>
+        <button type="button" class="secondary" id="drawPromoFillers" disabled>Sortear 2 cartas</button>
+        <p id="promoFillerStatus" class="note" aria-live="polite">Escolha manualmente ou sorteie duas cartas diferentes.</p>
       </div>
       <div class="actions"><button type="button" id="printPromoRuns" disabled>Pré-visualizar / imprimir tiragem</button><button type="button" class="secondary" id="exportPromoRuns" disabled>Exportar registro JSON</button></div>
       <p class="note">A folha usa A4 retrato, cartas 63 × 88 mm, até nove exemplares por página. As cartas extras aparecem somente na impressão e também recebem o dorso no verso.</p>
@@ -403,6 +404,25 @@ function initPromoPrintRuns() {
       };
       fillerOne.addEventListener("change", updateFillerStatus);
       fillerTwo.addEventListener("change", updateFillerStatus);
+      const drawFillers = byId("drawPromoFillers");
+      const ids = [...new Set(Array.from(fillerOne.options, option => option.value).filter(Boolean))];
+      drawFillers.disabled = ids.length < 2;
+      if (drawFillers.disabled) fillerStatus.textContent = "O sorteio precisa de duas cartas diferentes com arte-base.";
+      drawFillers.addEventListener("click", () => {
+        const pool = ids.slice();
+        const take = () => pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+        const first = take();
+        // Evita repetir a mesma dupla, mesmo em ordem inversa.
+        const previous = [fillerOne.value, fillerTwo.value];
+        if (pool.length > 1 && previous.includes(first)) {
+          const other = pool.findIndex(id => previous.includes(id));
+          if (other >= 0) pool.splice(other, 1);
+        }
+        fillerOne.value = first;
+        fillerTwo.value = take();
+        updateFillerStatus();
+        drawFillers.textContent = "Sortear novamente";
+      });
       setStatus(promoCards.length + " carta(s) promocional(is) numerada(s) disponível(is).");
     })
     .catch(error => setStatus(error.message, true));
