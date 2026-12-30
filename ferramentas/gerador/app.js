@@ -1,4 +1,4 @@
-import { generatePrintProof, isBoosterEnabled, generateBooster, generateBoosters, simulateBoosters } from "../../scripts/booster-generator.mjs";
+import { generatePrintProof, isBoosterEnabled, generateBooster, generateBoosters, simulateBoosters } from "../../scripts/booster-generator.mjs?v=9cards";
 import { createA4CardSheetLayout, paginateCards, PRINT_SCALE } from "../../scripts/print-sheet-layout.mjs";
 
 const $ = (id) => document.getElementById(id);
@@ -40,8 +40,9 @@ function readTreatmentControls() {
   state.config.disabledTreatments = [...document.querySelectorAll("[data-global-treatment]")].filter(input => !input.checked).map(input => input.value);
 }
 function validateConfig(config) {
-  if (!config || !Array.isArray(config.slots) || config.slots.length !== 7) {
-    throw new Error("A configuração precisa conter exatamente sete slots.");
+  if (Array.isArray(config?.slots) && config.slots.length === 7) config.slots.unshift(templateConfig().slots[0]);
+  if (!config || !Array.isArray(config.slots) || config.slots.length !== 8) {
+    throw new Error("A configuração precisa conter exatamente oito slots.");
   }
   config.slots.forEach((slot, i) => {
     if (!slot.rarityWeights || !Object.values(slot.rarityWeights).some(v => Number(v) > 0)) {
@@ -198,7 +199,7 @@ function renderBoosters(batch) {
   $("boosterResults").innerHTML = "";
   batch.boosters.forEach((booster, index) => {
     const card = document.createElement("article"); card.className = "booster";
-    const title = document.createElement("h3"); title.innerHTML = `<span>Booster ${index + 1}</span><span class="pill">7 + 1</span>`; card.append(title);
+    const title = document.createElement("h3"); title.innerHTML = `<span>Booster ${index + 1}</span><span class="pill">8 + 1</span>`; card.append(title);
     booster.pulls.forEach(pull => {
       const source = state.cards.find(item => item.id === pull.cardId);
       const row = document.createElement("div"); row.className = "pull";
@@ -301,7 +302,7 @@ function preparePrint() {
       }
       const label = document.createElement("span");
       label.className = "print-label";
-      label.textContent = `Booster ${boosterNumber} · ${cardNumber}/8`;
+      label.textContent = `Booster ${boosterNumber} · ${cardNumber}/9`;
       cell.append(label);
       front.append(cell);
     });
@@ -339,13 +340,14 @@ function templateConfig() {
     { "Comum":70, "Incomum":25, "Rara":5, "Épica":0, "Lendária":0 },
     { "Comum":70, "Incomum":25, "Rara":5, "Épica":0, "Lendária":0 },
     { "Comum":70, "Incomum":25, "Rara":5, "Épica":0, "Lendária":0 },
+    { "Comum":70, "Incomum":25, "Rara":5, "Épica":0, "Lendária":0 },
     { "Comum":45, "Incomum":40, "Rara":13, "Épica":1.8, "Lendária":0.2 },
     { "Comum":45, "Incomum":40, "Rara":13, "Épica":1.8, "Lendária":0.2 },
     { "Comum":30, "Incomum":45, "Rara":20, "Épica":4, "Lendária":1 },
     { "Comum":5, "Incomum":30, "Rara":50, "Épica":13, "Lendária":2 }
   ];
   const treatmentWeights = [
-    { none:100 }, { none:100 }, { none:100 }, { none:100 }, { none:100 },
+    { none:100 },{ none:100 }, { none:100 }, { none:100 }, { none:100 }, { none:100 },
     { none:50, foil:25, "reverse-holo":25 },
     { foil:50, "reverse-holo":50 }
   ];
