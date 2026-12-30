@@ -915,6 +915,57 @@
       },
       "asset": "CARTAS/ARTES/01-017.png",
       "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-017.png"
+    },
+    {
+      "id": "SALAMANDRA-DE-LAVA-01-018",
+      "collector_number": "01/018",
+      "edition_number": "01",
+      "card_number": "018",
+      "name": "Salamandra de Lava",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Fogo",
+      "rarity": "Incomum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 9,
+        "attack": 2
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Muda de Pele",
+          "kind": "ativada",
+          "cost": 1,
+          "cost_resource": "Fagulhas",
+          "description": "Cure 2 de vida desta criatura, sem ultrapassar a vida máxima.",
+          "status": "EM TESTE"
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "referencia_visual_aprovada",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "base_attack": {
+        "name": "Cauda em Brasa",
+        "damage": 2,
+        "cost": 0,
+        "cost_resource": null,
+        "description": "A Salamandra chicoteia a criatura ativa adversária com a cauda em chamas e causa 2 de dano."
+      },
+      "asset": "CARTAS/ARTES/01-018.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-018.png"
     }
   ]
 }
