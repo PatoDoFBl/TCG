@@ -3,7 +3,7 @@
  * Não define probabilidades oficiais: elas são fornecidas na configuração.
  */
 
-export const COLLECTIBLE_SLOTS = 7;
+export const COLLECTIBLE_SLOTS = 8;
 export const GUARANTEED_SPARKHA_SLOT = 1;
 export const BOOSTER_SIZE = COLLECTIBLE_SLOTS + GUARANTEED_SPARKHA_SLOT;
 
@@ -105,7 +105,7 @@ function normalizeCard(card) {
  * @param {object} options
  * @param {object[]} options.cards Catálogo; cada carta usa booster.enabled,
  *   booster.collection e booster.treatments para controlar elegibilidade.
- * @param {object} options.config Configuração com exatamente sete slots colecionáveis.
+ * @param {object} options.config Configuração com oito slots colecionáveis (sete em chamadas legadas).
  * @param {object} options.sparkha Registro da Fagulha garantida, fora do catálogo.
  * @param {string} [options.collection] Coleção a filtrar.
  * @param {() => number} [options.random] Fonte aleatória injetável para testes.
@@ -113,7 +113,7 @@ function normalizeCard(card) {
 export function generateBooster({ cards, config, sparkha, collection, random = Math.random }) {
   assert(Array.isArray(cards), "cards precisa ser um array.");
   assert(config && Array.isArray(config.slots), "config.slots precisa ser um array.");
-  assert(config.slots.length === COLLECTIBLE_SLOTS,
+  assert(config.slots.length === COLLECTIBLE_SLOTS || config.slots.length === 7,
     `O booster precisa configurar exatamente ${COLLECTIBLE_SLOTS} slots colecionáveis.`);
   assert(sparkha && typeof sparkha === "object" && typeof sparkha.id === "string" && sparkha.id.trim(),
     "Informe o registro da Fagulha garantida com id não vazio.");
@@ -176,8 +176,8 @@ export function generateBooster({ cards, config, sparkha, collection, random = M
   }
 
   return {
-    totalCards: BOOSTER_SIZE,
-    collectibleCards: COLLECTIBLE_SLOTS,
+    totalCards: config.slots.length + GUARANTEED_SPARKHA_SLOT,
+    collectibleCards: config.slots.length,
     guaranteedResourceCards: GUARANTEED_SPARKHA_SLOT,
     collection: collection ?? null,
     pulls,
@@ -202,8 +202,8 @@ export function generateBoosters(options, amount, { random = Math.random } = {})
   }
   return {
     boostersGenerated: amount,
-    totalCards: amount * BOOSTER_SIZE,
-    totalCollectibleCards: amount * COLLECTIBLE_SLOTS,
+    totalCards: amount * (options.config.slots.length + GUARANTEED_SPARKHA_SLOT),
+    totalCollectibleCards: amount * options.config.slots.length,
     totalGuaranteedSparkhas: amount * GUARANTEED_SPARKHA_SLOT,
     boosters
   };
@@ -226,7 +226,7 @@ export function simulateBoosters(options, amount, { random = Math.random } = {})
   }
   return {
     boostersSimulated: amount,
-    totalCollectibleCards: amount * COLLECTIBLE_SLOTS,
+    totalCollectibleCards: amount * options.config.slots.length,
     totalGuaranteedSparkhas: amount,
     rarityCounts,
     treatmentCounts,
@@ -236,13 +236,13 @@ export function simulateBoosters(options, amount, { random = Math.random } = {})
 
 // Prova de corte opcional. Não altera a configuração de sorteio do usuário.
 export function generatePrintProof(cards, sparkha) {
-  const codes = ["01/004", "01/005", "01/010", "01/011", "01/006", "01/007", "01/003"];
+  const codes = ["01/004", "01/005", "01/010", "01/011", "01/012", "01/006", "01/007", "01/003"];
   const selected = codes.map(code => {
     const matches = cards.filter(card => card.collector_number === code && isBoosterEnabled(card));
     assert(matches.length === 1, "A prova precisa de uma única carta habilitada para " + code + ".");
     return matches[0];
   });
-  const slots = ["Comum", "Comum", "Comum", "Comum", "Incomum", "Incomum", "Rara"]
+  const slots = ["Comum", "Comum", "Comum", "Comum", "Comum", "Incomum", "Incomum", "Rara"]
     .map(rarity => ({ rarityWeights: { [rarity]: 1 }, treatmentWeights: { none: 1 } }));
   const resource = sparkha?.id?.trim() && sparkha?.name?.trim()
     ? sparkha : { id: "prova-fagulha", name: "Fagulha" };
