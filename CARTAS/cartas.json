@@ -56,8 +56,8 @@
       "design_status": "arte_no_canva_arte_final_nao_validada",
       "gameplay_status": "ficha_em_teste",
       "booster": {
-        "enabled": false,
-        "collection": "Founders Edition",
+        "enabled": true,
+        "collection": "1ª Coleção",
         "maximum_treatment": "alternate-art",
         "treatments": [
           "none",
@@ -137,8 +137,8 @@
       "design_status": "conceito_em_proposta_arte_pendente",
       "gameplay_status": "proposta",
       "booster": {
-        "enabled": false,
-        "collection": "First Edition",
+        "enabled": true,
+        "collection": "1ª Coleção",
         "maximum_treatment": "alternate-art",
         "treatments": [
           "none",

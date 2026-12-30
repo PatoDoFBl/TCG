@@ -223,13 +223,22 @@ test("catálogo completo aceita rascunhos com teto vazio sem relaxar validação
   assert.throws(() => generateBooster(input), /maximum_treatment inválido/);
 });
 
-test("PROMO-001 bloqueia também catálogos antigos e não troca a raridade do slot", () => {
+test("PROMO-001 reserva apenas as variantes secretas, inclusive em catálogos antigos", () => {
   for (const code of ["01/001", "01/002"]) {
     const card = catalogCards.find(c => c.collector_number === code);
-    assert.equal(card.booster.enabled, false);
-    const legacy = { ...card, booster: { ...card.booster, enabled: true } };
-    const slots = [{ rarityWeights: { [card.rarity]: 1 } }, ...catalogOptions.config.slots.slice(1)];
-    assert.throws(() => generateBooster({ ...catalogOptions, cards: [legacy], config: { slots } }),
+    assert.equal(card.booster.enabled, true);
+    const pool = catalogCards.filter(c => c.rarity !== "Lendária");
+    const draw = (candidate, treatment) => generateBooster({
+      ...catalogOptions, collection: "1ª Coleção", cards: [candidate, ...pool],
+      config: { slots: [{ rarityWeights: { "Lendária": 1 }, treatmentWeights: { [treatment]: 1 } },
+        ...catalogOptions.config.slots.slice(1)] }
+    });
+    for (const treatment of card.booster.treatments)
+      assert.equal(draw(card, treatment).pulls[0].collectorNumber, code);
+    const legacy = { ...card, booster: { ...card.booster, maximum_treatment: "secret-art",
+      treatments: [...card.booster.treatments, "secret-art"] } };
+    assert.throws(() => draw(legacy, "secret-art"), /Não há cartas elegíveis para o slot 1 /);
+    assert.throws(() => draw({ ...card, booster: { ...card.booster, enabled: false } }, "none"),
       /Não há cartas elegíveis para o slot 1 /);
   }
 });

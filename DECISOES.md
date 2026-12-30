@@ -71,10 +71,10 @@ Somente decisões explicitamente aprovadas pelo proprietário entram aqui.
 - **Impactos/documentos afetados:** `CARTAS/padrao_raridades.svg` como referência para futuras aplicações visuais.
 - **Revisão futura:** Alterações na referência exigem nova aprovação do criador.
 
-### PROMO-001 — Founders Edition e First Edition como cartas promocionais
+### PROMO-001 — Exclusividade das Artes Secretas Founders Edition e First Edition
 - **Status:** APROVADO
 - **Data:** 20/12/2026
-- **Decisão:** As cartas 01/001 (A Colecionadora) e 01/002 são cartas promocionais especiais das respectivas Founders Edition e First Edition. Elas são distribuídas fora dos boosters e não participam da composição nem do sorteio de boosters. A 01/002 será concebida como homenagem a um streamer apreciador de TCG, com conceito e conteúdo da carta ainda a definir pelo criador.
+- **Decisão:** Apenas a Arte Secreta de 01/001 (A Colecionadora, Founders Edition) e a Arte Secreta de 01/002 (Tix, First Edition) ficam fora dos boosters e têm distribuição promocional separada. As demais versões podem participar dos boosters da 1ª Coleção conforme os tratamentos habilitados na ficha.
 - **Tiragens físicas planejadas:** 01/001 terá um exemplar de cada numeração #0, #1, #2 e #3 (quatro cópias). 01/002 terá dois exemplares #0 e um exemplar de cada #1 a #10 (doze cópias).
 - **Identificação:** O código EE/CCC identifica a carta no catálogo; a numeração #0, #1 etc. identifica cada exemplar físico. As numerações podem se repetir entre cartas diferentes e, conforme a tiragem aprovada, dentro da mesma carta.
 - **Apresentação:** Os exemplares destinados à entrega serão apresentados em conjunto, em estojo acrílico magnético, como cartas promocionais de coleção/exposição.
