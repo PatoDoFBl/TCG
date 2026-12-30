@@ -33,9 +33,17 @@ export function alignmentHtml(p) {
       grid += `<path stroke-width=".25" transform="translate(${x+(col+.5)*w} ${y+(row+.5)*h})" d="M-4 0H4 M0 -4V4"/>`;
     }
   }
+  let ticks = "";
+  for (let i = -5; i <= 5; i++) {
+    if (!i) continue;
+    const r = Math.abs(i) === 5 ? 1 : .5;
+    ticks += `M${i} ${-r}v${2*r} M${-r} ${i}h${2*r} `;
+  }
+  const ruler = `<path transform="translate(105 148.5)" d="M-5 0H5 M0 -5V5 ${ticks}"/>`;
+  const target = '<circle cx="105" cy="148.5" r="1.5" stroke-width=".22"/>';
   const page = back => `<section><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297">
-    <text x="105" y="6.7" font-size="3" font-weight="bold">${back ? "↑ TOPO · VERSO" : p.edge === "top" ? topGuide : "↑ TOPO · FRENTE"}</text>
-    <g fill="none" stroke="black" stroke-width=".12" transform="translate(${back ? p.x : 0} ${back ? p.y : 0})">${grid}</g>
+    <text x="105" y="6.7" font-size="3" font-weight="bold">${back ? "↑ TOPO · VERSO · CÍRCULO" : p.edge === "top" ? topGuide : "↑ TOPO · FRENTE"}</text>
+    <g fill="none" stroke="black" stroke-width=".12" transform="translate(${back ? p.x : 0} ${back ? p.y : 0})">${grid}${back ? target : ruler}</g>
     <text x="105" y="292" font-size="2.9" font-weight="bold">${back ? "Verso em mm · X " + p.x + " · Y " + p.y : p.edge === "top" ? "Prova de registro · A4 · 100%" : feedLabel}</text>
   </svg></section>`;
   return `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>TCG · Prova de registro</title>
@@ -49,6 +57,14 @@ export function alignmentHtml(p) {
 
 export function setupCalibration() {
   const el = id => document.getElementById(id);
+  const side = el("viewSide");
+  function explain() {
+    el("viewHelp").textContent = side.value === "front"
+      ? "Pela frente, aumentar X move o dorso à esquerda. Diminuir X move à direita. Aumentar Y move para baixo e diminuir Y move para cima."
+      : "Pelo verso, aumentar X move o dorso à direita. Diminuir X move à esquerda. Aumentar Y move para baixo e diminuir Y move para cima.";
+  }
+  side.onchange = explain;
+  explain();
   const x = el("backX"), y = el("backY"), msg = el("duplexStatus");
   function show(p, status) {
     applied = p;
