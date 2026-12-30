@@ -966,6 +966,2059 @@
       },
       "asset": "CARTAS/ARTES/01-018.png",
       "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-018.png"
+    },
+    {
+      "id": "RAPOSA-DE-CINZA-01-019",
+      "collector_number": "01/019",
+      "edition_number": "01",
+      "card_number": "019",
+      "name": "Raposa de Cinza",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Fogo",
+      "rarity": "Comum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 8,
+        "attack": 2
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Rastro Quente",
+          "kind": "ativada",
+          "cost": 1,
+          "cost_resource": "Fagulhas",
+          "description": "O próximo ataque desta criatura causa mais 2 de dano."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "em_teste",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "base_attack": {
+        "name": "Salto Rubro",
+        "damage": 2,
+        "cost": 0,
+        "cost_resource": null,
+        "description": "A raposa salta pela fumaça e morde a criatura adversária, causando 2 de dano."
+      },
+      "asset": "CARTAS/ARTES/01-019.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-019.png"
+    },
+    {
+      "id": "CARNEIRO-DE-MAGMA-01-020",
+      "collector_number": "01/020",
+      "edition_number": "01",
+      "card_number": "020",
+      "name": "Carneiro de Magma",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Fogo",
+      "rarity": "Comum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 10,
+        "attack": 2
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Carga Bruta",
+          "kind": "ativada",
+          "cost": 2,
+          "cost_resource": "Fagulhas",
+          "description": "Cause 4 de dano à ativa adversária e 1 a esta criatura."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "em_teste",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "base_attack": {
+        "name": "Chifrada",
+        "damage": 2,
+        "cost": 0,
+        "cost_resource": null,
+        "description": "O carneiro rompe a crosta de lava e acerta a criatura adversária, causando 2 de dano."
+      },
+      "asset": "CARTAS/ARTES/01-020.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-020.png"
+    },
+    {
+      "id": "ESCORPIAO-DE-VIDRO-01-021",
+      "collector_number": "01/021",
+      "edition_number": "01",
+      "card_number": "021",
+      "name": "Escorpião de Vidro",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Fogo",
+      "rarity": "Comum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 8,
+        "attack": 2
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Peçonha",
+          "kind": "ativada",
+          "cost": 1,
+          "cost_resource": "Fagulhas",
+          "description": "Cause 3 de dano à ativa adversária se ela já estiver ferida."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "em_teste",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "base_attack": {
+        "name": "Ferrão de Rubi",
+        "damage": 2,
+        "cost": 0,
+        "cost_resource": null,
+        "description": "O ferrão translúcido perfura a criatura adversária, causando 2 de dano."
+      },
+      "asset": "CARTAS/ARTES/01-021.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-021.png"
+    },
+    {
+      "id": "GROU-DA-BRASA-01-022",
+      "collector_number": "01/022",
+      "edition_number": "01",
+      "card_number": "022",
+      "name": "Grou da Brasa",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Fogo",
+      "rarity": "Incomum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 9,
+        "attack": 2
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Dança das Cinzas",
+          "kind": "ativada",
+          "cost": 1,
+          "cost_resource": "Fagulhas",
+          "description": "Cure 1 de vida desta criatura e cause 1 de dano à ativa adversária."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "em_teste",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "base_attack": {
+        "name": "Asa Acesa",
+        "damage": 2,
+        "cost": 0,
+        "cost_resource": null,
+        "description": "O grou varre o céu e queima a criatura adversária, causando 2 de dano."
+      },
+      "asset": "CARTAS/ARTES/01-022.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-022.png"
+    },
+    {
+      "id": "URSO-DA-FORJA-01-023",
+      "collector_number": "01/023",
+      "edition_number": "01",
+      "card_number": "023",
+      "name": "Urso da Forja",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Fogo",
+      "rarity": "Rara",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 10,
+        "attack": 2
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Têmpera",
+          "kind": "ativada",
+          "cost": 2,
+          "cost_resource": "Fagulhas",
+          "description": "O próximo ataque desta criatura causa mais 3 de dano."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "em_teste",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "base_attack": {
+        "name": "Martelo de Ferro",
+        "damage": 2,
+        "cost": 0,
+        "cost_resource": null,
+        "description": "O urso ergue o martelo e golpeia a criatura adversária, causando 2 de dano."
+      },
+      "asset": "CARTAS/ARTES/01-023.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-023.png"
+    },
+    {
+      "id": "FENIX-DO-ECLIPSE-01-024",
+      "collector_number": "01/024",
+      "edition_number": "01",
+      "card_number": "024",
+      "name": "Fênix do Eclipse",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Fogo",
+      "rarity": "Épica",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 9,
+        "attack": 2
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Renascimento",
+          "kind": "ativada",
+          "cost": 3,
+          "cost_resource": "Fagulhas",
+          "description": "Se esta criatura tiver até 3 de vida, cure 5 de vida dela."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "em_teste",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "base_attack": {
+        "name": "Aurora Negra",
+        "damage": 2,
+        "cost": 0,
+        "cost_resource": null,
+        "description": "O fogo da coroa solar envolve a criatura adversária, causando 2 de dano."
+      },
+      "asset": "CARTAS/ARTES/01-024.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-024.png"
+    },
+    {
+      "id": "TATU-DE-MUSGO-01-025",
+      "collector_number": "01/025",
+      "edition_number": "01",
+      "card_number": "025",
+      "name": "Tatu de Musgo",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Terra",
+      "rarity": "Comum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 10,
+        "attack": 1
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Couraça Viva",
+          "kind": "reativa",
+          "cost": 1,
+          "cost_resource": "Fagulhas",
+          "description": "Reduza em 2 o dano de um ataque recebido. Uma vez por turno.",
+          "timing": "reação durante ataque adversário"
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "em_teste",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "base_attack": {
+        "name": "Rolamento",
+        "damage": 1,
+        "cost": 0,
+        "cost_resource": null,
+        "description": "O tatu se fecha em bola e atropela a criatura adversária, causando 1 de dano."
+      },
+      "asset": "CARTAS/ARTES/01-025.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-025.png"
+    },
+    {
+      "id": "JAVALI-DE-QUARTZO-01-026",
+      "collector_number": "01/026",
+      "edition_number": "01",
+      "card_number": "026",
+      "name": "Javali de Quartzo",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Terra",
+      "rarity": "Comum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 9,
+        "attack": 2
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Arrancada",
+          "kind": "ativada",
+          "cost": 1,
+          "cost_resource": "Fagulhas",
+          "description": "Cause 3 de dano à ativa adversária e 1 a esta criatura."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "em_teste",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "base_attack": {
+        "name": "Presa de Cristal",
+        "damage": 2,
+        "cost": 0,
+        "cost_resource": null,
+        "description": "O javali baixa a cabeça e atinge a criatura adversária, causando 2 de dano."
+      },
+      "asset": "CARTAS/ARTES/01-026.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-026.png"
+    },
+    {
+      "id": "SAPO-DO-BOSQUE-01-027",
+      "collector_number": "01/027",
+      "edition_number": "01",
+      "card_number": "027",
+      "name": "Sapo do Bosque",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Terra",
+      "rarity": "Comum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 8,
+        "attack": 2
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Esporos",
+          "kind": "ativada",
+          "cost": 1,
+          "cost_resource": "Fagulhas",
+          "description": "Cure 2 de vida de uma criatura aliada no banco."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "em_teste",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "base_attack": {
+        "name": "Língua Elástica",
+        "damage": 2,
+        "cost": 0,
+        "cost_resource": null,
+        "description": "A língua pegajosa chicoteia a criatura adversária, causando 2 de dano."
+      },
+      "asset": "CARTAS/ARTES/01-027.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-027.png"
+    },
+    {
+      "id": "RAINHA-DE-AMBAR-01-028",
+      "collector_number": "01/028",
+      "edition_number": "01",
+      "card_number": "028",
+      "name": "Rainha de Âmbar",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Terra",
+      "rarity": "Incomum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 9,
+        "attack": 2
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Colônia",
+          "kind": "ativada",
+          "cost": 2,
+          "cost_resource": "Fagulhas",
+          "description": "Cause 1 de dano à ativa adversária por criatura no seu banco, até 4."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "em_teste",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "base_attack": {
+        "name": "Pinça Real",
+        "damage": 2,
+        "cost": 0,
+        "cost_resource": null,
+        "description": "As mandíbulas de âmbar prendem a criatura adversária, causando 2 de dano."
+      },
+      "asset": "CARTAS/ARTES/01-028.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-028.png"
+    },
+    {
+      "id": "BISAO-DO-CANION-01-029",
+      "collector_number": "01/029",
+      "edition_number": "01",
+      "card_number": "029",
+      "name": "Bisão do Cânion",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Terra",
+      "rarity": "Rara",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 11,
+        "attack": 2
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Manada",
+          "kind": "ativada",
+          "cost": 2,
+          "cost_resource": "Fagulhas",
+          "description": "Se houver 2 ou mais criaturas no seu banco, cause 4 de dano à ativa adversária."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "em_teste",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "base_attack": {
+        "name": "Abalo",
+        "damage": 2,
+        "cost": 0,
+        "cost_resource": null,
+        "description": "As patas do bisão racham o solo sob a criatura adversária, causando 2 de dano."
+      },
+      "asset": "CARTAS/ARTES/01-029.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-029.png"
+    },
+    {
+      "id": "ILHA-ERRANTE-01-030",
+      "collector_number": "01/030",
+      "edition_number": "01",
+      "card_number": "030",
+      "name": "Ilha Errante",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Terra",
+      "rarity": "Épica",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 12,
+        "attack": 2
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Nascente",
+          "kind": "ativada",
+          "cost": 2,
+          "cost_resource": "Fagulhas",
+          "description": "Cure 1 de vida de cada criatura aliada, incluindo esta."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "em_teste",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "base_attack": {
+        "name": "Peso da Serra",
+        "damage": 2,
+        "cost": 0,
+        "cost_resource": null,
+        "description": "A tartaruga move a montanha e esmaga a criatura adversária, causando 2 de dano."
+      },
+      "asset": "CARTAS/ARTES/01-030.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-030.png"
+    },
+    {
+      "id": "LONTRA-DE-SAFIRA-01-031",
+      "collector_number": "01/031",
+      "edition_number": "01",
+      "card_number": "031",
+      "name": "Lontra de Safira",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Água",
+      "rarity": "Comum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 8,
+        "attack": 2
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Mergulho",
+          "kind": "ativada",
+          "cost": 1,
+          "cost_resource": "Fagulhas",
+          "description": "Reduza em 1 o dano de um ataque recebido e cure 1 de vida desta criatura."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "em_teste",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "base_attack": {
+        "name": "Pedra Saltante",
+        "damage": 2,
+        "cost": 0,
+        "cost_resource": null,
+        "description": "Uma pedra azul ricocheteia na água e atinge a criatura adversária, causando 2 de dano."
+      },
+      "asset": "CARTAS/ARTES/01-031.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-031.png"
+    },
+    {
+      "id": "MEDUSA-DE-BOLHAS-01-032",
+      "collector_number": "01/032",
+      "edition_number": "01",
+      "card_number": "032",
+      "name": "Medusa de Bolhas",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Água",
+      "rarity": "Comum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 9,
+        "attack": 2
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Bolha de Ar",
+          "kind": "reativa",
+          "cost": 1,
+          "cost_resource": "Fagulhas",
+          "description": "Reduza em 2 o dano de um ataque recebido. Uma vez por turno.",
+          "timing": "reação durante ataque adversário"
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "em_teste",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "base_attack": {
+        "name": "Toque Salino",
+        "damage": 2,
+        "cost": 0,
+        "cost_resource": null,
+        "description": "Os tentáculos cintilantes açoitam a criatura adversária, causando 2 de dano."
+      },
+      "asset": "CARTAS/ARTES/01-032.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-032.png"
+    },
+    {
+      "id": "AGULHA-POLAR-01-033",
+      "collector_number": "01/033",
+      "edition_number": "01",
+      "card_number": "033",
+      "name": "Agulha Polar",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Água",
+      "rarity": "Comum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 8,
+        "attack": 2
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Estocada",
+          "kind": "reativa",
+          "cost": 2,
+          "cost_resource": "Fagulhas",
+          "description": "Cause 4 de dano à ativa adversária se esta criatura estiver com a vida máxima.",
+          "timing": "reação durante ataque adversário"
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "em_teste",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "base_attack": {
+        "name": "Ponta de Gelo",
+        "damage": 2,
+        "cost": 0,
+        "cost_resource": null,
+        "description": "O peixe atravessa a onda e perfura a criatura adversária, causando 2 de dano."
+      },
+      "asset": "CARTAS/ARTES/01-033.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-033.png"
+    },
+    {
+      "id": "RAIA-DO-RECIFE-01-034",
+      "collector_number": "01/034",
+      "edition_number": "01",
+      "card_number": "034",
+      "name": "Raia do Recife",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Água",
+      "rarity": "Incomum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 9,
+        "attack": 2
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Maré Mansa",
+          "kind": "ativada",
+          "cost": 1,
+          "cost_resource": "Fagulhas",
+          "description": "Cure 1 de vida desta criatura e 1 de uma aliada no banco."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "em_teste",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "base_attack": {
+        "name": "Onda Azul",
+        "damage": 2,
+        "cost": 0,
+        "cost_resource": null,
+        "description": "A raia agita as nadadeiras e arrasta a criatura adversária, causando 2 de dano."
+      },
+      "asset": "CARTAS/ARTES/01-034.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-034.png"
+    },
+    {
+      "id": "ERMITAO-DO-FAROL-01-035",
+      "collector_number": "01/035",
+      "edition_number": "01",
+      "card_number": "035",
+      "name": "Ermitão do Farol",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Água",
+      "rarity": "Rara",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 11,
+        "attack": 1
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Luz de Vigia",
+          "kind": "reativa",
+          "cost": 2,
+          "cost_resource": "Fagulhas",
+          "description": "Reduza em 3 o dano de um ataque recebido. Uma vez por turno.",
+          "timing": "reação durante ataque adversário"
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "em_teste",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "base_attack": {
+        "name": "Garra de Pedra",
+        "damage": 1,
+        "cost": 0,
+        "cost_resource": null,
+        "description": "Uma pinça emerge da espuma e aperta a criatura adversária, causando 1 de dano."
+      },
+      "asset": "CARTAS/ARTES/01-035.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-035.png"
+    },
+    {
+      "id": "BALEIA-CELESTE-01-036",
+      "collector_number": "01/036",
+      "edition_number": "01",
+      "card_number": "036",
+      "name": "Baleia Celeste",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Água",
+      "rarity": "Épica",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 10,
+        "attack": 1
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Mar Estelar",
+          "kind": "ativada",
+          "cost": 3,
+          "cost_resource": "Fagulhas",
+          "description": "Cause 3 de dano à ativa adversária e cure 2 de vida desta criatura."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "em_teste",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "base_attack": {
+        "name": "Canto da Noite",
+        "damage": 1,
+        "cost": 0,
+        "cost_resource": null,
+        "description": "Um canto profundo atravessa o mar e abala a criatura adversária, causando 1 de dano."
+      },
+      "asset": "CARTAS/ARTES/01-036.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-036.png"
+    },
+    {
+      "id": "ANDORINHA-DE-NEVOA-01-037",
+      "collector_number": "01/037",
+      "edition_number": "01",
+      "card_number": "037",
+      "name": "Andorinha de Névoa",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Ar",
+      "rarity": "Comum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 8,
+        "attack": 2
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Segunda Asa",
+          "kind": "ativada",
+          "cost": 1,
+          "cost_resource": "Fagulhas",
+          "description": "O próximo ataque desta criatura causa mais 1 de dano. Compre 1 carta."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "em_teste",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "base_attack": {
+        "name": "Voo Rasante",
+        "damage": 2,
+        "cost": 0,
+        "cost_resource": null,
+        "description": "A ave mergulha das nuvens e corta a criatura adversária, causando 2 de dano."
+      },
+      "asset": "CARTAS/ARTES/01-037.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-037.png"
+    },
+    {
+      "id": "FURAO-DA-PIPA-01-038",
+      "collector_number": "01/038",
+      "edition_number": "01",
+      "card_number": "038",
+      "name": "Furão da Pipa",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Ar",
+      "rarity": "Comum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 8,
+        "attack": 2
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Pirueta",
+          "kind": "ativada",
+          "cost": 1,
+          "cost_resource": "Fagulhas",
+          "description": "Compre 2 cartas e descarte 1 carta da mão."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "em_teste",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "base_attack": {
+        "name": "Laço de Vento",
+        "damage": 2,
+        "cost": 0,
+        "cost_resource": null,
+        "description": "A cauda do furão gira e açoita a criatura adversária, causando 2 de dano."
+      },
+      "asset": "CARTAS/ARTES/01-038.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-038.png"
+    },
+    {
+      "id": "LINCE-DA-NEVASCA-01-039",
+      "collector_number": "01/039",
+      "edition_number": "01",
+      "card_number": "039",
+      "name": "Lince da Nevasca",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Ar",
+      "rarity": "Comum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 9,
+        "attack": 2
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Bote Frio",
+          "kind": "ativada",
+          "cost": 1,
+          "cost_resource": "Fagulhas",
+          "description": "Se a ativa adversária tiver até 3 de vida, cause 3 de dano a ela."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "em_teste",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "base_attack": {
+        "name": "Garra Boreal",
+        "damage": 2,
+        "cost": 0,
+        "cost_resource": null,
+        "description": "O lince salta da neve e arranha a criatura adversária, causando 2 de dano."
+      },
+      "asset": "CARTAS/ARTES/01-039.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-039.png"
+    },
+    {
+      "id": "LEBRE-DE-PLUMA-01-040",
+      "collector_number": "01/040",
+      "edition_number": "01",
+      "card_number": "040",
+      "name": "Lebre de Pluma",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Ar",
+      "rarity": "Incomum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 8,
+        "attack": 2
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Salto Longo",
+          "kind": "ativada",
+          "cost": 1,
+          "cost_resource": "Fagulhas",
+          "description": "Troque esta criatura por uma do seu banco e cure 1 de vida da que entrou."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "em_teste",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "base_attack": {
+        "name": "Coice Leve",
+        "damage": 2,
+        "cost": 0,
+        "cost_resource": null,
+        "description": "A lebre flutua entre sementes e chuta a criatura adversária, causando 2 de dano."
+      },
+      "asset": "CARTAS/ARTES/01-040.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-040.png"
+    },
+    {
+      "id": "FALCAO-DE-PRATA-01-041",
+      "collector_number": "01/041",
+      "edition_number": "01",
+      "card_number": "041",
+      "name": "Falcão de Prata",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Ar",
+      "rarity": "Rara",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 9,
+        "attack": 2
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Ponto Cego",
+          "kind": "ativada",
+          "cost": 2,
+          "cost_resource": "Fagulhas",
+          "description": "Cause 3 de dano à ativa adversária. Compre 1 carta."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "em_teste",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "base_attack": {
+        "name": "Bico Curvo",
+        "damage": 2,
+        "cost": 0,
+        "cost_resource": null,
+        "description": "O falcão desce em espiral e bica a criatura adversária, causando 2 de dano."
+      },
+      "asset": "CARTAS/ARTES/01-041.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-041.png"
+    },
+    {
+      "id": "IBEX-DAS-ALTURAS-01-042",
+      "collector_number": "01/042",
+      "edition_number": "01",
+      "card_number": "042",
+      "name": "Íbex das Alturas",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Ar",
+      "rarity": "Épica",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 10,
+        "attack": 2
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Vendaval",
+          "kind": "ativada",
+          "cost": 2,
+          "cost_resource": "Fagulhas",
+          "description": "Cause 3 de dano à ativa adversária. Você pode trocar esta criatura por uma do banco."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "em_teste",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "base_attack": {
+        "name": "Espiral de Ar",
+        "damage": 2,
+        "cost": 0,
+        "cost_resource": null,
+        "description": "Os chifres alados lançam vento contra a criatura adversária, causando 2 de dano."
+      },
+      "asset": "CARTAS/ARTES/01-042.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-042.png"
+    },
+    {
+      "id": "MARIPOSA-RUNICA-01-043",
+      "collector_number": "01/043",
+      "edition_number": "01",
+      "card_number": "043",
+      "name": "Mariposa Rúnica",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Arcano",
+      "rarity": "Comum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 8,
+        "attack": 2
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Luz Guia",
+          "kind": "ativada",
+          "cost": 1,
+          "cost_resource": "Fagulhas",
+          "description": "Compre 1 carta e cure 1 de vida desta criatura."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "em_teste",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "base_attack": {
+        "name": "Pó Lunar",
+        "damage": 2,
+        "cost": 0,
+        "cost_resource": null,
+        "description": "Uma nuvem de pó violeta envolve a criatura adversária, causando 2 de dano."
+      },
+      "asset": "CARTAS/ARTES/01-043.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-043.png"
+    },
+    {
+      "id": "ARANHA-DE-AMETISTA-01-044",
+      "collector_number": "01/044",
+      "edition_number": "01",
+      "card_number": "044",
+      "name": "Aranha de Ametista",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Arcano",
+      "rarity": "Comum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 9,
+        "attack": 2
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Teia",
+          "kind": "reativa",
+          "cost": 1,
+          "cost_resource": "Fagulhas",
+          "description": "Reduza em 2 o dano de um ataque recebido. Uma vez por turno.",
+          "timing": "reação durante ataque adversário"
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "em_teste",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "base_attack": {
+        "name": "Fio de Pedra",
+        "damage": 2,
+        "cost": 0,
+        "cost_resource": null,
+        "description": "Um fio de cristal enlaça a criatura adversária, causando 2 de dano."
+      },
+      "asset": "CARTAS/ARTES/01-044.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-044.png"
+    },
+    {
+      "id": "CORUJA-DO-POENTE-01-045",
+      "collector_number": "01/045",
+      "edition_number": "01",
+      "card_number": "045",
+      "name": "Coruja do Poente",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Arcano",
+      "rarity": "Comum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 8,
+        "attack": 2
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Presságio",
+          "kind": "ativada",
+          "cost": 1,
+          "cost_resource": "Fagulhas",
+          "description": "Olhe as 2 cartas do topo do seu baralho. Devolva-as na ordem que quiser e compre 1."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "em_teste",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "base_attack": {
+        "name": "Garra Lunar",
+        "damage": 2,
+        "cost": 0,
+        "cost_resource": null,
+        "description": "A coruja cruza a luz da lua e agarra a criatura adversária, causando 2 de dano."
+      },
+      "asset": "CARTAS/ARTES/01-045.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-045.png"
+    },
+    {
+      "id": "ESCARAVELHO-SOLAR-01-046",
+      "collector_number": "01/046",
+      "edition_number": "01",
+      "card_number": "046",
+      "name": "Escaravelho Solar",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Arcano",
+      "rarity": "Incomum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 10,
+        "attack": 1
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Areia do Tempo",
+          "kind": "ativada",
+          "cost": 2,
+          "cost_resource": "Fagulhas",
+          "description": "Cure 3 de vida desta criatura se ela tiver até 5 de vida."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "em_teste",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "base_attack": {
+        "name": "Chifre de Ouro",
+        "damage": 1,
+        "cost": 0,
+        "cost_resource": null,
+        "description": "O escaravelho investe e derruba a criatura adversária, causando 1 de dano."
+      },
+      "asset": "CARTAS/ARTES/01-046.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-046.png"
+    },
+    {
+      "id": "PANTERA-DE-ESPELHO-01-047",
+      "collector_number": "01/047",
+      "edition_number": "01",
+      "card_number": "047",
+      "name": "Pantera de Espelho",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Arcano",
+      "rarity": "Rara",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 9,
+        "attack": 2
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Contraluz",
+          "kind": "reativa",
+          "cost": 2,
+          "cost_resource": "Fagulhas",
+          "description": "Reduza em 2 o dano de um ataque recebido e cause 1 de dano à ativa adversária.",
+          "timing": "reação durante ataque adversário"
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "em_teste",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "base_attack": {
+        "name": "Reflexo Cortante",
+        "damage": 2,
+        "cost": 0,
+        "cost_resource": null,
+        "description": "A pantera salta de um reflexo e corta a criatura adversária, causando 2 de dano."
+      },
+      "asset": "CARTAS/ARTES/01-047.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-047.png"
+    },
+    {
+      "id": "PAVAO-ASTRAL-01-048",
+      "collector_number": "01/048",
+      "edition_number": "01",
+      "card_number": "048",
+      "name": "Pavão Astral",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Arcano",
+      "rarity": "Épica",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 9,
+        "attack": 2
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Órbita",
+          "kind": "ativada",
+          "cost": 3,
+          "cost_resource": "Fagulhas",
+          "description": "Compre 2 cartas e cause 3 de dano à ativa adversária."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "em_teste",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "base_attack": {
+        "name": "Leque de Estrelas",
+        "damage": 2,
+        "cost": 0,
+        "cost_resource": null,
+        "description": "As penas se abrem e lançam luz contra a criatura adversária, causando 2 de dano."
+      },
+      "asset": "CARTAS/ARTES/01-048.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-048.png"
+    },
+    {
+      "id": "ALBATROZ-DO-TROVAO-01-049",
+      "collector_number": "01/049",
+      "edition_number": "01",
+      "card_number": "049",
+      "name": "Albatroz do Trovão",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Ar",
+      "rarity": "Incomum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 9,
+        "attack": 2
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Faísca",
+          "kind": "ativada",
+          "cost": 1,
+          "cost_resource": "Fagulhas",
+          "description": "Cause 2 de dano à ativa adversária e troque esta criatura por uma do seu banco."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "em_teste",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "base_attack": {
+        "name": "Asa de Chuva",
+        "damage": 2,
+        "cost": 0,
+        "cost_resource": null,
+        "description": "A ave rasga a tempestade e atinge a criatura adversária, causando 2 de dano."
+      },
+      "asset": "CARTAS/ARTES/01-049.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-049.png"
+    },
+    {
+      "id": "CERVO-DA-TORMENTA-01-050",
+      "collector_number": "01/050",
+      "edition_number": "01",
+      "card_number": "050",
+      "name": "Cervo da Tormenta",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Ar",
+      "rarity": "Incomum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 9,
+        "attack": 2
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Trovoada",
+          "kind": "ativada",
+          "cost": 2,
+          "cost_resource": "Fagulhas",
+          "description": "Cause 4 de dano à ativa adversária se ela tiver mais vida que esta criatura."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "em_teste",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "base_attack": {
+        "name": "Galhada Elétrica",
+        "damage": 2,
+        "cost": 0,
+        "cost_resource": null,
+        "description": "Um arco de luz salta dos chifres e atinge a criatura adversária, causando 2 de dano."
+      },
+      "asset": "CARTAS/ARTES/01-050.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-050.png"
+    },
+    {
+      "id": "VIBORA-DAS-DUNAS-01-051",
+      "collector_number": "01/051",
+      "edition_number": "01",
+      "card_number": "051",
+      "name": "Víbora das Dunas",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Terra",
+      "rarity": "Incomum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 8,
+        "attack": 2
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Emboscada",
+          "kind": "ativada",
+          "cost": 1,
+          "cost_resource": "Fagulhas",
+          "description": "Se esta criatura tiver até 4 de vida, cause 3 de dano à ativa adversária."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "em_teste",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "base_attack": {
+        "name": "Bote de Areia",
+        "damage": 2,
+        "cost": 0,
+        "cost_resource": null,
+        "description": "A víbora emerge da areia e morde a criatura adversária, causando 2 de dano."
+      },
+      "asset": "CARTAS/ARTES/01-051.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-051.png"
+    },
+    {
+      "id": "LOBO-DE-LAVA-01-052",
+      "collector_number": "01/052",
+      "edition_number": "01",
+      "card_number": "052",
+      "name": "Lobo de Lava",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Fogo",
+      "rarity": "Incomum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 9,
+        "attack": 2
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Matilha",
+          "kind": "ativada",
+          "cost": 1,
+          "cost_resource": "Fagulhas",
+          "description": "Se houver outra criatura de Fogo no seu banco, cause 3 de dano à ativa adversária."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "em_teste",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "base_attack": {
+        "name": "Presa em Brasa",
+        "damage": 2,
+        "cost": 0,
+        "cost_resource": null,
+        "description": "O lobo atravessa a lava e morde a criatura adversária, causando 2 de dano."
+      },
+      "asset": "CARTAS/ARTES/01-052.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-052.png"
+    },
+    {
+      "id": "LEAO-DA-ALVORADA-01-053",
+      "collector_number": "01/053",
+      "edition_number": "01",
+      "card_number": "053",
+      "name": "Leão da Alvorada",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Fogo",
+      "rarity": "Rara",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 10,
+        "attack": 2
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Juba de Fogo",
+          "kind": "ativada",
+          "cost": 2,
+          "cost_resource": "Fagulhas",
+          "description": "Cause 4 de dano à ativa adversária. Esta criatura sofre 1 de dano."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "em_teste",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "base_attack": {
+        "name": "Rugido Solar",
+        "damage": 2,
+        "cost": 0,
+        "cost_resource": null,
+        "description": "Uma onda de calor envolve a criatura adversária, causando 2 de dano."
+      },
+      "asset": "CARTAS/ARTES/01-053.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-053.png"
+    },
+    {
+      "id": "DRAGAO-DA-FENDA-01-054",
+      "collector_number": "01/054",
+      "edition_number": "01",
+      "card_number": "054",
+      "name": "Dragão da Fenda",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "criatura",
+      "element": "Arcano",
+      "rarity": "Rara",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {
+        "life": 10,
+        "attack": 2
+      },
+      "stats_status": "em_teste",
+      "abilities": [
+        {
+          "name": "Ruptura",
+          "kind": "ativada",
+          "cost": 3,
+          "cost_resource": "Fagulhas",
+          "description": "Cause 5 de dano à ativa adversária. Descarte 1 carta da sua mão."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "em_teste",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "base_attack": {
+        "name": "Sopro do Vazio",
+        "damage": 2,
+        "cost": 0,
+        "cost_resource": null,
+        "description": "O dragão abre uma fenda e envolve a criatura adversária, causando 2 de dano."
+      },
+      "asset": "CARTAS/ARTES/01-054.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-054.png"
+    },
+    {
+      "id": "FIO-DE-OURO-01-055",
+      "collector_number": "01/055",
+      "edition_number": "01",
+      "card_number": "055",
+      "name": "Fio de Ouro",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "tática",
+      "element": null,
+      "rarity": "Comum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {},
+      "stats_status": "nao_aplicavel",
+      "abilities": [
+        {
+          "name": "Fio de Ouro",
+          "kind": "efeito",
+          "cost": 1,
+          "cost_resource": "Fagulhas",
+          "description": "Cure 2 de vida de uma criatura do seu banco, sem ultrapassar a vida máxima.",
+          "resolution": "Descartar após o uso."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "em_teste",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "asset": "CARTAS/ARTES/01-055.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-055.png"
+    },
+    {
+      "id": "ESCUDO-DE-CRISTAL-01-056",
+      "collector_number": "01/056",
+      "edition_number": "01",
+      "card_number": "056",
+      "name": "Escudo de Cristal",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "tática",
+      "element": null,
+      "rarity": "Comum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {},
+      "stats_status": "nao_aplicavel",
+      "abilities": [
+        {
+          "name": "Escudo de Cristal",
+          "kind": "reativa",
+          "cost": 1,
+          "cost_resource": "Fagulhas",
+          "description": "Reduza em 2 o dano de um ataque recebido pela sua criatura ativa.",
+          "resolution": "Descartar após o uso.",
+          "timing": "reação durante ataque adversário"
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "em_teste",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "asset": "CARTAS/ARTES/01-056.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-056.png"
+    },
+    {
+      "id": "LAMINA-CURVA-01-057",
+      "collector_number": "01/057",
+      "edition_number": "01",
+      "card_number": "057",
+      "name": "Lâmina Curva",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "tática",
+      "element": null,
+      "rarity": "Comum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {},
+      "stats_status": "nao_aplicavel",
+      "abilities": [
+        {
+          "name": "Lâmina Curva",
+          "kind": "efeito",
+          "cost": 1,
+          "cost_resource": "Fagulhas",
+          "description": "O próximo ataque da sua criatura ativa causa mais 1 de dano. Compre 1 carta.",
+          "resolution": "Descartar após o uso."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "em_teste",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "asset": "CARTAS/ARTES/01-057.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-057.png"
+    },
+    {
+      "id": "AMPULHETA-VIOLETA-01-058",
+      "collector_number": "01/058",
+      "edition_number": "01",
+      "card_number": "058",
+      "name": "Ampulheta Violeta",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "tática",
+      "element": null,
+      "rarity": "Incomum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {},
+      "stats_status": "nao_aplicavel",
+      "abilities": [
+        {
+          "name": "Ampulheta Violeta",
+          "kind": "efeito",
+          "cost": 2,
+          "cost_resource": "Fagulhas",
+          "description": "Olhe as 3 cartas do topo do seu baralho. Pegue 1 e devolva as outras na ordem que quiser.",
+          "resolution": "Descartar após o uso."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "em_teste",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "asset": "CARTAS/ARTES/01-058.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-058.png"
+    },
+    {
+      "id": "ELIXIR-DO-BOSQUE-01-059",
+      "collector_number": "01/059",
+      "edition_number": "01",
+      "card_number": "059",
+      "name": "Elixir do Bosque",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "tática",
+      "element": null,
+      "rarity": "Incomum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {},
+      "stats_status": "nao_aplicavel",
+      "abilities": [
+        {
+          "name": "Elixir do Bosque",
+          "kind": "efeito",
+          "cost": 2,
+          "cost_resource": "Fagulhas",
+          "description": "Cure 2 de vida da sua criatura ativa e 1 de uma criatura do seu banco.",
+          "resolution": "Descartar após o uso."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "em_teste",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "asset": "CARTAS/ARTES/01-059.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-059.png"
+    },
+    {
+      "id": "LANCA-DOURADA-01-060",
+      "collector_number": "01/060",
+      "edition_number": "01",
+      "card_number": "060",
+      "name": "Lança Dourada",
+      "collection": "1ª Coleção",
+      "edition": "1ª Edição",
+      "type": "tática",
+      "element": null,
+      "rarity": "Incomum",
+      "rarity_symbol_source": "CARTAS/padrao_raridades.svg",
+      "stats": {},
+      "stats_status": "nao_aplicavel",
+      "abilities": [
+        {
+          "name": "Lança Dourada",
+          "kind": "efeito",
+          "cost": 2,
+          "cost_resource": "Fagulhas",
+          "description": "Cause 3 de dano à ativa adversária se ela tiver mais vida que a sua ativa.",
+          "resolution": "Descartar após o uso."
+        }
+      ],
+      "rarity_status": "provisorio",
+      "collector_number_status": "proposta_de_catalogacao",
+      "art_treatments": [],
+      "visual_variants": [],
+      "design_status": "em_teste",
+      "gameplay_status": "em_teste",
+      "booster": {
+        "enabled": true,
+        "collection": "1ª Coleção",
+        "maximum_treatment": "none",
+        "treatments": [
+          "none"
+        ]
+      },
+      "asset": "CARTAS/ARTES/01-060.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-060.png"
     }
   ]
 }
