@@ -22,7 +22,7 @@
 <body>
 <main>
   <header class="no-print">
-    <p class="label">FERRAMENTA DE PROTÓTIPO · 8+1</p>
+    <p class="label">FERRAMENTA DE PROTÓTIPO · 9 CARTAS</p>
     <h1>Gerador de Boosters</h1>
     <p class="sub">Gere boosters em lotes, confira as cartas sorteadas e imprima até nove cartas por folha A4, preenchendo as páginas em sequência sem reservar uma vaga por booster. O nome do jogo permanece em aberto; esta ferramenta não fixa identidade comercial nem probabilidades oficiais.</p>
   </header>
@@ -103,7 +103,7 @@
     <div class="tab-panel hidden" data-tab-panel="configuracao">
       <h3>Importar dados existentes</h3>
       <div class="grid"><div class="field"><label for="importCatalogEditor">Importar catálogo JSON</label><input id="importCatalogEditor" type="file" accept=".json,application/json"></div><div class="field"><label for="importConfigEditor">Importar configuração JSON</label><input id="importConfigEditor" type="file" accept=".json,application/json"></div><div class="field"><label for="importSparkEditor">Importar Fagulha JSON</label><input id="importSparkEditor" type="file" accept=".json,application/json"></div></div>
-      <h3 style="margin-top:20px">Fagulha garantida</h3>
+      <h3 style="margin-top:20px">Fagulha</h3>
     <div class="grid"><label class="editor-field"><span>ID</span><input id="sparkId" type="text"></label><label class="editor-field"><span>Nome</span><input id="sparkName" type="text"></label></div>
     <div class="actions"><button id="exportSparkBtn" class="secondary" type="button">Exportar Fagulha JSON</button></div>
     <h3 style="margin-top:20px">Distribuição padrão de raridade</h3>
@@ -120,9 +120,10 @@
     <div class="grid">
       <label class="field"><span>Coleção</span><select id="collection"><option value="">Todas as coleções habilitadas</option></select></label>
       <label class="field"><span>Quantidade de boosters</span><input id="amount" type="number" min="1" max="500" value="1"></label>
+      <label class="field"><span>Chance de substituir a Fagulha (%)</span><input id="replaceSparkPercent" type="number" min="0" max="100" step="any" required value="0"><small>Por booster, na geração e na simulação. A 9ª carta é sorteada entre as cartas-base disponíveis, com chances iguais e sem repetição. A prova fixa sempre inclui Fagulha.</small></label>
     </div>
     <div class="slot-editor" style="margin-top:14px">
-      <h3>Fagulha garantida</h3>
+      <h3>Fagulha</h3>
       <p class="note">O registro e a arte ficam salvos neste navegador. Não será necessário importar JSON novamente.</p>
       <div class="grid">
         <label class="field"><span>ID da Fagulha</span><input id="sparkIdInput" type="text" placeholder="Informe o ID já definido para a Fagulha"></label>
@@ -186,7 +187,7 @@
 
   <p class="footer no-print">Protótipo de ferramenta. Não altera o catálogo do jogo, não inventa cartas e não transforma probabilidades em decisões oficiais.</p>
 </main>
-<script type="module" src="./app.js?v=9cards"></script>
+<script type="module" src="./app.js?v=nona2"></script>
 <script type="module" src="./builder.js?v=9cards"></script>
 <script type="module" src="./tiragem.js?v=print-scale-103-1"></script>
 </body>

@@ -254,3 +254,18 @@ test("Prova fixa usa oito cartas habilitadas e uma Fagulha sem alterar o catálo
   assert.equal(JSON.stringify(catalogCards), before);
   assert.throws(() => generatePrintProof(catalogCards.filter(c => c.collector_number !== "01/006")), /01\/006/);
 });
+
+test("Nona posição respeita percentual, unicidade e totais", () => {
+  const config = { slots: [...catalogOptions.config.slots, catalogOptions.config.slots[0]], replaceSparkPercent: 100 };
+  const options = { ...catalogOptions, config };
+  const batch = generateBoosters(options, 2, { random: () => 0 });
+  assert.equal(batch.totalCollectibleCards, 18);
+  assert.equal(batch.totalGuaranteedSparkhas, 0);
+  assert.equal(new Set(batch.boosters[0].pulls.map(p => p.cardId)).size, 9);
+  assert.equal(batch.boosters[0].guaranteed, null);
+  assert.equal(simulateBoosters(options, 2, { random: () => 0 }).totalCollectibleCards, 18);
+  config.replaceSparkPercent = 0;
+  assert.equal(generateBooster(options).pulls.length, 8);
+  config.replaceSparkPercent = 101;
+  assert.throws(() => generateBooster(options), /chance/);
+});

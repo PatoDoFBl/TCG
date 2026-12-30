@@ -107,3 +107,5 @@ Depois abra `http://localhost:8000/ferramentas/gerador/`.
 - A interface ainda precisa de teste manual no navegador com catálogo real e impressora.
 
 Na interface, configurações antigas de sete slots recebem um slot inicial padrão sem tratamento. Os pesos dos sete slots existentes são mantidos. A prova fixa inclui 01/012 e uma Fagulha na nona posição.
+
+A chance experimental de substituir a Fagulha vale por lote e simulação, de 0% (padrão) a 100%. O sorteio é uniforme entre cartas-base elegíveis restantes da coleção. A prova de corte continua fixa. O controle não altera o arquivo de pesos.
