@@ -53,13 +53,13 @@ const TREATMENT_LEVELS = ["none", "foil", "full-art", "alternate-art", "secret-a
 const SUPPORTED_TREATMENTS = new Set([...TREATMENT_LEVELS, "reverse-holo"]);
 const RARITY_TREATMENT_CEILINGS = {"Comum":"foil","Incomum":"foil","Rara":"full-art","Épica":"alternate-art","Lendária":"secret-art"};
 
-// PROMO-001: tiragens numeradas não participam do sorteio, mesmo em catálogos antigos.
-export function isBoosterPromo(card) {
+// PROMO-001 reserva somente as Artes Secretas destas duas cartas.
+export function hasPromoSecret(card) {
   return ["01/001", "01/002"].includes(String(card?.collector_number ?? "").trim());
 }
 
 export function isBoosterEnabled(card) {
-  return card?.booster?.enabled === true && !isBoosterPromo(card);
+  return card?.booster?.enabled === true;
 }
 
 function normalizeCard(card) {
@@ -85,7 +85,9 @@ function normalizeCard(card) {
   const maximum = declaredMaximum ?? [...TREATMENT_LEVELS].reverse().find(level => declaredTreatments.includes(level)) ?? "none";
   assert(TREATMENT_LEVELS.includes(maximum),
     `Carta "${card.id}" declara maximum_treatment inválido: "${maximum}".`);
-  const effectiveMaximum = TREATMENT_LEVELS.indexOf(maximum) > ceilingIndex ? ceiling : maximum;
+  const rarityMaximum = TREATMENT_LEVELS.indexOf(maximum) > ceilingIndex ? ceiling : maximum;
+  const effectiveMaximum = hasPromoSecret(card) && rarityMaximum === "secret-art"
+    ? "alternate-art" : rarityMaximum;
   const allowedTreatments = declaredTreatments
     .filter(treatment => treatment === "reverse-holo" || TREATMENT_LEVELS.indexOf(treatment) <= TREATMENT_LEVELS.indexOf(effectiveMaximum));
   return {
