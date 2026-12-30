@@ -1,4 +1,4 @@
-import { generatePrintProof, isBoosterEnabled, generateBooster, generateBoosters, simulateBoosters } from "../../scripts/booster-generator.mjs?v=9cards";
+import { generatePrintProof, isBoosterEnabled, generateBooster, generateBoosters, simulateBoosters } from "../../scripts/booster-generator.mjs?v=nona2";
 import { createA4CardSheetLayout, paginateCards, PRINT_SCALE } from "../../scripts/print-sheet-layout.mjs";
 
 const $ = (id) => document.getElementById(id);
@@ -199,7 +199,7 @@ function renderBoosters(batch) {
   $("boosterResults").innerHTML = "";
   batch.boosters.forEach((booster, index) => {
     const card = document.createElement("article"); card.className = "booster";
-    const title = document.createElement("h3"); title.innerHTML = `<span>Booster ${index + 1}</span><span class="pill">8 + 1</span>`; card.append(title);
+    const title = document.createElement("h3"); title.innerHTML = `<span>Booster ${index + 1}</span><span class="pill">${booster.guaranteed ? "8 + 1" : "9 cartas"}</span>`; card.append(title);
     booster.pulls.forEach(pull => {
       const source = state.cards.find(item => item.id === pull.cardId);
       const row = document.createElement("div"); row.className = "pull";
@@ -207,14 +207,21 @@ function renderBoosters(batch) {
       if (src) { const img = document.createElement("img"); img.className = "thumb"; img.src = src; img.alt = pull.name; row.append(img); }
       const detail = document.createElement("div"); detail.innerHTML = `<strong>${escapeHtml(pull.name)}</strong><br><span class="note">${escapeHtml(pull.rarity)} · ${escapeHtml(pull.treatment)} · ${escapeHtml(pull.collectorNumber || "")}</span>`; row.append(detail); card.append(row);
     });
-    const spark = document.createElement("div"); spark.className = "pull";
-    if (state.sparkImage) { const img = document.createElement("img"); img.className = "thumb"; img.src = state.sparkImage; img.alt = booster.guaranteed.card.name; spark.append(img); }
-    const sparkName = document.createElement("strong"); sparkName.textContent = booster.guaranteed.card.name + " · Fagulha garantida"; spark.append(sparkName); card.append(spark);
+    if (booster.guaranteed) {
+      const spark = document.createElement("div"); spark.className = "pull";
+      if (state.sparkImage) { const img = document.createElement("img"); img.className = "thumb"; img.src = state.sparkImage; img.alt = booster.guaranteed.card.name; spark.append(img); }
+      const sparkName = document.createElement("strong"); sparkName.textContent = booster.guaranteed.card.name + " · recurso"; spark.append(sparkName); card.append(spark);
+    }
     $("boosterResults").append(card);
   });
 }
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+}
+function batchConfig() {
+  const input = $("replaceSparkPercent");
+  if (!input.checkValidity()) throw new Error("Informe uma porcentagem entre 0 e 100.");
+  return { ...state.config, replaceSparkPercent: input.valueAsNumber };
 }
 function generate(amount, proof = false) {
   $("sheets").innerHTML = "";
@@ -223,7 +230,7 @@ function generate(amount, proof = false) {
     const collection = $("collection").value.trim() || undefined;
     if (!state.cards) throw new Error("Carregue o catálogo primeiro.");
     if (!proof) readTreatmentControls();
-    const options = { cards: state.cards, config: state.config, sparkha: state.sparkha, collection };
+    const options = { cards: state.cards, config: proof ? state.config : batchConfig(), sparkha: state.sparkha, collection };
     const batch = proof ? generatePrintProof(state.cards, state.sparkha) : generateBoosters(options, amount);
     state.batch = batch;
     renderStats(batch); renderBoosters(batch);
@@ -266,11 +273,11 @@ function preparePrint() {
   if (!state.batch) return;
   const layout = createA4CardSheetLayout();
   const cards = state.batch.boosters.flatMap((booster, boosterIndex) => {
-    const pulls = [...booster.pulls, {
+    const pulls = booster.guaranteed ? [...booster.pulls, {
       name: booster.guaranteed.card.name,
       cardId: null,
       isSparkha: true
-    }];
+    }] : booster.pulls;
     return pulls.map((pull, cardIndex) => ({
       pull,
       boosterNumber: boosterIndex + 1,
@@ -418,8 +425,8 @@ $("applyConfigBtn").addEventListener("click", async () => {
 $("generateBtn").addEventListener("click", () => generate(Number($("amount").value)));
 $("simulateBtn").addEventListener("click", () => {
   try {
-    const result = simulateBoosters({ cards: state.cards, config: state.config, sparkha: state.sparkha, collection: $("collection").value || undefined }, 1000);
-    setStatus("Simulação de 1.000 boosters concluída. Cartas colecionáveis: " + result.totalCollectibleCards + ". Fagulhas garantidas: " + result.totalGuaranteedSparkhas + ". Distribuição de raridade: " + JSON.stringify(result.rarityCounts) + ". Tratamentos: " + JSON.stringify(result.treatmentCounts), "ok");
+    const result = simulateBoosters({ cards: state.cards, config: batchConfig(), sparkha: state.sparkha, collection: $("collection").value || undefined }, 1000);
+    setStatus("Simulação de 1.000 boosters concluída. Cartas colecionáveis: " + result.totalCollectibleCards + ". Fagulhas: " + result.totalGuaranteedSparkhas + ". Distribuição de raridade: " + JSON.stringify(result.rarityCounts) + ". Tratamentos: " + JSON.stringify(result.treatmentCounts), "ok");
   } catch (error) { setStatus(error.message, "error"); }
 });
 $("proofBtn").addEventListener("click", () => generate(1, true));
