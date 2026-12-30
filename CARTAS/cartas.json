@@ -380,7 +380,7 @@
       "collector_number_status": "proposta_de_catalogacao",
       "art_treatments": [],
       "visual_variants": [],
-      "design_status": "sem_arte_final",
+      "design_status": "referencia_visual_aprovada",
       "gameplay_status": "em_teste",
       "booster": {
         "enabled": true,
@@ -396,7 +396,9 @@
         "cost": 0,
         "cost_resource": null,
         "description": "A Enguia libera uma descarga elétrica por suas escamas prismáticas, atingindo a criatura adversária e causando 2 de dano."
-      }
+      },
+      "asset": "CARTAS/ARTES/01-006.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-006.png"
     },
     {
       "id": "CORREDORA-DE-BRUMA-01-007",
@@ -428,7 +430,7 @@
       "collector_number_status": "proposta_de_catalogacao",
       "art_treatments": [],
       "visual_variants": [],
-      "design_status": "sem_arte_final",
+      "design_status": "referencia_visual_aprovada",
       "gameplay_status": "em_teste",
       "booster": {
         "enabled": true,
@@ -444,7 +446,9 @@
         "cost": 0,
         "cost_resource": null,
         "description": "A Corredora avança em alta velocidade e cria um corte de vento ao passar pela criatura adversária, causando 3 de dano."
-      }
+      },
+      "asset": "CARTAS/ARTES/01-007.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-007.png"
     },
     {
       "id": "GARGULA-DE-GRANIZO-01-008",
@@ -476,7 +480,7 @@
       "collector_number_status": "proposta_de_catalogacao",
       "art_treatments": [],
       "visual_variants": [],
-      "design_status": "sem_arte_final",
+      "design_status": "referencia_visual_aprovada",
       "gameplay_status": "em_teste",
       "booster": {
         "enabled": true,
@@ -492,7 +496,9 @@
         "cost": 0,
         "cost_resource": null,
         "description": "A Gárgula mergulha dos céus envolta por granizo, atingindo a criatura adversária com o impacto e causando 3 de dano."
-      }
+      },
+      "asset": "CARTAS/ARTES/01-008.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-008.png"
     },
     {
       "id": "ORACULO-DAS-MARES-01-009",
@@ -525,7 +531,7 @@
       "collector_number_status": "proposta_de_catalogacao",
       "art_treatments": [],
       "visual_variants": [],
-      "design_status": "sem_arte_final",
+      "design_status": "referencia_visual_aprovada",
       "gameplay_status": "em_teste",
       "booster": {
         "enabled": true,
@@ -541,7 +547,9 @@
         "cost": 0,
         "cost_resource": null,
         "description": "O Oráculo dispara um jato de água comprimida contra a criatura adversária, causando 2 de dano."
-      }
+      },
+      "asset": "CARTAS/ARTES/01-009.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-009.png"
     },
     {
       "id": "RAJADA-CORTANTE-01-010",
@@ -571,7 +579,7 @@
       "collector_number_status": "proposta_de_catalogacao",
       "art_treatments": [],
       "visual_variants": [],
-      "design_status": "sem_arte_final",
+      "design_status": "referencia_visual_aprovada",
       "gameplay_status": "em_teste",
       "booster": {
         "enabled": true,
@@ -580,7 +588,9 @@
         "treatments": [
           "none"
         ]
-      }
+      },
+      "asset": "CARTAS/ARTES/01-010.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-010.png"
     },
     {
       "id": "ESTILHACO-ARCANO-01-011",
@@ -610,7 +620,7 @@
       "collector_number_status": "proposta_de_catalogacao",
       "art_treatments": [],
       "visual_variants": [],
-      "design_status": "sem_arte_final",
+      "design_status": "referencia_visual_aprovada",
       "gameplay_status": "em_teste",
       "booster": {
         "enabled": true,
@@ -619,7 +629,9 @@
         "treatments": [
           "none"
         ]
-      }
+      },
+      "asset": "CARTAS/ARTES/01-011.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-011.png"
     },
     {
       "id": "MANTO-DE-NEVOA-01-012",
@@ -650,7 +662,7 @@
       "collector_number_status": "proposta_de_catalogacao",
       "art_treatments": [],
       "visual_variants": [],
-      "design_status": "sem_arte_final",
+      "design_status": "referencia_visual_aprovada",
       "gameplay_status": "em_teste",
       "booster": {
         "enabled": true,
@@ -659,7 +671,9 @@
         "treatments": [
           "none"
         ]
-      }
+      },
+      "asset": "CARTAS/ARTES/01-012.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-012.png"
     },
     {
       "id": "CRISTAL-DE-REPARO-01-013",
@@ -680,14 +694,16 @@
       "collector_number_status": "proposta_de_catalogacao",
       "art_treatments": [],
       "visual_variants": [],
-      "design_status": "sem_arte_final",
+      "design_status": "referencia_visual_aprovada",
       "gameplay_status": "incompleto_aguardando_efeito_e_custo",
       "booster": {
         "enabled": false,
         "collection": "1ª Coleção",
         "maximum_treatment": "",
         "treatments": []
-      }
+      },
+      "asset": "CARTAS/ARTES/01-013.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-013.png"
     },
     {
       "id": "CERVO-DAS-RAIZES-01-014",
@@ -712,7 +728,7 @@
       "collector_number_status": "aprovado",
       "art_treatments": [],
       "visual_variants": [],
-      "design_status": "conceito_aprovado_arte_pendente",
+      "design_status": "referencia_visual_aprovada",
       "gameplay_status": "APROVADO",
       "description": "Uma criatura serena dos bosques antigos, com galhadas entrelaçadas a raízes e folhas minerais. Sua presença faz a vegetação crescer ao redor.",
       "flavor_text": "Onde seus cascos tocam a terra, a floresta desperta.",
@@ -731,7 +747,9 @@
         "treatments": []
       },
       "approval_status": "APROVADO",
-      "booster_status": "pendente_de_arte_e_configuracao_de_colecao"
+      "booster_status": "pendente_de_arte_e_configuracao_de_colecao",
+      "asset": "CARTAS/ARTES/01-014.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-014.png"
     },
     {
       "id": "NUCLEO-ERRANTE-01-015",
@@ -764,7 +782,7 @@
       "collector_number_status": "proposta_de_catalogacao",
       "art_treatments": [],
       "visual_variants": [],
-      "design_status": "sem_arte_final",
+      "design_status": "referencia_visual_aprovada",
       "gameplay_status": "proposta",
       "booster": {
         "enabled": false,
@@ -778,7 +796,9 @@
         "cost": 0,
         "cost_resource": null,
         "description": "O Núcleo libera um pulso de energia arcana concentrada, atingindo a criatura adversária e causando 2 de dano."
-      }
+      },
+      "asset": "CARTAS/ARTES/01-015.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-015.png"
     },
     {
       "id": "BRASEIRO-ANCESTRAL-01-016",
@@ -811,7 +831,7 @@
       "collector_number_status": "proposta_de_catalogacao",
       "art_treatments": [],
       "visual_variants": [],
-      "design_status": "sem_arte_final",
+      "design_status": "referencia_visual_aprovada",
       "gameplay_status": "proposta",
       "booster": {
         "enabled": false,
@@ -825,7 +845,9 @@
         "cost": 0,
         "cost_resource": null,
         "description": "O Braseiro desfere um golpe envolto em chamas, atingindo a criatura adversária e causando 2 de dano."
-      }
+      },
+      "asset": "CARTAS/ARTES/01-016.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-016.png"
     },
     {
       "id": "CONCHA-DO-VAZIO-01-017",
@@ -858,7 +880,7 @@
       "collector_number_status": "proposta_de_catalogacao",
       "art_treatments": [],
       "visual_variants": [],
-      "design_status": "sem_arte_final",
+      "design_status": "referencia_visual_aprovada",
       "gameplay_status": "proposta",
       "booster": {
         "enabled": false,
@@ -872,7 +894,9 @@
         "cost": 0,
         "cost_resource": null,
         "description": "A Concha libera uma onda de água acumulada em seu interior, atingindo a criatura adversária e causando 1 de dano."
-      }
+      },
+      "asset": "CARTAS/ARTES/01-017.png",
+      "image_url": "https://raw.githubusercontent.com/PatoDoFBl/TCG/main/CARTAS/ARTES/01-017.png"
     }
   ]
 }
