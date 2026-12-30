@@ -20,6 +20,7 @@
 .back-sheet::before{content:"↑  TOPO · VERSO";top:4.2mm}
 @media print{#results,.print-label{display:none!important}#sheets > .sheet{break-inside:avoid;page-break-inside:avoid}}
   </style>
+<style id="feedGuideStyle"></style>
 </head>
 <body>
 <main>
@@ -161,6 +162,8 @@
     </div>
     <fieldset class="no-print" style="margin:16px 0;padding:14px;border:1px solid #64748b;border-radius:10px">
       <legend>Calibração do verso · A4</legend>
+      <label class="field">Borda que fica no alto ao reinserir<select id="feedEdge"><option value="bottom">Inferior da frente · oposta ao TOPO (Epson L4160 em teste)</option><option value="top">Superior da frente · junto ao TOPO</option></select></label>
+      <p class="note">Deixe a face em branco voltada para você. A borda marcada fica no alto e entra por último. Confirme na sulfite. Esta opção muda só a legenda.</p>
       <p class="note">Olhe diretamente para o verso com a seta no topo. X positivo move para a direita e negativo para a esquerda. Y positivo move para baixo e negativo para cima. Valores em mm no PDF, de −3 a +3.</p>
       <div class="actions">
         <label class="field">X · horizontal<input id="backX" type="number" min="-3" max="3" step="0.1" value="0" required></label>
@@ -190,7 +193,7 @@
     <h2>3. Resultado do lote</h2>
     <div id="stats" class="stats"></div>
     <div id="boosterResults" class="booster-grid" style="margin-top:16px"></div>
-    <details class="note no-print"><summary>Duplex manual · como recolocar a folha</summary><p>A seta indica o topo da página. A borda que entra primeiro depende da impressora. Teste uma folha de sulfite antes de usar o Opaline.</p><ol><li>Na bandeja, marque a lápis um X na face visível, junto à borda que entra primeiro. Imprima só a página 1, em A4 a 100%, com duplex automático desligado.</li><li>Se o X saiu na face impressa, recoloque a folha com a face em branco visível. Se saiu na face em branco, deixe a frente impressa visível.</li><li>Se o X ficou na borda da seta FRENTE, insira essa borda primeiro. Caso contrário, insira a borda oposta primeiro. Imprima só a página 2.</li><li>Vire pela borda longa. As duas setas devem apontar para a mesma borda física, em faces opostas. Anote a posição que funcionou e repita uma folha por vez.</li></ol></details>
+    <details class="note no-print"><summary>Duplex manual · como recolocar a folha</summary><p>Teste uma folha de sulfite antes de usar o Opaline.</p><p><strong>Epson L4160 · orientação em teste.</strong> Ao recolocar a folha no alimentador traseiro, mantenha a borda marcada “ESTE LADO PARA CIMA” fora do alimentador, no alto. A borda oposta entra primeiro. A face em branco fica voltada para você. A seta TOPO serve para medir o alinhamento. Se a sulfite indicar o contrário, altere a borda na calibração e salve.</p><ol><li>Na bandeja, marque a lápis um X na face visível, junto à borda que entra primeiro. Imprima só a página 1, em A4 a 100%, com duplex automático desligado.</li><li>Se o X saiu na face impressa, recoloque a folha com a face em branco visível. Se saiu na face em branco, deixe a frente impressa visível.</li><li>Se o X ficou na borda da seta FRENTE, insira essa borda primeiro. Caso contrário, insira a borda oposta primeiro. Imprima só a página 2.</li><li>Vire pela borda longa. As duas setas devem apontar para a mesma borda física, em faces opostas. Anote a posição que funcionou e repita uma folha por vez.</li></ol></details>
     <div class="actions no-print"><button id="preparePrint" class="secondary">Preparar folha de impressão</button><button id="printBtn" disabled>Selecionar impressora / imprimir</button></div><p class="note no-print">Ao clicar, abrirá a janela de impressão do navegador. Em “Destino” ou “Impressora”, escolha sua impressora local ou da gráfica; também é possível selecionar “Salvar como PDF”. O app não consegue listar impressoras diretamente.</p>
     <p class="note no-print">A impressão usa A4 retrato e compensa automaticamente a redução validada de 3%: as cartas são ampliadas 3,093% somente na saída impressa, preservando o padrão nominal de 63 × 88 mm. Mantenha a escala do aplicativo em 100% / Tamanho real e não aplique outra ampliação. A frente e o verso ocupam as nove posições.</p>
   </section>
@@ -204,8 +207,8 @@
 
   <p class="footer no-print">Protótipo de ferramenta. Não altera o catálogo do jogo, não inventa cartas e não transforma probabilidades em decisões oficiais.</p>
 </main>
-<script type="module" src="./app.js?v=duplex4"></script>
+<script type="module" src="./app.js?v=borda5"></script>
 <script type="module" src="./builder.js?v=9cards"></script>
-<script type="module" src="./tiragem.js?v=duplex4"></script>
+<script type="module" src="./tiragem.js?v=borda5"></script>
 </body>
 </html>
