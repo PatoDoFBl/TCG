@@ -1,4 +1,4 @@
-import { backShift, feedGuideCss } from "./calibracao.js?v=borda5";
+import { backShift, feedGuideCss } from "./calibracao.js?v=registro6";
 // Tiragens promocionais numeradas — independente do catálogo de boosters.
 import { parsePromoNumbers, promoArtworkIdentifier, parsePromoArtworkFilename, hasCompletePromoArtwork } from "../../scripts/promo-run-validation.mjs";
 import { PRINT_SCALE, PRINT_CARD_WIDTH_MM, PRINT_CARD_HEIGHT_MM } from "../../scripts/print-sheet-layout.mjs";
