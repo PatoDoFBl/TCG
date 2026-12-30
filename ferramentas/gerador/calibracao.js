@@ -3,6 +3,14 @@ import { PRINT_CARD_WIDTH_MM as w, PRINT_CARD_HEIGHT_MM as h } from "../../scrip
 const key = "tcg-duplex-mm-v1";
 const zero = { x: 0, y: 0 };
 let applied = zero;
+const feedLabel = "ESTE LADO PARA CIMA · Face em branco voltada para você";
+const topGuide = "↑ TOPO · FRENTE     |     " + feedLabel;
+
+export function feedGuideCss() {
+  const front = ".sheet:not(.back-sheet)";
+  if (applied.edge === "top") return front + '::before{content:"' + topGuide + '"}';
+  return front + '::after{content:"' + feedLabel + '";position:absolute;left:0;bottom:4.2mm;width:100%;height:3mm;text-align:center;font:bold 8pt/3mm Arial,sans-serif;color:#111;white-space:nowrap}';
+}
 
 export function validOffset(p) {
   return [p?.x, p?.y].every(n => Number.isFinite(n) && Math.abs(n) <= 3 && Number(n.toFixed(1)) === n);
@@ -26,9 +34,9 @@ export function alignmentHtml(p) {
     }
   }
   const page = back => `<section><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297">
-    <text x="105" y="6.7" font-size="3" font-weight="bold">↑ TOPO · ${back ? "VERSO" : "FRENTE"}</text>
+    <text x="105" y="6.7" font-size="3" font-weight="bold">${back ? "↑ TOPO · VERSO" : p.edge === "top" ? topGuide : "↑ TOPO · FRENTE"}</text>
     <g fill="none" stroke="black" stroke-width=".12" transform="translate(${back ? p.x : 0} ${back ? p.y : 0})">${grid}</g>
-    <text x="105" y="292" font-size="2.6">${back ? "Verso em mm · X " + p.x + " · Y " + p.y : "Prova de registro · A4 · 100% · sem ajuste à página"}</text>
+    <text x="105" y="292" font-size="2.9" font-weight="bold">${back ? "Verso em mm · X " + p.x + " · Y " + p.y : p.edge === "top" ? "Prova de registro · A4 · 100%" : feedLabel}</text>
   </svg></section>`;
   return `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>TCG · Prova de registro</title>
     <style>@page{size:A4 portrait;margin:0}body{margin:0;font:14px Arial}section,svg{display:block;width:210mm;height:297mm}
@@ -44,6 +52,8 @@ export function setupCalibration() {
   const x = el("backX"), y = el("backY"), msg = el("duplexStatus");
   function show(p, status) {
     applied = p;
+    el("feedEdge").value = p.edge === "top" ? "top" : "bottom";
+    el("feedGuideStyle").textContent = feedGuideCss();
     x.value = p.x;
     y.value = p.y;
     document.documentElement.style.setProperty("--back-shift", backShift());
@@ -54,7 +64,7 @@ export function setupCalibration() {
     show(validOffset(stored) ? stored : zero, "Perfil ativo");
   } catch { show(zero, "Perfil local indisponível"); }
   function save(reset) {
-    const p = reset ? zero : { x: x.valueAsNumber, y: y.valueAsNumber };
+    const p = reset ? zero : { x: x.valueAsNumber, y: y.valueAsNumber, edge: el("feedEdge").value };
     if (!validOffset(p)) {
       msg.textContent = "Informe X e Y de −3 a +3 mm com até uma casa decimal. O perfil anterior continua ativo.";
       return false;
@@ -66,7 +76,7 @@ export function setupCalibration() {
     } catch { show(p, "Aplicado apenas nesta aba. Armazenamento indisponível"); }
     return true;
   }
-  for (const input of [x,y]) input.addEventListener("input", () => {
+  for (const input of [x,y,el("feedEdge")]) input.addEventListener("input", () => {
     msg.textContent = "Alteração pendente. Salve para aplicar aos lotes.";
   });
   el("saveOffset").onclick = () => save(false);
