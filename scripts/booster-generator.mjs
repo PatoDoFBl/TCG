@@ -129,22 +129,47 @@ export function generateBooster({ cards, config, sparkha, collection, random = M
   const selectedIds = new Set();
   const pulls = [];
 
-  for (let index = 0; index < config.slots.length; index += 1) {
+  // No protótipo, reserve primeiro os acabamentos escassos do fim do pacote.
+  const compatible = config.availableOnly === true;
+  const order = Array.from(config.slots.keys());
+  if (compatible) order.reverse();
+  for (const index of order) {
     const slotConfig = config.slots[index];
     const slotNumber = index + 1;
     assert(slotConfig && typeof slotConfig === "object",
       `Configuração inválida no slot ${slotNumber}.`);
 
-    const rarity = weightedChoice(slotConfig.rarityWeights, random,
-      `Slot ${slotNumber} / raridades`);
+    let rarityWeights = slotConfig.rarityWeights;
     const disabledTreatments = new Set(config.disabledTreatments ?? []);
     const rawTreatmentWeights = slotConfig.treatmentWeights ?? { none: 1 };
-    const treatmentWeights = Object.fromEntries(Object.entries(rawTreatmentWeights).filter(([name]) => !disabledTreatments.has(name)));
+    let treatmentWeights = Object.fromEntries(Object.entries(rawTreatmentWeights).filter(([name]) => !disabledTreatments.has(name)));
     assert(Object.keys(treatmentWeights).length > 0,
       `Slot ${slotNumber} / tratamentos: nenhum tratamento ativo após as exclusões globais. Habilite ao menos um tratamento para continuar.`);
     for (const treatmentName of Object.keys(treatmentWeights)) {
       assert(SUPPORTED_TREATMENTS.has(treatmentName),
         `Slot ${slotNumber}: tratamento desconhecido "${treatmentName}".`);
+    }
+    let pool;
+    if (compatible) {
+      validateWeights(rarityWeights, "Raridades do slot " + slotNumber);
+      validateWeights(treatmentWeights, "Tratamentos do slot " + slotNumber);
+      pool = normalizedCards.filter(card => card.booster.enabled &&
+        !selectedIds.has(card.id) &&
+        (collection === undefined || card.booster.collection === collection) &&
+        card.booster.treatments.some(t => treatmentWeights[t] > 0));
+      const available = new Set(pool.map(card => card.rarity));
+      rarityWeights = Object.fromEntries(Object.entries(rarityWeights)
+        .filter(([rarity, weight]) => weight > 0 && available.has(rarity)));
+      assert(Object.keys(rarityWeights).length,
+        "Não há cartas elegíveis para o slot " + slotNumber +
+        " com os pesos e tratamentos ativos. Confira a coleção e os acabamentos.");
+    }
+    const rarity = weightedChoice(rarityWeights, random, `Slot ${slotNumber} / raridades`);
+    if (compatible) {
+      const treatments = new Set(pool.filter(card => card.rarity === rarity)
+        .flatMap(card => card.booster.treatments));
+      treatmentWeights = Object.fromEntries(Object.entries(treatmentWeights)
+        .filter(([key]) => treatments.has(key)));
     }
     const treatment = weightedChoice(
       treatmentWeights,
@@ -175,6 +200,7 @@ export function generateBooster({ cards, config, sparkha, collection, random = M
     });
   }
 
+  if (compatible) pulls.reverse();
   const chance = config.replaceSparkPercent ?? 0;
   assert(Number.isFinite(chance) && chance >= 0 && chance <= 100,
     "A chance de substituir a Fagulha deve estar entre 0 e 100%.");
