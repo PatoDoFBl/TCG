@@ -92,3 +92,14 @@ Execute `python3 scripts/combate_beta.py` com Python 3. A primeira comparação 
 | 100 partidas embaralhadas | 32 | 56 | 60 | 20 |
 
 Todas chegaram ao quinto ponto. O maior saldo observado nos times antigos foi 21. Os saldos dependem da política automatizada e não determinam as probabilidades dos boosters. A vantagem de iniciativa precisa de teste adicional. Não extrapole esses resultados para baralhos completos.
+
+## Combate 03
+
+**[EM TESTE]** Substitui o ensaio 02 para comparação. O simulador anterior tratava Estocada como ação principal. Desconsidere os resultados anteriores para balanceamento. Mantenha as condições do ensaio 02 com os ajustes da seção 8 e troque 01/021 por 01/026 entre os times.
+
+- A — 025, 026, 052, 033, 020 da edição 01.
+- B — 032, 039, 053, 035, 021 da edição 01.
+
+Com os times de 02 e Estocada corrigida, quem abre venceu 16.733 de 28.800 sem teto e 16.760 com teto de sete. Com teto, pular o primeiro ganho deu 16.058, dar uma Fagulha inicial ao segundo deu 15.807 e proteger a abertura deu 15.004. Cada alternativa foi testada separadamente. O teto facilita a contagem física. O pico anterior era 23.
+
+Após escolher a troca entre 25 alternativas em 300 pares por troca (semente 121), execute `python scripts/combate_beta.py --todas` para conferir as 120 × 120 ordens dos novos times com ambos os iniciantes. A venceu 14.228, quem abriu venceu 14.600 e todas terminaram entre 29 e 59 turnos. Sem argumentos, o teste rápido cobre 50 rotações e 100 partidas com semente 2027. A política é fixa e os resultados só descrevem essas dez criaturas.

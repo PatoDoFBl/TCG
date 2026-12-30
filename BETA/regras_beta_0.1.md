@@ -87,6 +87,11 @@ Exemplos:
 
 ## 8. Combate e tipos
 
+**[EM TESTE]** No [Combate 03](registro_de_testes.md#combate-03), cada jogador começa com zero Fagulhas e ganha uma no início do próprio turno até acumular sete. Somente no primeiro turno da partida, reduza o dano da ação ofensiva em 1, mantendo o mínimo de 1. Isso inclui poder direto e não reduz dano próprio.
+
+Estocada é reação a ataque base, antes do dano, com vida cheia e pagamento de duas Fagulhas. Se os quatro pontos de dano derrotarem o atacante, cancele o ataque, pontue a derrota e promova a próxima criatura se a partida continuar. Poder direto não abre essa janela.
+
+
 **[EM TESTE] Dano mínimo do ataque base.** Se o dano do ataque base for positivo antes das reduções e prevenções, aplique todas elas e garanta ao menos 1 de dano no total. Um ataque de 2 com redução de 2 causa 1. Um ataque de 1 com redução de 2 também causa 1. Não aumente um dano originalmente zero. O piso não se aplica a dano de poderes, dano próprio ou cura.
 
 Reagir é opcional. O defensor pode guardar Fagulhas quando a redução não faria diferença. Uma reação com outro efeito mantém esse efeito se o jogador pagar seu custo e cumprir os requisitos da carta.
