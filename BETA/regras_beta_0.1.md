@@ -87,6 +87,12 @@ Exemplos:
 
 ## 8. Combate e tipos
 
+**[EM TESTE] Dano mínimo do ataque base.** Se o dano do ataque base for positivo antes das reduções e prevenções, aplique todas elas e garanta ao menos 1 de dano no total. Um ataque de 2 com redução de 2 causa 1. Um ataque de 1 com redução de 2 também causa 1. Não aumente um dano originalmente zero. O piso não se aplica a dano de poderes, dano próprio ou cura.
+
+Reagir é opcional. O defensor pode guardar Fagulhas quando a redução não faria diferença. Uma reação com outro efeito mantém esse efeito se o jogador pagar seu custo e cumprir os requisitos da carta.
+
+Veja o [teste de regressão e os times de mesa](registro_de_testes.md#combate-02).
+
 **[HIPÓTESE]** A vantagem e desvantagem de tipos pode modificar o dano. Valores a comparar:
 - Vantagem: +1 de dano.
 - Desvantagem: -1 de dano.
