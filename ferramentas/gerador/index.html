@@ -22,7 +22,7 @@
 <body>
 <main>
   <header class="no-print">
-    <p class="label">FERRAMENTA DE PROTÓTIPO · 7+1</p>
+    <p class="label">FERRAMENTA DE PROTÓTIPO · 8+1</p>
     <h1>Gerador de Boosters</h1>
     <p class="sub">Gere boosters em lotes, confira as cartas sorteadas e imprima até nove cartas por folha A4, preenchendo as páginas em sequência sem reservar uma vaga por booster. O nome do jogo permanece em aberto; esta ferramenta não fixa identidade comercial nem probabilidades oficiais.</p>
   </header>
@@ -156,12 +156,12 @@
       <button id="simulateBtn" class="secondary" disabled type="button">Simular 1.000</button>
     </div>
     <button id="proofBtn" type="button">Preparar prova de corte A4</button>
-    <p>7 cartas fixas + 1 Fagulha. Use duplex pela borda longa. A prova substitui o lote na prévia e mantém as probabilidades configuradas.</p>
+    <p>8 cartas fixas + 1 Fagulha. Use duplex pela borda longa. A prova substitui o lote na prévia e mantém as probabilidades configuradas.</p>
     <div id="status" class="status">Buscando catálogo e configuração do projeto…</div>
     <details style="margin-top:12px">
       <summary class="note" style="cursor:pointer">Configuração avançada: importar pesos personalizados (opcional)</summary>
       <div class="field" style="margin-top:10px">
-        <label for="configFile">Arquivo de configuração dos sete slots (.json)</label>
+        <label for="configFile">Arquivo de configuração dos oito slots (.json)</label>
         <input id="configFile" type="file" accept=".json,application/json">
         <span class="note">Use somente se quiser substituir a distribuição de teste carregada automaticamente. A importação não altera o catálogo nem aprova odds.</span>
       </div>
@@ -174,11 +174,11 @@
     <div id="stats" class="stats"></div>
     <div id="boosterResults" class="booster-grid" style="margin-top:16px"></div>
     <div class="actions no-print"><button id="preparePrint" class="secondary">Preparar folha de impressão</button><button id="printBtn" disabled>Selecionar impressora / imprimir</button></div><p class="note no-print">Ao clicar, abrirá a janela de impressão do navegador. Em “Destino” ou “Impressora”, escolha sua impressora local ou da gráfica; também é possível selecionar “Salvar como PDF”. O app não consegue listar impressoras diretamente.</p>
-    <p class="note no-print">A impressão usa A4 retrato e compensa automaticamente a redução validada de 3%: as cartas são ampliadas 3,093% somente na saída impressa, preservando o padrão nominal de 63 × 88 mm. Mantenha a escala do aplicativo em 100% / Tamanho real e não aplique outra ampliação. O booster tem oito cartas; a nona posição fica livre. A página de verso repete o dorso nas mesmas oito posições usadas na frente.</p>
+    <p class="note no-print">A impressão usa A4 retrato e compensa automaticamente a redução validada de 3%: as cartas são ampliadas 3,093% somente na saída impressa, preservando o padrão nominal de 63 × 88 mm. Mantenha a escala do aplicativo em 100% / Tamanho real e não aplique outra ampliação. A frente e o verso ocupam as nove posições.</p>
   </section>
 
   <section id="printArea" class="print-area hidden">
-    <div class="no-print"><h2>Prévia de impressão</h2><p class="note">Cada folha contém um booster em oito das nove posições. A primeira página é a frente; a segunda é o verso correspondente, com a nona posição também vazia na frente. A impressão duplex depende da opção de virada da sua impressora.</p></div>
+    <div class="no-print"><h2>Prévia de impressão</h2><p class="note">Cada booster ocupa nove posições na frente e no verso. A impressão duplex depende da opção de virada da sua impressora.</p></div>
     <div id="sheets"></div>
   </section>
 
@@ -186,8 +186,8 @@
 
   <p class="footer no-print">Protótipo de ferramenta. Não altera o catálogo do jogo, não inventa cartas e não transforma probabilidades em decisões oficiais.</p>
 </main>
-<script type="module" src="./app.js?v=print-scale-103-1"></script>
-<script type="module" src="./builder.js?v=simplified-inputs-1"></script>
+<script type="module" src="./app.js?v=9cards"></script>
+<script type="module" src="./builder.js?v=9cards"></script>
 <script type="module" src="./tiragem.js?v=print-scale-103-1"></script>
 </body>
 </html>

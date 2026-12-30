@@ -1,6 +1,6 @@
 # Interface do Gerador de Boosters
 
-**Status: PROPOSTA TÉCNICA / EM TESTE.** Interface experimental para o gerador 7+1. Não fixa odds oficiais nem altera o catálogo.
+**Status: PROPOSTA TÉCNICA / EM TESTE.** Interface experimental para o gerador 8+1. Não fixa odds oficiais nem altera o catálogo.
 
 ## Editor visual
 
@@ -34,7 +34,7 @@ A aba **Cadastro de cartas** exibe a lista de cartas em ordem crescente do códi
 - Para gravar no GitHub, crie um token fine-grained com acesso restrito ao repositório `PatoDoFBl/TCG` e permissão **Contents: Read and write**. O painel do site mostra o passo a passo completo. O token é usado pelo navegador para chamar a API do GitHub; não o compartilhe e evite usar a ferramenta em computadores públicos.
 - Antes de salvar, o editor compara o SHA do catálogo remoto com o SHA carregado. Se o arquivo mudou durante a edição, a gravação é bloqueada para evitar sobrescrever atualizações recentes.
 - A integração grava no branch escolhido (padrão `main`) por commits da API do GitHub. Cada imagem nova/alterada é enviada antes do JSON; se o envio de uma imagem falhar, o catálogo JSON não é atualizado.
-- O gerador exige sete cartas colecionáveis distintas para cada booster.
+- O gerador exige oito cartas colecionáveis distintas para cada booster.
 - Se faltar carta elegível para uma combinação sorteada, o booster falha com mensagem explícita; não troca raridade ou tratamento silenciosamente.
 - A Fagulha é fornecida separadamente e ocupa o oitavo espaço garantido.
 - Não use dados fictícios como se fossem cartas reais do catálogo.
@@ -82,7 +82,7 @@ Depois abra `http://localhost:8000/ferramentas/gerador/`.
      }
    }
    ```
-2. **Configuração:** objeto com sete slots. Cada slot tem `rarityWeights` e `treatmentWeights`.
+2. **Configuração:** objeto com oito slots. Cada slot tem `rarityWeights` e `treatmentWeights`.
 3. **Fagulha:** objeto separado com `id` e `name`; a raridade e os tratamentos dela são independentes das sete cartas colecionáveis.
 4. **Artes:** arquivos de imagem cujo nome corresponda ao ID, número de colecionador ou nome da carta. Arte da Fagulha e dorso são selecionados separadamente.
 
@@ -94,7 +94,7 @@ Depois abra `http://localhost:8000/ferramentas/gerador/`.
 - Exibir cada booster e resumo agregado de raridades/tratamentos.
 - Simular 1.000 boosters.
 - Vincular imagens por nome de arquivo.
-- Pré-visualizar folhas A4: 2 colunas × 4 linhas, cartas 63 × 88 mm giradas em 90° (caixas de 88 × 63 mm), espaçamento de 2 mm.
+- Pré-visualizar folhas A4 com nove cartas de 63 × 88 mm em grade 3 × 3.
 - Preparar páginas de frente e verso e abrir diálogo de impressão / salvar PDF.
 
 ## Limites conhecidos
@@ -103,5 +103,7 @@ Depois abra `http://localhost:8000/ferramentas/gerador/`.
 - A elegibilidade de tratamentos e prompts especiais segue a regra imutável **VIS-001**, registrada em `DECISOES.md` e detalhada em `CARTAS/protocolo_de_cartas.md`: Comum/Incomum até Foil; Rara até Full Art; Épica até Alt Art; Lendária até Arte Secreta. A interface oculta e bloqueia opções acima do teto; nenhuma ferramenta ou agente pode criar exceções. Só uma ordem direta e explícita do proprietário pode alterar a regra.
 - O rascunho do editor fica somente no IndexedDB deste navegador; exporte os JSONs para backup. O espaço disponível depende do navegador e do dispositivo.
 - A folha é um protótipo de imposição. Margens físicas, sangria, marcas de corte, perfil de cor e alinhamento duplex ainda exigem validação.
-- O verso selecionado é repetido nas oito posições. Faça prova em papel comum antes de imprimir cartas finais.
+- O verso selecionado é repetido nas nove posições. Faça prova em papel comum antes de imprimir cartas finais.
 - A interface ainda precisa de teste manual no navegador com catálogo real e impressora.
+
+Na interface, configurações antigas de sete slots recebem um slot inicial padrão sem tratamento. Os pesos dos sete slots existentes são mantidos. A prova fixa inclui 01/012 e uma Fagulha na nona posição.

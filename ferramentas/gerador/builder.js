@@ -1,4 +1,4 @@
-import { hasPromoSecret, isBoosterEnabled } from "../../scripts/booster-generator.mjs";
+import { hasPromoSecret, isBoosterEnabled } from "../../scripts/booster-generator.mjs?v=9cards";
 // Editor visual de cartas e configurações de booster. Rascunho local neste navegador.
 const rarityOptions = ["Comum", "Incomum", "Rara", "Épica", "Lendária"];
 const treatmentLevels = ["none", "foil", "full-art", "alternate-art", "secret-art"];
@@ -12,13 +12,14 @@ const defaultRarityWeights = [
   {"Comum":70,"Incomum":25,"Rara":5,"Épica":0,"Lendária":0},
   {"Comum":70,"Incomum":25,"Rara":5,"Épica":0,"Lendária":0},
   {"Comum":70,"Incomum":25,"Rara":5,"Épica":0,"Lendária":0},
+  {"Comum":70,"Incomum":25,"Rara":5,"Épica":0,"Lendária":0},
   {"Comum":45,"Incomum":40,"Rara":13,"Épica":1.8,"Lendária":0.2},
   {"Comum":45,"Incomum":40,"Rara":13,"Épica":1.8,"Lendária":0.2},
   {"Comum":30,"Incomum":45,"Rara":20,"Épica":4,"Lendária":1},
   {"Comum":5,"Incomum":30,"Rara":50,"Épica":13,"Lendária":2}
 ];
 const defaultTreatmentWeights = [
-  {none:100},{none:100},{none:100},{none:100},{none:100},
+  {none:100},{none:100},{none:100},{none:100},{none:100},{none:100},
   {none:50,foil:25,"reverse-holo":25},
   {foil:50,"reverse-holo":50}
 ];
@@ -112,7 +113,7 @@ async function restoreDraft() {
   }
   if(!saved)return;
   if(Array.isArray(saved.cards)) editorCards.push(...saved.cards.map(normalizeCard));
-  if(Array.isArray(saved.slots)&&saved.slots.length===7) saved.slots.forEach((slot,i)=>Object.assign(editorSlots[i],slot));
+  if(Array.isArray(saved.slots)&&[7,8].includes(saved.slots.length)) saved.slots.forEach((slot,i)=>Object.assign(editorSlots[i+8-saved.slots.length],slot));
   if(saved.sparkha&&typeof saved.sparkha==="object") editorSparkha={id:String(saved.sparkha.id||""),name:String(saved.sparkha.name||"")};
 }
 function normalizeCard(card) {
@@ -536,7 +537,7 @@ function renderSlotEditor() {
     rarityOptions.forEach(r=>{const input=el("input",{type:"number",min:"0",step:"any",placeholder:"0",value:slot.rarityWeights[r]??0});input.addEventListener("input",()=>{slot.rarityWeights[r]=Number(input.value);saveDraft();});const wrap=el("label",{class:"editor-field"});wrap.append(el("span",{text:r}),input);rarities.append(wrap);});
     panel.append(el("strong",{text:"Chance por raridade (%)"}),rarities);
     panel.append(el("strong",{text:"Pesos de tratamento"}));
-    panel.append(el("p",{class:"note",text:"Tratamentos padrão: espaços 1–5 sem acabamento; espaço 6 tem 50% sem tratamento, 25% Foil e 25% Reverse Holo; espaço 7 garante Foil ou Reverse Holo. Reverse Holo permanece experimental."}));
+    panel.append(el("p",{class:"note",text:"Tratamentos padrão: espaços 1–6 sem acabamento; espaço 7 tem 50% sem tratamento, 25% Foil e 25% Reverse Holo; espaço 8 garante Foil ou Reverse Holo. Reverse Holo permanece experimental."}));
     const treatments=el("div",{class:"treatment-rows"});
     Object.entries(slot.treatmentWeights).forEach(([name,weight])=>{
       const tr=el("div",{class:"treatment-row"});const nm=el("div",{class:"editor-field"});nm.append(el("span",{text:"Tratamento"}),el("strong",{text:treatmentLabels[name]||name}));tr.append(nm);
@@ -566,7 +567,8 @@ async function importJson(file,kind) {
       const cards=Array.isArray(data)?data:data.cards;if(!Array.isArray(cards))throw new Error("O catálogo precisa ser um array ou conter cards.");
       editorCards.splice(0,editorCards.length,...cards.map(normalizeCard));renderCardEditor();
     } else if(kind==="config"){
-      if(!Array.isArray(data.slots)||data.slots.length!==7)throw new Error("A configuração precisa ter exatamente sete slots.");
+      if(Array.isArray(data.slots)&&data.slots.length===7)data.slots.unshift({rarityWeights:defaultRarityWeights[0],treatmentWeights:defaultTreatmentWeights[0]});
+      if(!Array.isArray(data.slots)||data.slots.length!==8)throw new Error("A configuração precisa ter exatamente oito slots.");
       data.slots.forEach((s,i)=>{editorSlots[i].rarityWeights=Object.fromEntries(Object.entries(s.rarityWeights||{}).map(([k,v])=>[k,Number(v)]));editorSlots[i].treatmentWeights=Object.fromEntries(Object.entries(s.treatmentWeights||{}).map(([k,v])=>[k,Number(v)]));});renderSlotEditor();
     } else {
       if(!data||typeof data.id!=="string"||typeof data.name!=="string")throw new Error("A Fagulha precisa ter id e name como texto.");
