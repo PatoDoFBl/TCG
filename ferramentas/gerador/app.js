@@ -1,3 +1,4 @@
+import { setupCalibration } from "./calibracao.js?v=1";
 import { generatePrintProof, isBoosterEnabled, generateBooster, generateBoosters, simulateBoosters } from "../../scripts/booster-generator.mjs?v=eligible3";
 import { createA4CardSheetLayout, paginateCards, PRINT_SCALE } from "../../scripts/print-sheet-layout.mjs";
 
@@ -490,3 +491,5 @@ document.addEventListener("booster-editor-config", event => {
 });
 
 loadOfficialInputs();
+
+setupCalibration();
