@@ -1,4 +1,4 @@
-import { isBoosterEnabled, generateBooster, generateBoosters, simulateBoosters } from "../../scripts/booster-generator.mjs";
+import { generatePrintProof, isBoosterEnabled, generateBooster, generateBoosters, simulateBoosters } from "../../scripts/booster-generator.mjs";
 import { createA4CardSheetLayout, paginateCards, PRINT_SCALE } from "../../scripts/print-sheet-layout.mjs";
 
 const $ = (id) => document.getElementById(id);
@@ -215,12 +215,15 @@ function renderBoosters(batch) {
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 }
-function generate(amount) {
+function generate(amount, proof = false) {
+  $("sheets").innerHTML = "";
+  $("printArea").classList.add("hidden");
   try {
     const collection = $("collection").value.trim() || undefined;
-    readTreatmentControls();
+    if (!state.cards) throw new Error("Carregue o catálogo primeiro.");
+    if (!proof) readTreatmentControls();
     const options = { cards: state.cards, config: state.config, sparkha: state.sparkha, collection };
-    const batch = generateBoosters(options, amount);
+    const batch = proof ? generatePrintProof(state.cards, state.sparkha) : generateBoosters(options, amount);
     state.batch = batch;
     renderStats(batch); renderBoosters(batch);
     $("results").classList.remove("hidden");
@@ -235,6 +238,16 @@ function generate(amount) {
       }
     }
     const baseMessage = `Lote gerado: ${batch.boostersGenerated} boosters completos. Nenhuma carta se repete dentro de cada booster.`;
+    if (proof) {
+      preparePrint();
+      const missing = [...missingArtwork.values()];
+      if (!state.sparkImage) missing.push("Fagulha");
+      if (!state.backImage) missing.push("dorso");
+      setStatus("Prova fixa de corte • Duplex pela borda longa. " +
+        (missing.length ? "Espaços reservados para " + missing.join(", ") : "Confira as imagens antes de imprimir."),
+        missing.length ? "warning" : "ok");
+      return;
+    }
     if (missingArtwork.size) {
       const labels = [...missingArtwork.values()];
       const preview = labels.slice(0, 8).join(", ");
@@ -296,9 +309,12 @@ function preparePrint() {
     const back = document.createElement("div");
     back.className = "sheet back-sheet";
     back.style.setProperty("--print-scale", String(PRINT_SCALE));
-    pageCards.forEach(() => {
+    pageCards.forEach((_, index) => {
       const cell = document.createElement("div");
       cell.className = "print-card";
+      // Duplex pela borda longa inverte as colunas, inclusive na folha parcial.
+      cell.style.gridColumn = String(layout.columns - index % layout.columns);
+      cell.style.gridRow = String(Math.floor(index / layout.columns) + 1);
       if (state.backImage) {
         const img = document.createElement("img");
         img.src = state.backImage;
@@ -404,8 +420,20 @@ $("simulateBtn").addEventListener("click", () => {
     setStatus("Simulação de 1.000 boosters concluída. Cartas colecionáveis: " + result.totalCollectibleCards + ". Fagulhas garantidas: " + result.totalGuaranteedSparkhas + ". Distribuição de raridade: " + JSON.stringify(result.rarityCounts) + ". Tratamentos: " + JSON.stringify(result.treatmentCounts), "ok");
   } catch (error) { setStatus(error.message, "error"); }
 });
+$("proofBtn").addEventListener("click", () => generate(1, true));
 $("preparePrint").addEventListener("click", preparePrint);
-$("printBtn").addEventListener("click", () => window.print());
+$("printBtn").addEventListener("click", async () => {
+  if (!state.batch) return;
+  preparePrint();
+  try {
+    await Promise.all([...$("sheets").querySelectorAll("img")].map(img => img.decode()));
+    if ($("sheets").querySelector(".placeholder") &&
+        !window.confirm("Faltam imagens. Imprimir somente uma prova com espaços reservados?")) return;
+    window.print();
+  } catch {
+    window.alert("Uma imagem não carregou. Confira as artes antes de imprimir.");
+  }
+});
 $("amount").addEventListener("change", () => { const value = Number($("amount").value); if (!Number.isInteger(value) || value < 1 || value > 500) $("amount").value = 1; });
 
 document.addEventListener("booster-editor-data", event => {

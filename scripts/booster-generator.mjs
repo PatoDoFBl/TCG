@@ -231,3 +231,18 @@ export function simulateBoosters(options, amount, { random = Math.random } = {})
     cardCounts
   };
 }
+
+// Prova de corte opcional. Não altera a configuração de sorteio do usuário.
+export function generatePrintProof(cards, sparkha) {
+  const codes = ["01/004", "01/005", "01/010", "01/011", "01/006", "01/007", "01/003"];
+  const selected = codes.map(code => {
+    const matches = cards.filter(card => card.collector_number === code && isBoosterEnabled(card));
+    assert(matches.length === 1, "A prova precisa de uma única carta habilitada para " + code + ".");
+    return matches[0];
+  });
+  const slots = ["Comum", "Comum", "Comum", "Comum", "Incomum", "Incomum", "Rara"]
+    .map(rarity => ({ rarityWeights: { [rarity]: 1 }, treatmentWeights: { none: 1 } }));
+  const resource = sparkha?.id?.trim() && sparkha?.name?.trim()
+    ? sparkha : { id: "prova-fagulha", name: "Fagulha" };
+  return generateBoosters({ cards: selected, config: { slots }, sparkha: resource }, 1, { random: () => 0 });
+}
