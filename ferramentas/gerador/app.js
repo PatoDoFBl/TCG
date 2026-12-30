@@ -474,7 +474,13 @@ document.addEventListener("booster-editor-config", event => {
     config.disabledTreatments = Array.isArray(state.config?.disabledTreatments) ? state.config.disabledTreatments : [];
     validateConfig(config);
     state.config = config;
-    $("availableOnly").checked = false;
+    // A inicialização do editor também publica os pesos padrão após recuperar o rascunho.
+    const defaults = templateConfig().slots;
+    const sameWeights = (left, right) => Object.keys({...left, ...right})
+      .every(key => (left?.[key] ?? 0) === (right?.[key] ?? 0));
+    $("availableOnly").checked = config.slots.every((slot, i) =>
+      sameWeights(slot.rarityWeights, defaults[i].rarityWeights) &&
+      sameWeights(slot.treatmentWeights, defaults[i].treatmentWeights));
     syncTreatmentControls();
     updateActionButtons();
     if (state.cards) setStatus("Catálogo carregado e configuração salva no editor aplicada automaticamente.", "ok");
