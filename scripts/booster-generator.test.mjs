@@ -1,7 +1,7 @@
 import test from "node:test";
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
-import { generateBooster, generateBoosters, simulateBoosters } from "./booster-generator.mjs";
+import { generatePrintProof, generateBooster, generateBoosters, simulateBoosters } from "./booster-generator.mjs";
 import { createA4CardSheetLayout, paginateCards } from "./print-sheet-layout.mjs";
 
 const sparkha = { id: "FAGULHA-BASE", name: "Fagulha", kind: "resource" };
@@ -232,4 +232,15 @@ test("PROMO-001 bloqueia também catálogos antigos e não troca a raridade do s
     assert.throws(() => generateBooster({ ...catalogOptions, cards: [legacy], config: { slots } }),
       /Não há cartas elegíveis para o slot 1 /);
   }
+});
+
+test("Prova fixa usa sete cartas habilitadas e uma Fagulha sem alterar o catálogo", () => {
+  const before = JSON.stringify(catalogCards);
+  const { boosters } = generatePrintProof(catalogCards, sparkha);
+  assert.equal(boosters.length, 1);
+  assert.deepEqual(boosters[0].pulls.map(p => p.collectorNumber),
+    ["01/004", "01/005", "01/010", "01/011", "01/006", "01/007", "01/003"]);
+  assert.equal(boosters[0].guaranteed.card.name, "Fagulha");
+  assert.equal(JSON.stringify(catalogCards), before);
+  assert.throws(() => generatePrintProof(catalogCards.filter(c => c.collector_number !== "01/006")), /01\/006/);
 });
