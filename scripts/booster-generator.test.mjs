@@ -243,12 +243,13 @@ test("PROMO-001 reserva apenas as variantes secretas, inclusive em catálogos an
   }
 });
 
-test("Prova fixa usa sete cartas habilitadas e uma Fagulha sem alterar o catálogo", () => {
+test("Prova fixa usa oito cartas habilitadas e uma Fagulha sem alterar o catálogo", () => {
   const before = JSON.stringify(catalogCards);
   const { boosters } = generatePrintProof(catalogCards, sparkha);
   assert.equal(boosters.length, 1);
+  assert.equal(boosters[0].totalCards, 9);
   assert.deepEqual(boosters[0].pulls.map(p => p.collectorNumber),
-    ["01/004", "01/005", "01/010", "01/011", "01/006", "01/007", "01/003"]);
+    ["01/004", "01/005", "01/010", "01/011", "01/012", "01/006", "01/007", "01/003"]);
   assert.equal(boosters[0].guaranteed.card.name, "Fagulha");
   assert.equal(JSON.stringify(catalogCards), before);
   assert.throws(() => generatePrintProof(catalogCards.filter(c => c.collector_number !== "01/006")), /01\/006/);
