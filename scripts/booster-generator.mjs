@@ -175,13 +175,28 @@ export function generateBooster({ cards, config, sparkha, collection, random = M
     });
   }
 
+  const chance = config.replaceSparkPercent ?? 0;
+  assert(Number.isFinite(chance) && chance >= 0 && chance <= 100,
+    "A chance de substituir a Fagulha deve estar entre 0 e 100%.");
+  assert(!chance || config.slots.length === 8, "A substituição exige oito slots colecionáveis.");
+  const replace = chance > 0 && validateRandom(random) < chance / 100;
+  if (replace) {
+    const pool = normalizedCards.filter(card => card.booster.enabled &&
+      !selectedIds.has(card.id) && card.booster.treatments.includes("none") &&
+      (collection === undefined || card.booster.collection === collection));
+    assert(!config.disabledTreatments?.includes("none") && pool.length,
+      "Não há carta-base distinta elegível para o slot 9.");
+    const card = pickOne(pool, random);
+    pulls.push({ slot: 9, cardId: card.id, name: card.name, rarity: card.rarity,
+      treatment: "none", collectorNumber: card.collector_number ?? null });
+  }
   return {
     totalCards: config.slots.length + GUARANTEED_SPARKHA_SLOT,
-    collectibleCards: config.slots.length,
-    guaranteedResourceCards: GUARANTEED_SPARKHA_SLOT,
+    collectibleCards: pulls.length,
+    guaranteedResourceCards: replace ? 0 : 1,
     collection: collection ?? null,
     pulls,
-    guaranteed: {
+    guaranteed: replace ? null : {
       slot: "Fagulha",
       card: { ...sparkha },
       guaranteed: true
@@ -203,8 +218,8 @@ export function generateBoosters(options, amount, { random = Math.random } = {})
   return {
     boostersGenerated: amount,
     totalCards: amount * (options.config.slots.length + GUARANTEED_SPARKHA_SLOT),
-    totalCollectibleCards: amount * options.config.slots.length,
-    totalGuaranteedSparkhas: amount * GUARANTEED_SPARKHA_SLOT,
+    totalCollectibleCards: boosters.reduce((sum, b) => sum + b.pulls.length, 0),
+    totalGuaranteedSparkhas: boosters.filter(b => b.guaranteed).length,
     boosters
   };
 }
@@ -213,11 +228,13 @@ export function generateBoosters(options, amount, { random = Math.random } = {})
 export function simulateBoosters(options, amount, { random = Math.random } = {}) {
   assert(Number.isInteger(amount) && amount > 0,
     "amount precisa ser um inteiro positivo.");
+  let resources = 0;
   const rarityCounts = {};
   const treatmentCounts = {};
   const cardCounts = {};
   for (let index = 0; index < amount; index += 1) {
     const booster = generateBooster({ ...options, random });
+    resources += booster.guaranteedResourceCards;
     for (const pull of booster.pulls) {
       rarityCounts[pull.rarity] = (rarityCounts[pull.rarity] ?? 0) + 1;
       treatmentCounts[pull.treatment] = (treatmentCounts[pull.treatment] ?? 0) + 1;
@@ -226,8 +243,8 @@ export function simulateBoosters(options, amount, { random = Math.random } = {})
   }
   return {
     boostersSimulated: amount,
-    totalCollectibleCards: amount * options.config.slots.length,
-    totalGuaranteedSparkhas: amount,
+    totalCollectibleCards: Object.values(cardCounts).reduce((sum, n) => sum + n, 0),
+    totalGuaranteedSparkhas: resources,
     rarityCounts,
     treatmentCounts,
     cardCounts
