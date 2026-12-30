@@ -269,3 +269,22 @@ test("Nona posição respeita percentual, unicidade e totais", () => {
   config.replaceSparkPercent = 101;
   assert.throws(() => generateBooster(options), /chance/);
 });
+
+test("Modo disponível reserva a Rara Foil sem sortear Reverse Holo incompatível", () => {
+  const rare = {rarityWeights: {Rara: 1}, treatmentWeights: {foil: 1, "reverse-holo": 1}};
+  const config = {availableOnly: true, slots: [...catalogOptions.config.slots, rare]};
+  const options = {...catalogOptions, config, random: () => 0.99};
+  const batch = generateBoosters(options, 10, {random: options.random});
+  for (const b of batch.boosters) {
+    assert.equal(b.pulls[7].treatment, "foil");
+    assert.equal(b.pulls[7].rarity, "Rara");
+    assert.equal(b.pulls[7].slot, 8);
+    assert.equal(new Set(b.pulls.map(p => p.cardId)).size, 8);
+  }
+  assert.equal(simulateBoosters(options, 10, {random: options.random}).totalCollectibleCards, 80);
+  config.availableOnly = false;
+  assert.throws(() => generateBooster(options), /slot 8/);
+  config.availableOnly = true;
+  config.disabledTreatments = ["foil"];
+  assert.throws(() => generateBooster(options), /slot 8/);
+});

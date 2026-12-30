@@ -1,4 +1,4 @@
-import { generatePrintProof, isBoosterEnabled, generateBooster, generateBoosters, simulateBoosters } from "../../scripts/booster-generator.mjs?v=nona2";
+import { generatePrintProof, isBoosterEnabled, generateBooster, generateBoosters, simulateBoosters } from "../../scripts/booster-generator.mjs?v=eligible3";
 import { createA4CardSheetLayout, paginateCards, PRINT_SCALE } from "../../scripts/print-sheet-layout.mjs";
 
 const $ = (id) => document.getElementById(id);
@@ -123,6 +123,7 @@ async function loadOfficialInputs() {
     state.cards = Array.isArray(catalog) ? catalog : catalog.cards;
     if (!Array.isArray(state.cards)) throw new Error("O catálogo oficial não contém uma lista válida de cartas.");
     state.config = templateConfig();
+    $("availableOnly").checked = true;
     state.config.disabledTreatments = [];
     validateConfig(state.config);
     state.sparkha = await readInputValue("booster-sparkha");
@@ -221,7 +222,7 @@ function escapeHtml(value) {
 function batchConfig() {
   const input = $("replaceSparkPercent");
   if (!input.checkValidity()) throw new Error("Informe uma porcentagem entre 0 e 100.");
-  return { ...state.config, replaceSparkPercent: input.valueAsNumber };
+  return { ...state.config, availableOnly: $("availableOnly").checked, replaceSparkPercent: input.valueAsNumber };
 }
 function generate(amount, proof = false) {
   $("sheets").innerHTML = "";
@@ -417,6 +418,7 @@ $("applyConfigBtn").addEventListener("click", async () => {
     config.disabledTreatments = Array.isArray(config.disabledTreatments) ? config.disabledTreatments.filter(value => GLOBAL_TREATMENTS.includes(value)) : [];
     validateConfig(config);
     state.config = config;
+    $("availableOnly").checked = false;
     syncTreatmentControls();
     updateActionButtons();
     setStatus("Configuração personalizada aplicada nesta sessão. Ela não altera as probabilidades oficiais do projeto.", "ok");
@@ -449,6 +451,7 @@ document.addEventListener("booster-editor-data", event => {
   try {
     state.cards = event.detail.cards;
     state.config = event.detail.config;
+    $("availableOnly").checked = false;
     state.config.disabledTreatments = Array.isArray(state.config.disabledTreatments) ? state.config.disabledTreatments : [];
     if (event.detail.sparkha?.id && event.detail.sparkha?.name) state.sparkha = event.detail.sparkha;
     syncTreatmentControls();
@@ -471,6 +474,13 @@ document.addEventListener("booster-editor-config", event => {
     config.disabledTreatments = Array.isArray(state.config?.disabledTreatments) ? state.config.disabledTreatments : [];
     validateConfig(config);
     state.config = config;
+    // A inicialização do editor também publica os pesos padrão após recuperar o rascunho.
+    const defaults = templateConfig().slots;
+    const sameWeights = (left, right) => Object.keys({...left, ...right})
+      .every(key => (left?.[key] ?? 0) === (right?.[key] ?? 0));
+    $("availableOnly").checked = config.slots.every((slot, i) =>
+      sameWeights(slot.rarityWeights, defaults[i].rarityWeights) &&
+      sameWeights(slot.treatmentWeights, defaults[i].treatmentWeights));
     syncTreatmentControls();
     updateActionButtons();
     if (state.cards) setStatus("Catálogo carregado e configuração salva no editor aplicada automaticamente.", "ok");

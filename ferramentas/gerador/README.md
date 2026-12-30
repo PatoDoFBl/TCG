@@ -35,7 +35,7 @@ A aba **Cadastro de cartas** exibe a lista de cartas em ordem crescente do códi
 - Antes de salvar, o editor compara o SHA do catálogo remoto com o SHA carregado. Se o arquivo mudou durante a edição, a gravação é bloqueada para evitar sobrescrever atualizações recentes.
 - A integração grava no branch escolhido (padrão `main`) por commits da API do GitHub. Cada imagem nova/alterada é enviada antes do JSON; se o envio de uma imagem falhar, o catálogo JSON não é atualizado.
 - O gerador exige oito cartas colecionáveis distintas para cada booster.
-- Se faltar carta elegível para uma combinação sorteada, o booster falha com mensagem explícita; não troca raridade ou tratamento silenciosamente.
+- No modo estrito, se faltar carta elegível para uma combinação sorteada, o booster falha com mensagem explícita; não troca raridade ou tratamento silenciosamente.
 - A Fagulha é fornecida separadamente e ocupa o oitavo espaço garantido.
 - Não use dados fictícios como se fossem cartas reais do catálogo.
 - O cadastro sinaliza cartas marcadas como elegíveis que ainda não possuem arte-base cadastrada. O aviso não altera a elegibilidade nem bloqueia testes.
@@ -109,3 +109,5 @@ Depois abra `http://localhost:8000/ferramentas/gerador/`.
 Na interface, configurações antigas de sete slots recebem um slot inicial padrão sem tratamento. Os pesos dos sete slots existentes são mantidos. A prova fixa inclui 01/012 e uma Fagulha na nona posição.
 
 A chance experimental de substituir a Fagulha vale por lote e simulação, de 0% (padrão) a 100%. O sorteio é uniforme entre cartas-base elegíveis restantes da coleção. A prova de corte continua fixa. O controle não altera o arquivo de pesos.
+
+Na distribuição inicial da interface, **Sortear só combinações disponíveis** ativa `availableOnly` na geração e na simulação. A seleção começa pelo último slot colecionável e mantém a ordem original na impressão. A cada slot, os pesos positivos são normalizados entre as raridades com cartas disponíveis e depois entre os tratamentos permitidos da raridade sorteada. As chances efetivas dependem do catálogo. Sem combinação válida a operação falha. O modo é desligado ao importar pesos ou aplicar o editor. A API continua estrita por padrão.

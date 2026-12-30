@@ -121,6 +121,7 @@
       <label class="field"><span>Coleção</span><select id="collection"><option value="">Todas as coleções habilitadas</option></select></label>
       <label class="field"><span>Quantidade de boosters</span><input id="amount" type="number" min="1" max="500" value="1"></label>
       <label class="field"><span>Chance de substituir a Fagulha (%)</span><input id="replaceSparkPercent" type="number" min="0" max="100" step="any" required value="0"><small>Por booster, na geração e na simulação. A 9ª carta é sorteada entre as cartas-base disponíveis, com chances iguais e sem repetição. A prova fixa sempre inclui Fagulha.</small></label>
+      <label class="field"><span><input type="checkbox" id="availableOnly" checked> Sortear só combinações disponíveis</span><small>Do último slot colecionável ao primeiro, os pesos são redistribuídos entre raridades disponíveis e depois entre acabamentos compatíveis. Isso altera as chances efetivas e pode repetir a mesma carta em muitos boosters do lote. Desmarque para usar os pesos estritos.</small></label>
     </div>
     <div class="slot-editor" style="margin-top:14px">
       <h3>Fagulha</h3>
@@ -187,7 +188,7 @@
 
   <p class="footer no-print">Protótipo de ferramenta. Não altera o catálogo do jogo, não inventa cartas e não transforma probabilidades em decisões oficiais.</p>
 </main>
-<script type="module" src="./app.js?v=nona2"></script>
+<script type="module" src="./app.js?v=eligible3"></script>
 <script type="module" src="./builder.js?v=9cards"></script>
 <script type="module" src="./tiragem.js?v=print-scale-103-1"></script>
 </body>
