@@ -124,6 +124,7 @@
       <label class="field"><span>Coleção</span><select id="collection"><option value="">Todas as coleções habilitadas</option></select></label>
       <label class="field"><span>Quantidade de boosters</span><input id="amount" type="number" min="1" max="500" value="1"></label>
       <label class="field"><span>Chance de substituir a Fagulha (%)</span><input id="replaceSparkPercent" type="number" min="0" max="100" step="any" required value="0"><small>Por booster, na geração e na simulação. A 9ª carta é sorteada entre as cartas-base disponíveis, com chances iguais e sem repetição. A prova fixa sempre inclui Fagulha.</small></label>
+      <label class="field"><span><input id="basePrint" type="checkbox"> Somente artes-base</span><small>Para impressão sem acabamento. Mantém os pesos de raridade e usa apenas a versão normal em todos os espaços. Vale para geração e simulação.</small></label>
       <label class="field"><span><input type="checkbox" id="availableOnly" checked> Sortear só combinações disponíveis</span><small>Do último slot colecionável ao primeiro, os pesos são redistribuídos entre raridades disponíveis e depois entre acabamentos compatíveis. Isso altera as chances efetivas e pode repetir a mesma carta em muitos boosters do lote. Desmarque para usar os pesos estritos.</small></label>
     </div>
     <div class="slot-editor" style="margin-top:14px">
@@ -140,7 +141,7 @@
       </div>
       <div style="display:flex;align-items:center;gap:12px;margin-top:8px">
         <img id="sparkArtPreview" class="card-preview hidden" alt="Prévia da arte da Fagulha" style="width:64px;height:90px">
-        <span id="sparkSetupStatus" class="note">Cadastro pendente. Preencha os dados existentes da Fagulha para habilitar a geração.</span>
+        <span id="sparkSetupStatus" class="note">Fagulha padrão. Adicione a arte para imprimir boosters com recurso.</span>
       </div>
     </div>
     <div class="slot-editor">
@@ -198,6 +199,7 @@
     <div id="stats" class="stats"></div>
     <div id="boosterResults" class="booster-grid" style="margin-top:16px"></div>
     <details class="note no-print"><summary>Duplex manual · como recolocar a folha</summary><p>Teste uma folha de sulfite antes de usar o Opaline.</p><p><strong>Epson L4160 · orientação em teste.</strong> Ao recolocar a folha no alimentador traseiro, mantenha a borda marcada “ESTE LADO PARA CIMA” fora do alimentador, no alto. A borda oposta entra primeiro. A face em branco fica voltada para você. A seta TOPO serve para medir o alinhamento. Se a sulfite indicar o contrário, altere a borda na calibração e salve.</p><ol><li>Na bandeja, marque a lápis um X na face visível, junto à borda que entra primeiro. Imprima só a página 1, em A4 a 100%, com duplex automático desligado.</li><li>Se o X saiu na face impressa, recoloque a folha com a face em branco visível. Se saiu na face em branco, deixe a frente impressa visível.</li><li>Se o X ficou na borda da seta FRENTE, insira essa borda primeiro. Caso contrário, insira a borda oposta primeiro. Imprima só a página 2.</li><li>Vire pela borda longa. As duas setas devem apontar para a mesma borda física, em faces opostas. Anote a posição que funcionou e repita uma folha por vez.</li></ol></details>
+    <p class="note no-print" id="printHealth" role="status"></p>
     <div class="actions no-print"><button id="preparePrint" class="secondary">Preparar folha de impressão</button><button id="printBtn" disabled>Selecionar impressora / imprimir</button></div><p class="note no-print">Ao clicar, abrirá a janela de impressão do navegador. Em “Destino” ou “Impressora”, escolha sua impressora local ou da gráfica; também é possível selecionar “Salvar como PDF”. O app não consegue listar impressoras diretamente.</p>
     <p class="note no-print">Use A4 retrato a 100% sem ajuste à página. Apenas o perfil de compensação de 3% amplia as cartas. A frente e o verso ocupam as nove posições.</p>
   </section>
@@ -211,8 +213,8 @@
 
   <p class="footer no-print">Protótipo de ferramenta. Não altera o catálogo do jogo, não inventa cartas e não transforma probabilidades em decisões oficiais.</p>
 </main>
-<script type="module" src="./app.js?v=centro100b"></script>
+<script type="module" src="./app.js?v=preflight1"></script>
 <script type="module" src="./builder.js?v=9cards"></script>
-<script type="module" src="./tiragem.js?v=centro100b"></script>
+<script type="module" src="./tiragem.js?v=preflight1"></script>
 </body>
 </html>

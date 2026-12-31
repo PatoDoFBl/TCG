@@ -7,7 +7,7 @@ const PROMO_DB_NAME = "tcg-promo-print-runs";
 const PROMO_DB_VERSION = 1;
 const PROMO_STORE = "runs";
 const CARD_CATALOG_URL = "../../CARTAS/cartas.json";
-const PROMO_BACK_IMAGE_URL = "../../CARTAS/ARTES/dorso-geral.webp";
+
 
 const byId = (id) => document.getElementById(id);
 const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
@@ -15,10 +15,10 @@ const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, ch => ({"&
 function imageSource(card) {
   // A tiragem promocional imprime a arte-base aprovada da carta.
   // Variantes (Full Art/Arte Alternativa/Arte Secreta) não substituem a arte-base.
-  const source = card.image_url || card.asset || "";
+  const source = card.asset || card.image_url || "";
   if (!source) return "";
   if (/^(https?:|data:|blob:)/i.test(source)) return source;
-  return source.startsWith("/") ? source : "../../" + source.replace(/^\.\//, "");
+  return new URL(source.startsWith("/") ? source : "../../" + source.replace(/^\.\//, ""), import.meta.url).href;
 }
 
 function openPromoDatabase() {
@@ -105,12 +105,12 @@ function initPromoPrintRuns() {
         <span>Dorso das cartas</span>
         <div class="actions">
           <button type="button" id="choosePromoBack">Adicionar / trocar dorso</button>
-          <button type="button" class="secondary" id="resetPromoBack">Usar dorso padrão</button>
+          <button type="button" class="secondary" id="resetPromoBack">Remover dorso compartilhado</button>
           <input id="promoBackFile" type="file" accept="image/*" hidden>
         </div>
         <div style="display:flex;align-items:center;gap:12px;margin-top:8px">
-          <img id="promoBackPreview" src="../../CARTAS/ARTES/dorso-geral.webp" alt="Prévia do dorso" style="width:72px;height:100px;object-fit:contain;border:1px solid var(--border,#777);border-radius:6px">
-          <span id="promoBackStatus" class="note">Dorso padrão do TCG. Você pode enviar outro arquivo; ele ficará salvo neste navegador.</span>
+          <img id="promoBackPreview" hidden alt="Prévia do dorso" style="width:72px;height:100px;object-fit:contain;border:1px solid var(--border,#777);border-radius:6px">
+          <span id="promoBackStatus" class="note">Adicione o dorso aqui ou nos boosters. O mesmo arquivo vale para as duas áreas.</span>
         </div>
       </div>
       <div class="promo-form">
@@ -150,7 +150,14 @@ function initPromoPrintRuns() {
   const backPreview = byId("promoBackPreview");
   const backStatus = byId("promoBackStatus");
   const status = byId("promoRunStatus");
-  let promoBackImage = PROMO_BACK_IMAGE_URL;
+  let promoBackImage = null;
+  document.addEventListener("tcg-back", event => {
+    promoBackImage = event.detail;
+    backPreview.hidden = !promoBackImage;
+    if (promoBackImage) backPreview.src = promoBackImage;
+    else backPreview.removeAttribute("src");
+    backStatus.textContent = promoBackImage ? "Dorso compartilhado com os boosters." : "Adicione o dorso antes de imprimir.";
+  });
 
   byId("choosePromoBack").addEventListener("click", () => backFileInput.click());
   backFileInput.addEventListener("change", async () => {
@@ -168,7 +175,9 @@ function initPromoPrintRuns() {
         reader.onerror = () => reject(new Error("Não foi possível ler a imagem selecionada."));
         reader.readAsDataURL(file);
       });
+      const img = new Image(); img.src = dataUrl; await img.decode();
       await savePromoValue("back-image", dataUrl);
+      document.dispatchEvent(new CustomEvent("tcg-back", {detail:dataUrl}));
       promoBackImage = dataUrl;
       backPreview.src = dataUrl;
       backStatus.textContent = "Dorso personalizado salvo neste navegador: " + file.name;
@@ -180,15 +189,14 @@ function initPromoPrintRuns() {
   byId("resetPromoBack").addEventListener("click", async () => {
     try {
       await savePromoValue("back-image", null);
-      promoBackImage = PROMO_BACK_IMAGE_URL;
-      backPreview.src = PROMO_BACK_IMAGE_URL;
-      backStatus.textContent = "Dorso padrão do TCG restaurado.";
+      document.dispatchEvent(new CustomEvent("tcg-back", {detail:null}));
     } catch (error) {
-      backStatus.textContent = "Não foi possível restaurar o dorso padrão: " + (error?.message || error);
+      backStatus.textContent = "Não foi possível remover o dorso: " + (error?.message || error);
     }
   });
   readPromoValue("back-image").then(savedBack => {
     if (typeof savedBack === "string" && savedBack.startsWith("data:image/")) {
+      backPreview.hidden = false;
       promoBackImage = savedBack;
       backPreview.src = savedBack;
       backStatus.textContent = "Dorso personalizado recuperado do armazenamento deste navegador.";
@@ -264,8 +272,8 @@ function initPromoPrintRuns() {
       feedGuideCss() +
       '.sheet{position:relative;width:210mm;height:297mm;padding:0;display:grid;grid-template-columns:repeat(3,' + cardWidth + 'mm);grid-template-rows:repeat(3,' + cardHeight + 'mm);gap:' + gap + 'mm;justify-content:center;align-content:center;page-break-after:always;break-after:page}' +
       '.sheet:last-child{page-break-after:auto;break-after:auto}.card{width:' + cardWidth + 'mm;height:' + cardHeight + 'mm;overflow:hidden;break-inside:avoid;background:#fff}.card>img{display:block;width:' + cardWidth + 'mm;height:' + cardHeight + 'mm;object-fit:fill}.empty{visibility:hidden}.back-sheet>.card{transform:' + backShift() + '}' +
-      '@media screen{body{background:#e6e6e6}.sheet{margin:8mm auto;background:#fff;box-shadow:0 2mm 6mm #0003}}@media print{.print-controls{display:none!important}}</style></head><body><nav class="print-controls" style="position:sticky;top:0;padding:12px;background:#202939;color:#fff;text-align:center;font:14px Arial;z-index:2"><button type="button" onclick="window.print()" style="padding:10px 18px;font-weight:bold;cursor:pointer">Selecionar impressora / imprimir</button><span style="margin-left:12px">Escolha a impressora ou “Salvar como PDF” na janela seguinte.</span></nav>' + sheets.join("") +
-      '<script>window.addEventListener("load",function(){var imgs=Array.from(document.images);var broken=imgs.filter(function(img){return !img.complete||img.naturalWidth===0;});if(broken.length){document.body.insertAdjacentHTML("afterbegin","<p style=\\"padding:12px;color:#900;font:16px Arial\\">Falha ao carregar uma ou mais artes. Confira os arquivos antes de imprimir.</p>");return;}/* A impressão é iniciada pelo botão visível na prévia. */});<\/script></body></html>';
+      '@media screen{body{background:#e6e6e6}.sheet{margin:8mm auto;background:#fff;box-shadow:0 2mm 6mm #0003}}@media print{.print-controls{display:none!important}}</style></head><body><nav class="print-controls" style="position:sticky;top:0;padding:12px;background:#202939;color:#fff;text-align:center;font:14px Arial;z-index:2"><button type="button" id="confirmPrint" disabled onclick="window.print()" style="padding:10px 18px;font-weight:bold;cursor:pointer">Selecionar impressora / imprimir</button><span style="margin-left:12px">Escolha a impressora ou “Salvar como PDF” na janela seguinte.</span></nav>' + sheets.join("") +
+      '</body></html>';
   }
   cardSelect.addEventListener("change", () => {
     const card = cards.find(item => item.id === cardSelect.value);
@@ -351,7 +359,8 @@ function initPromoPrintRuns() {
     });
   }
 
-  byId("printPromoRuns").addEventListener("click", () => {
+  byId("printPromoRuns").addEventListener("click", async () => {
+    if (!promoBackImage) return setStatus("Adicione o dorso antes de imprimir a tiragem.", true);
     let copies = flattenedCopies();
     if (!copies.length) return;
     try {
@@ -361,9 +370,41 @@ function initPromoPrintRuns() {
     } catch (error) { return setStatus(error.message, true); }
     const popup = window.open("", "_blank");
     if (!popup) return setStatus("O navegador bloqueou a janela de impressão. Permita pop-ups para este site e tente novamente.", true);
+    const back = promoBackImage;
+    popup.document.body.textContent = "Carregando as artes da tiragem…";
+    try {
+      const sources = new Map();
+      for (const copy of copies) {
+        const src = copy.image_url;
+        if (src.startsWith("data:") || sources.has(src)) continue;
+        const response = await fetch(new URL(src, import.meta.url));
+        if (!response.ok) throw new Error(copy.name);
+        const blob = await response.blob();
+        sources.set(src, await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(blob);
+        }));
+      }
+      copies = copies.map(copy => ({...copy, image_url:sources.get(copy.image_url) || copy.image_url}));
+    } catch {
+      if (!popup.closed) popup.document.body.textContent = "Falha ao carregar as artes. Confira a conexão e a tiragem.";
+      return setStatus("Uma arte não carregou. Impressão cancelada.", true);
+    }
+    if (popup.closed) return;
     popup.document.open();
-    popup.document.write(printHtml(copies, promoBackImage));
+    popup.document.write(printHtml(copies, back));
     popup.document.close();
+    const printButton = popup.document.getElementById("confirmPrint");
+    const images = [...popup.document.images];
+    Promise.all(images.map(img => img.decode())).then(() => {
+      if (popup.closed) return;
+      printButton.disabled = false;
+    }).catch(() => {
+      if (!popup.closed) printButton.textContent = "Falha ao carregar artes. Feche e confira os arquivos.";
+      setStatus("Uma imagem da tiragem não carregou. Confira as artes e o dorso.", true);
+    });
     setStatus(copies.length + " exemplar(es) preparados. Na impressão, escolha A4, escala 100% e margens nenhuma.");
   });
   byId("exportPromoRuns").addEventListener("click", () => {

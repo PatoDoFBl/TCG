@@ -27,7 +27,7 @@ function keyify(value) {
 }
 function imageFor(card, treatment = "none") {
   const variant = card.visual_variants?.find(item => item.treatment === treatment);
-  const source = variant?.image_url || variant?.asset || state.images.get(keyify(card.id)) || state.images.get(keyify(card.collector_number)) || state.images.get(keyify(card.name)) || card.image_url || card.asset || null;
+  const source = variant?.asset || variant?.image_url || state.images.get(keyify(card.id)) || state.images.get(keyify(card.collector_number)) || state.images.get(keyify(card.name)) || card.asset || card.image_url || null;
   if (typeof source === "string" && source.startsWith("CARTAS/")) return new URL("../../" + source, import.meta.url).href;
   return source;
 }
@@ -97,6 +97,13 @@ async function saveInputValue(key, value) {
     });
   } finally { db.close(); }
 }
+function invalidateBatch() {
+  state.batch = null;
+  $("results").classList.add("hidden");
+  $("printArea").classList.add("hidden");
+  $("sheets").replaceChildren();
+  $("printBtn").disabled = true;
+}
 function updateActionButtons() {
   const ready = Array.isArray(state.cards) && state.config && state.sparkha &&
     typeof state.sparkha.id === "string" && state.sparkha.id.trim() &&
@@ -121,13 +128,14 @@ async function loadOfficialInputs() {
     const response = await fetch(new URL("../../CARTAS/cartas.json", import.meta.url), { cache: "no-store" });
     if (!response.ok) throw new Error("Não foi possível carregar CARTAS/cartas.json (" + response.status + ").");
     const catalog = await response.json();
+    invalidateBatch();
     state.cards = Array.isArray(catalog) ? catalog : catalog.cards;
     if (!Array.isArray(state.cards)) throw new Error("O catálogo oficial não contém uma lista válida de cartas.");
     state.config = templateConfig();
     $("availableOnly").checked = true;
     state.config.disabledTreatments = [];
     validateConfig(state.config);
-    state.sparkha = await readInputValue("booster-sparkha");
+    state.sparkha = await readInputValue("booster-sparkha") || {id:"Fagulha",name:"Fagulha"};
     state.sparkImage = await readInputValue("booster-spark-art");
     state.backImage = await readInputValue("back-image");
     state.images.clear();
@@ -136,13 +144,14 @@ async function loadOfficialInputs() {
     if (state.sparkha) {
       $("sparkIdInput").value = state.sparkha.id || "";
       $("sparkNameInput").value = state.sparkha.name || "";
-      $("sparkSetupStatus").textContent = "Dados da Fagulha recuperados deste navegador.";
+      $("sparkSetupStatus").textContent = "Dados da Fagulha disponíveis.";
     }
     if (state.sparkImage) {
       $("sparkArtPreview").src = state.sparkImage;
       $("sparkArtPreview").classList.remove("hidden");
       $("sparkSetupStatus").textContent += " Arte recuperada.";
     }
+    receiveBack(state.backImage);
     if (state.backImage) {
       $("backArtPreview").src = state.backImage;
       $("backArtPreview").classList.remove("hidden");
@@ -150,7 +159,7 @@ async function loadOfficialInputs() {
     }
     syncTreatmentControls();
     updateActionButtons();
-    setStatus("Projeto carregado: " + state.cards.length + " cartas no catálogo e referências de arte vinculadas automaticamente em " + artCount + " registros. Os pesos continuam sendo uma proposta de teste. " + (state.sparkha ? "Fagulha recuperada; pronto para gerar." : "Cadastre a Fagulha uma única vez abaixo para habilitar a geração."), "ok");
+    setStatus("Projeto carregado: " + state.cards.length + " cartas no catálogo e referências de arte vinculadas automaticamente em " + artCount + " registros. Os pesos continuam sendo uma proposta de teste. " + (state.sparkha ? "Fagulha disponível para geração." : "Cadastre a Fagulha uma única vez abaixo para habilitar a geração."), "ok");
   } catch (error) {
     updateActionButtons();
     setStatus(error.message, "error");
@@ -223,7 +232,10 @@ function escapeHtml(value) {
 function batchConfig() {
   const input = $("replaceSparkPercent");
   if (!input.checkValidity()) throw new Error("Informe uma porcentagem entre 0 e 100.");
-  return { ...state.config, availableOnly: $("availableOnly").checked, replaceSparkPercent: input.valueAsNumber };
+  const slots = $("basePrint").checked
+    ? state.config.slots.map(slot => ({ ...slot, treatmentWeights: { none: 1 } }))
+    : state.config.slots;
+  return { ...state.config, slots, availableOnly: $("availableOnly").checked, replaceSparkPercent: input.valueAsNumber };
 }
 function generate(amount, proof = false) {
   $("sheets").innerHTML = "";
@@ -237,7 +249,7 @@ function generate(amount, proof = false) {
     state.batch = batch;
     renderStats(batch); renderBoosters(batch);
     $("results").classList.remove("hidden");
-    $("printBtn").disabled = false;
+    refreshPrintHealth();
     const missingArtwork = new Map();
     for (const booster of batch.boosters) {
       for (const pull of booster.pulls) {
@@ -267,10 +279,38 @@ function generate(amount, proof = false) {
       setStatus(baseMessage, "ok");
     }
   } catch (error) {
-    state.batch = null; $("printBtn").disabled = true;
+    state.batch = null; $("printBtn").disabled = true; $("results").classList.add("hidden"); refreshPrintHealth();
     setStatus(error.message, "error");
   }
 }
+function refreshPrintHealth() {
+  if (!state.batch) { $("printHealth").textContent = ""; return; }
+  const missing = new Set();
+  if (!state.backImage) missing.add("dorso");
+  if (state.batch.totalGuaranteedSparkhas && !state.sparkImage) missing.add("arte da Fagulha");
+  const finishes = [];
+  state.batch.boosters.forEach((b, index) => {
+    for (const p of b.pulls) {
+      const card = state.cards.find(c => c.id === p.cardId);
+      if (!card || !imageFor(card, p.treatment)) missing.add(p.name);
+      if (["foil","reverse-holo"].includes(p.treatment)) finishes.push(index + 1);
+    }
+  });
+  $("printHealth").textContent = missing.size ? "Para imprimir, adicione: " + [...missing].join(", ") + "."
+    : "Imagens cadastradas. O carregamento será verificado ao imprimir." +
+      (finishes.length ? " Foil e Reverse Holo exigem acabamento físico. Para impressão simples, marque Somente artes-base e gere outro lote." : "");
+  $("printBtn").disabled = missing.size > 0;
+}
+function receiveBack(src) {
+  state.backImage = src;
+  if (src) $("backArtPreview").src = src;
+  else $("backArtPreview").removeAttribute("src");
+  $("backArtPreview").classList.toggle("hidden", !src);
+  $("backArtStatus").textContent = src ? "Dorso disponível para boosters e tiragens." : "Adicione o dorso antes de imprimir.";
+  if (state.batch) { refreshPrintHealth(); $("sheets").replaceChildren(); $("printArea").classList.add("hidden"); }
+}
+document.addEventListener("tcg-back", event => receiveBack(event.detail));
+
 function preparePrint() {
   if (!state.batch) return;
   const layout = createA4CardSheetLayout();
@@ -382,8 +422,11 @@ $("sparkArtInput").addEventListener("change", async () => {
   if (!file) return;
   if (!file.type.startsWith("image/")) { $("sparkSetupStatus").textContent = "Escolha um arquivo de imagem."; return; }
   try {
-    state.sparkImage = await fileAsDataUrl(file);
-    await saveInputValue("booster-spark-art", state.sparkImage);
+    const data = await fileAsDataUrl(file);
+    const img = new Image(); img.src = data; await img.decode();
+    await saveInputValue("booster-spark-art", data);
+    state.sparkImage = data;
+    receiveBack(state.backImage);
     $("sparkArtPreview").src = state.sparkImage;
     $("sparkArtPreview").classList.remove("hidden");
     $("sparkSetupStatus").textContent = "Arte da Fagulha salva neste navegador.";
@@ -396,8 +439,10 @@ $("backArtInput").addEventListener("change", async () => {
   if (!file) return;
   if (!file.type.startsWith("image/")) { $("backArtStatus").textContent = "Escolha um arquivo de imagem."; return; }
   try {
-    state.backImage = await fileAsDataUrl(file);
-    await saveInputValue("back-image", state.backImage);
+    const data = await fileAsDataUrl(file);
+    const img = new Image(); img.src = data; await img.decode();
+    await saveInputValue("back-image", data);
+    document.dispatchEvent(new CustomEvent("tcg-back", {detail:data}));
     $("backArtPreview").src = state.backImage;
     $("backArtPreview").classList.remove("hidden");
     $("backArtStatus").textContent = "Dorso salvo neste navegador e pronto para as próximas impressões.";
@@ -407,7 +452,7 @@ $("backArtInput").addEventListener("change", async () => {
 $("resetBackArtBtn").addEventListener("click", async () => {
   try {
     await saveInputValue("back-image", null);
-    state.backImage = null;
+    document.dispatchEvent(new CustomEvent("tcg-back", {detail:null}));
     $("backArtPreview").removeAttribute("src");
     $("backArtPreview").classList.add("hidden");
     $("backArtStatus").textContent = "Nenhum dorso personalizado salvo.";
@@ -439,8 +484,10 @@ $("printBtn").addEventListener("click", async () => {
   preparePrint();
   try {
     await Promise.all([...$("sheets").querySelectorAll("img")].map(img => img.decode()));
-    if ($("sheets").querySelector(".placeholder") &&
-        !window.confirm("Faltam imagens. Imprimir somente uma prova com espaços reservados?")) return;
+    if ($("sheets").querySelector(".placeholder")) {
+      refreshPrintHealth();
+      return window.alert("Faltam imagens. Confira a lista antes de imprimir.");
+    }
     window.print();
   } catch {
     window.alert("Uma imagem não carregou. Confira as artes antes de imprimir.");
@@ -450,7 +497,9 @@ $("amount").addEventListener("change", () => { const value = Number($("amount").
 
 document.addEventListener("booster-editor-data", event => {
   try {
+    invalidateBatch();
     state.cards = event.detail.cards;
+    refreshCollectionOptions();
     state.config = event.detail.config;
     $("availableOnly").checked = false;
     state.config.disabledTreatments = Array.isArray(state.config.disabledTreatments) ? state.config.disabledTreatments : [];
