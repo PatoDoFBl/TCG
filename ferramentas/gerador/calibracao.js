@@ -1,15 +1,24 @@
 import { PRINT_CARD_WIDTH_MM as scaledW, PRINT_CARD_HEIGHT_MM as scaledH } from "../../scripts/print-sheet-layout.mjs";
 
 const centerKey = "tcg-duplex-mm-v1";
-const layoutKey = "tcg-layout-v1";
-let fixed = false;
-function fixedCss() {
-  if (!fixed) return "";
+const layoutKey = "tcg-layout-v2";
+let mode = "exact";
+function geometry() {
+  const compensated = mode === "center";
+  const w = compensated ? scaledW : 63;
+  const h = compensated ? scaledH : 88;
+  const x = mode === "fixed" ? 10 : (210 - 3*w)/2;
+  const y = mode === "fixed" ? 10 : (297 - 3*h)/2;
+  return { x, y, w, h, mirror: 210 - 2*x - 3*w };
+}
+function layoutCss() {
+  if (mode === "center") return "";
+  const {x, y, w, h, mirror} = geometry();
   return `.sheet.sheet{box-sizing:border-box;gap:0;justify-content:start;align-content:start;
-    padding:10mm 0 0 10mm;grid-template-columns:repeat(3,63mm);grid-template-rows:repeat(3,88mm)}
-    .sheet.back-sheet{padding-left:11mm}
+    padding:${y}mm 0 0 ${x}mm;grid-template-columns:repeat(3,${w}mm);grid-template-rows:repeat(3,${h}mm)}
+    .sheet.back-sheet{padding-left:${x+mirror}mm}
     .sheet.sheet::before{top:3.5mm}
-    .sheet :is(.print-card,.card),.sheet :is(.print-card,.card)>img{width:63mm;height:88mm}`;
+    .sheet :is(.print-card,.card),.sheet :is(.print-card,.card)>img{width:${w}mm;height:${h}mm}`;
 }
 const zero = { x: 0, y: 0 };
 let applied = zero;
@@ -18,8 +27,8 @@ const topGuide = "↑ TOPO · FRENTE     |     " + feedLabel;
 
 export function feedGuideCss() {
   const front = ".sheet:not(.back-sheet)";
-  if (applied.edge === "top") return fixedCss() + front + '::before{content:"' + topGuide + '"}';
-  return fixedCss() + front + '::after{content:"' + feedLabel + '";position:absolute;left:0;bottom:4.2mm;width:100%;height:3mm;text-align:center;font:bold 8pt/3mm Arial,sans-serif;color:#111;white-space:nowrap}';
+  if (applied.edge === "top") return layoutCss() + front + '::before{content:"' + topGuide + '"}';
+  return layoutCss() + front + '::after{content:"' + feedLabel + '";position:absolute;left:0;bottom:4.2mm;width:100%;height:3mm;text-align:center;font:bold 8pt/3mm Arial,sans-serif;color:#111;white-space:nowrap}';
 }
 
 export function validOffset(p) {
@@ -32,9 +41,7 @@ export function backShift() {
 
 export function alignmentHtml(p) {
   if (!validOffset(p)) throw new Error("Ajuste de verso inválido.");
-  const w = fixed ? 63 : scaledW, h = fixed ? 88 : scaledH;
-  const x = fixed ? 10 : (210 - 3*w)/2, y = fixed ? 10 : (297 - 3*h)/2;
-  const mirror = 210 - 2*x - 3*w;
+  const {x, y, w, h, mirror} = geometry();
   const cx = x + 1.5*w, cy = y + 1.5*h;
   let grid = "";
   for (let i = 0; i <= 3; i++) {
@@ -57,7 +64,7 @@ export function alignmentHtml(p) {
   const page = back => `<section><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297">
     <text x="105" y="6.2" font-size="3" font-weight="bold">${back ? "↑ TOPO · VERSO · CÍRCULO" : p.edge === "top" ? topGuide : "↑ TOPO · FRENTE"}</text>
     <g fill="none" stroke="black" stroke-width=".12" transform="translate(${back ? p.x + mirror : 0} ${back ? p.y : 0})">${grid}${back ? target : ruler}</g>
-    <text x="105" y="292" font-size="2.9" font-weight="bold">${back ? (fixed ? "Margem fixa 10 mm" : "Centralizado") + " · Verso em mm · X " + p.x + " · Y " + p.y : p.edge === "top" ? "Prova de registro · A4 · 100%" : feedLabel}</text>
+    <text x="105" y="292" font-size="2.9" font-weight="bold">${back ? (mode === "fixed" ? "Margem fixa 10 mm" : mode === "exact" ? "Centralizado 100%" : "Compensação 3%") + " · Verso em mm · X " + p.x + " · Y " + p.y : p.edge === "top" ? "Prova de registro · A4 · 100%" : feedLabel}</text>
   </svg></section>`;
   return `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>TCG · Prova de registro</title>
     <style>@page{size:A4 portrait;margin:0}body{margin:0;font:14px Arial}section,svg{display:block;width:210mm;height:297mm}
@@ -91,8 +98,8 @@ export function setupCalibration() {
   const layout = el("sheetOrigin");
   let key = centerKey;
   function switchLayout() {
-    fixed = layout.value === "fixed";
-    key = fixed ? "tcg-fixed10-mm-v1" : centerKey;
+    mode = layout.value;
+    key = mode === "fixed" ? "tcg-fixed10-mm-v1" : mode === "exact" ? "tcg-exact-mm-v1" : centerKey;
     try {
       const stored = JSON.parse(localStorage.getItem(key));
       const original = JSON.parse(localStorage.getItem(centerKey));
@@ -100,8 +107,8 @@ export function setupCalibration() {
       localStorage.setItem(layoutKey, layout.value);
     } catch { show(zero, "Perfil local indisponível"); }
   }
-  try { layout.value = localStorage.getItem(layoutKey) === "fixed" ? "fixed" : "center"; }
-  catch { layout.value = "center"; }
+  try { const preferred = localStorage.getItem(layoutKey); layout.value = ["fixed","center"].includes(preferred) ? preferred : "exact"; }
+  catch { layout.value = "exact"; }
   layout.onchange = switchLayout;
   switchLayout();
   function save(reset) {
