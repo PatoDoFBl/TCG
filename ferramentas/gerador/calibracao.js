@@ -1,6 +1,16 @@
-import { PRINT_CARD_WIDTH_MM as w, PRINT_CARD_HEIGHT_MM as h } from "../../scripts/print-sheet-layout.mjs";
+import { PRINT_CARD_WIDTH_MM as scaledW, PRINT_CARD_HEIGHT_MM as scaledH } from "../../scripts/print-sheet-layout.mjs";
 
-const key = "tcg-duplex-mm-v1";
+const centerKey = "tcg-duplex-mm-v1";
+const layoutKey = "tcg-layout-v1";
+let fixed = false;
+function fixedCss() {
+  if (!fixed) return "";
+  return `.sheet.sheet{box-sizing:border-box;gap:0;justify-content:start;align-content:start;
+    padding:10mm 0 0 10mm;grid-template-columns:repeat(3,63mm);grid-template-rows:repeat(3,88mm)}
+    .sheet.back-sheet{padding-left:11mm}
+    .sheet.sheet::before{top:3.5mm}
+    .sheet :is(.print-card,.card),.sheet :is(.print-card,.card)>img{width:63mm;height:88mm}`;
+}
 const zero = { x: 0, y: 0 };
 let applied = zero;
 const feedLabel = "ESTE LADO PARA CIMA · Face em branco voltada para você";
@@ -8,8 +18,8 @@ const topGuide = "↑ TOPO · FRENTE     |     " + feedLabel;
 
 export function feedGuideCss() {
   const front = ".sheet:not(.back-sheet)";
-  if (applied.edge === "top") return front + '::before{content:"' + topGuide + '"}';
-  return front + '::after{content:"' + feedLabel + '";position:absolute;left:0;bottom:4.2mm;width:100%;height:3mm;text-align:center;font:bold 8pt/3mm Arial,sans-serif;color:#111;white-space:nowrap}';
+  if (applied.edge === "top") return fixedCss() + front + '::before{content:"' + topGuide + '"}';
+  return fixedCss() + front + '::after{content:"' + feedLabel + '";position:absolute;left:0;bottom:4.2mm;width:100%;height:3mm;text-align:center;font:bold 8pt/3mm Arial,sans-serif;color:#111;white-space:nowrap}';
 }
 
 export function validOffset(p) {
@@ -22,7 +32,10 @@ export function backShift() {
 
 export function alignmentHtml(p) {
   if (!validOffset(p)) throw new Error("Ajuste de verso inválido.");
-  const x = (210 - 3*w)/2, y = (297 - 3*h)/2;
+  const w = fixed ? 63 : scaledW, h = fixed ? 88 : scaledH;
+  const x = fixed ? 10 : (210 - 3*w)/2, y = fixed ? 10 : (297 - 3*h)/2;
+  const mirror = 210 - 2*x - 3*w;
+  const cx = x + 1.5*w, cy = y + 1.5*h;
   let grid = "";
   for (let i = 0; i <= 3; i++) {
     grid += `<path d="M${x+i*w} ${y}v${3*h} M${x} ${y+i*h}h${3*w}"/>`;
@@ -39,12 +52,12 @@ export function alignmentHtml(p) {
     const r = Math.abs(i) === 5 ? 1 : .5;
     ticks += `M${i} ${-r}v${2*r} M${-r} ${i}h${2*r} `;
   }
-  const ruler = `<path transform="translate(105 148.5)" d="M-5 0H5 M0 -5V5 ${ticks}"/>`;
-  const target = '<circle cx="105" cy="148.5" r="1.5" stroke-width=".22"/>';
+  const ruler = `<path transform="translate(${cx} ${cy})" d="M-5 0H5 M0 -5V5 ${ticks}"/>`;
+  const target = `<circle cx="${cx}" cy="${cy}" r="1.5" stroke-width=".22"/>`;
   const page = back => `<section><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297">
-    <text x="105" y="6.7" font-size="3" font-weight="bold">${back ? "↑ TOPO · VERSO · CÍRCULO" : p.edge === "top" ? topGuide : "↑ TOPO · FRENTE"}</text>
-    <g fill="none" stroke="black" stroke-width=".12" transform="translate(${back ? p.x : 0} ${back ? p.y : 0})">${grid}${back ? target : ruler}</g>
-    <text x="105" y="292" font-size="2.9" font-weight="bold">${back ? "Verso em mm · X " + p.x + " · Y " + p.y : p.edge === "top" ? "Prova de registro · A4 · 100%" : feedLabel}</text>
+    <text x="105" y="6.2" font-size="3" font-weight="bold">${back ? "↑ TOPO · VERSO · CÍRCULO" : p.edge === "top" ? topGuide : "↑ TOPO · FRENTE"}</text>
+    <g fill="none" stroke="black" stroke-width=".12" transform="translate(${back ? p.x + mirror : 0} ${back ? p.y : 0})">${grid}${back ? target : ruler}</g>
+    <text x="105" y="292" font-size="2.9" font-weight="bold">${back ? (fixed ? "Margem fixa 10 mm" : "Centralizado") + " · Verso em mm · X " + p.x + " · Y " + p.y : p.edge === "top" ? "Prova de registro · A4 · 100%" : feedLabel}</text>
   </svg></section>`;
   return `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>TCG · Prova de registro</title>
     <style>@page{size:A4 portrait;margin:0}body{margin:0;font:14px Arial}section,svg{display:block;width:210mm;height:297mm}
@@ -75,10 +88,22 @@ export function setupCalibration() {
     document.documentElement.style.setProperty("--back-shift", backShift());
     msg.textContent = status + " · X " + p.x + " mm · Y " + p.y + " mm";
   }
-  try {
-    const stored = JSON.parse(localStorage.getItem(key));
-    show(validOffset(stored) ? stored : zero, "Perfil ativo");
-  } catch { show(zero, "Perfil local indisponível"); }
+  const layout = el("sheetOrigin");
+  let key = centerKey;
+  function switchLayout() {
+    fixed = layout.value === "fixed";
+    key = fixed ? "tcg-fixed10-mm-v1" : centerKey;
+    try {
+      const stored = JSON.parse(localStorage.getItem(key));
+      const original = JSON.parse(localStorage.getItem(centerKey));
+      show(validOffset(stored) ? stored : { ...zero, edge: original?.edge }, "Perfil ativo");
+      localStorage.setItem(layoutKey, layout.value);
+    } catch { show(zero, "Perfil local indisponível"); }
+  }
+  try { layout.value = localStorage.getItem(layoutKey) === "fixed" ? "fixed" : "center"; }
+  catch { layout.value = "center"; }
+  layout.onchange = switchLayout;
+  switchLayout();
   function save(reset) {
     const p = reset ? zero : { x: x.valueAsNumber, y: y.valueAsNumber, edge: el("feedEdge").value };
     if (!validOffset(p)) {

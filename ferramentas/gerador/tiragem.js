@@ -1,4 +1,4 @@
-import { backShift, feedGuideCss } from "./calibracao.js?v=registro6";
+import { backShift, feedGuideCss } from "./calibracao.js?v=margem10a";
 // Tiragens promocionais numeradas — independente do catálogo de boosters.
 import { parsePromoNumbers, promoArtworkIdentifier, parsePromoArtworkFilename, hasCompletePromoArtwork } from "../../scripts/promo-run-validation.mjs";
 import { PRINT_SCALE, PRINT_CARD_WIDTH_MM, PRINT_CARD_HEIGHT_MM } from "../../scripts/print-sheet-layout.mjs";
@@ -256,7 +256,7 @@ function initPromoPrintRuns() {
       const backCards = pageCards.map(() => '<article class="card"><img src="' + escapeHtml(backImageUrl) + '" alt=""></article>');
       while (backCards.length < 9) backCards.push('<article class="card empty"></article>');
       sheets.push('<section class="sheet front-sheet">' + frontCards.join("") + '</section>');
-      sheets.push('<section class="sheet back-sheet">' + backCards.join("") + '</section>');
+      sheets.push('<section class="sheet back-sheet">' + [...backCards.slice(0,3).reverse(), ...backCards.slice(3,6).reverse(), ...backCards.slice(6).reverse()].join("") + '</section>');
     }
     return '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Tiragem promocional — frente e verso</title>' +
       '<style>*{box-sizing:border-box}@page{size:A4 portrait;margin:0}html,body{margin:0;padding:0;background:#fff;color:#111;font-family:Arial,sans-serif}' +
